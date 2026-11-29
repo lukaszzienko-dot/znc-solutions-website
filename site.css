@@ -114,3 +114,15 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
 @media(min-width:561px) and (max-width:900px){.seasonal .brand .s-sleigh{display:none}}
 @media(max-width:380px){.seasonal .brand .s-sleigh{width:100px;right:-10px;top:-19px}}
 @media(prefers-reduced-motion:reduce){.seasonal .s-sleigh{animation:none}}
+
+/* Gallery wall panel calculator */
+.pcalc-form{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0;align-items:flex-end}
+.pcalc-field{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#0d4a34}
+.pcalc-field input{width:96px;padding:10px 12px;border:1px solid #d9ded9;border-radius:10px;font:16px Arial;font-weight:400;color:#111}
+.pcalc-result{font-size:17px;line-height:1.45;margin:8px 0 12px}
+.pcalc-result strong{color:#0d4a34}
+.pcalc-sketch{max-width:640px;margin:0 0 16px;background:#fff;border:1px solid #e2e6e2;border-radius:12px;padding:12px;min-height:0}
+.pcalc-sketch:empty{display:none}
+.pcalc-sketch svg{display:block;height:auto;max-height:200px}
+#panel-calculator .item-cta .btn{border:0;cursor:pointer;font:700 13px Arial}
+#panel-calculator .item-cta .btn:disabled{opacity:.6;cursor:default}

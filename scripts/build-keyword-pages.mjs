@@ -7,7 +7,7 @@
    TODO(prices): no prices are shown anywhere. Pending Lukasz's price list; do not add placeholder prices.
    TODO(delivery-timing): no order cut-off or delivery-timing promise. Add only after Lukasz confirms the exact policy. */
 import fs from 'fs'; import path from 'path'; import vm from 'vm';
-import { FOOTER_HTML, navify, deliverify } from './site-chrome.mjs';
+import { FOOTER_HTML, navify, deliverify, PANEL_CALC_HTML } from './site-chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -105,7 +105,7 @@ const PAGES = [
     ['How do I get a bar rental quote?', 'Add items to your quote list on this page and send it with your date and venue, or call 917-536-1245 or email info@zncsolutions.com.'],
   ],
   reviews: ['UK Mission Press Office', 'Luke Heneghan'],
-  related: [['/holiday-party-rentals.html', 'Holiday Party & NYE Rentals'], ['/glassware-rental-nyc.html', 'Glassware Rental NYC'], ['/rentals/bars/', 'Bars'], ['/rentals/barware/', 'Barware'], ['/furniture-lounge-rentals.html', 'Event Furniture & Lounge'], ['/chair-rental.html', 'Chair Rental'], ['/trade-accounts.html', 'Trade Accounts']],
+  related: [['/holiday-party-rentals.html', 'Holiday Party & NYE Rentals'], ['/glassware-rental-nyc.html', 'Glassware Rental NYC'], ['/rentals/bars/', 'Bars'], ['/rentals/barware/', 'Barware'], ['/furniture-lounge-rentals.html', 'Event Furniture & Lounge'], ['/tent-party-lounge-bar-rentals.html', 'Lounge and Bar Add-Ons for Tented Parties'], ['/chair-rental.html', 'Chair Rental'], ['/trade-accounts.html', 'Trade Accounts']],
   form: 'Bar setup you need, quantities, date, venue',
   areas: `<h2>Event bar rental in NYC and New Jersey</h2><p>We rent bar furniture and equipment, not bartending or alcohol service: the 8′ wooden bar, a fabric bar screen, ice tubs, tools, stools and cocktail tables. The bar goes to Manhattan galleries and lofts, Brooklyn studios and New Jersey halls, homes and offices alike. See <a href="/party-rentals-nyc.html">party rentals NYC</a>, <a href="/party-rentals-manhattan.html">party rentals in Manhattan</a>, <a href="/event-rentals-new-jersey.html">event rentals in New Jersey</a>, <a href="/party-rentals-jersey-city.html">party rentals in Jersey City</a> and <a href="/party-rentals-bergen-county-nj.html">party rentals in Bergen County</a>.</p>`,
 },
@@ -203,6 +203,7 @@ const PAGES = [
   reviews: ['Kathleen Reddington', 'Tiyé Bazzey'],
   related: [['/wall-panels.html', 'Gallery Wall Panels'], ['/room-divider-partition-wall-rental-nyc.html', 'Room Divider & Partition Wall Rental NYC'], ['/gallery-walls-brooklyn.html', 'Gallery walls Brooklyn'], ['/gallery-walls-hoboken-jersey-city.html', 'Gallery walls Hoboken & Jersey City'], ['/furniture-lounge-rentals.html', 'Event Furniture & Lounge']],
   form: 'Wall length or panel count, dates, venue',
+  extraAfter: PANEL_CALC_HTML,
 },
 {
   file: 'room-divider-partition-wall-rental-nyc.html', crumb: 'Room Divider & Partition Wall Rental NYC', h1: 'Room Divider & Partition Wall Rental NYC',
@@ -227,6 +228,31 @@ const PAGES = [
   related: [['/wall-panels.html', 'Gallery Wall Panels'], ['/portable-gallery-walls.html', 'Portable Gallery Walls'], ['/rentals/gallery-walls/', 'Gallery Walls'], ['/rentals/event-equipment/room-divider.html', 'Fabric Room Divider'], ['/furniture-lounge-rentals.html', 'Event Furniture & Lounge']],
   form: 'Panel count or wall length, dates, venue',
 },
+{
+  file: 'tent-party-lounge-bar-rentals.html', crumb: 'Lounge and Bar Add-Ons for Tented Parties', h1: 'Lounge and Bar Add-Ons for Tented Parties',
+  title: 'Lounge and Bar Add-Ons for Tented Parties | ZNC',
+  desc: 'Lounge sets, bars and high-top tables to place under your tent, with delivery across NYC, New Jersey and Connecticut. Call 917-536-1245.',
+  ey: 'NYC · New Jersey · Connecticut', hero: 'modern-5-piece-outdoor-set',
+  heroAlt: 'Modern outdoor lounge set, a ZNC Solutions rental to place under your tent for events in NYC, NJ and CT',
+  intro: `You already have the tent. ZNC Solutions rents lounge sets, bars and high-top tables to place under your tent for a party, wedding or reception, with delivery across New York City, New Jersey and Connecticut.`,
+  specs: ['Lounge sofas, chairs, coffee tables and an outdoor set', '8′ wooden bar or a custom fabric bar screen', 'High-top and cocktail tables with bar stools', 'Delivery across NYC, NJ & CT'],
+  sections: [
+    ['Lounge sets', 'Sofas, a chaise, lounge chairs, coffee tables and a 9′ × 12′ rug turn a corner under your tent into a seating area for cocktail hour or VIP guests. An outdoor lounge set, a heater and an umbrella are also in the catalog.', ['modern-5-piece-outdoor-set', 'mustard-velvet-tufted-couch', 'curved-green-velvet-chaise-lounge', 'green-corduroy-two-seater-sofa', 'velowra-couch', 'sculptural-glass-coffee-table', 'organic-carved-wood-coffee-table', '9-x12-area-rug', 'propane-outdoor-heater', 'outdoor-umbrella']],
+    ['Bars', 'An 8′ wooden bar or a fabric-wrapped bar screen gives bartenders a station under your tent and keeps coolers and supplies out of sight. Pair the bar with barware and glassware from the same order.', ['8-wooden-bar', 'custom-fabric-bar-screen']],
+    ['High-top and cocktail tables', '24″ and 30″ round cocktail tables keep a standing crowd mingling under your tent. Add bar stools for bar-height seating.', ['round-cocktail-tables', 'x-back-barstool', 'white-chiavari-barstool', 'silver-chiavari-barstool', 'black-wooden-barstool', 'white-wooden-barstool', 'barstool']],
+  ],
+  guide: `<h2>Furniture to place under your tent</h2><p>This page is for the lounge, bar and table rentals that go under your tent — ZNC does not rent the tent itself. Start with a lounge set for a seating corner, add a bar if you are serving drinks, then choose high-top or cocktail tables for standing guests. Browse the full lists on <a href="/furniture-lounge-rentals.html">event furniture and lounge rentals</a>, <a href="/bar-rental.html">bar rental</a>, <a href="/rentals/lounge-furniture/">lounge furniture</a>, <a href="/rentals/bars/">bars</a> and <a href="/rentals/tables/">tables</a>.</p>`,
+  faqs: [
+    ['Do you rent tents?', 'No. This page covers lounge sets, bars and high-top tables to place under your tent. We deliver those rentals across New York City, New Jersey and Connecticut.'],
+    ['What can I add under a tent?', 'Lounge seating, bars, high-top and cocktail tables, bar stools, and outdoor pieces such as a heater or umbrella. Add what you need to your quote list and send your date and venue.'],
+    ['Where do you deliver?', 'Delivery across NYC, NJ & CT. Include the venue or town with your quote request, or call 917-536-1245.'],
+    ['How do I get a quote?', 'Add items to your quote list on this page and send it with your date and venue, or call 917-536-1245 or email info@zncsolutions.com.'],
+  ],
+  noReviews: true,
+  related: [['/furniture-lounge-rentals.html', 'Event Furniture & Lounge'], ['/bar-rental.html', 'Bar Rental'], ['/rentals/lounge-furniture/', 'Lounge Furniture'], ['/rentals/bars/', 'Bars'], ['/rentals/tables/', 'Tables'], ['/chair-rental.html', 'Chair Rental'], ['/table-chair-rentals.html', 'Table & Chair Rentals']],
+  form: 'Lounge, bar and table items you need, date, venue, tent size if you know it',
+  areas: `<h2>Lounge and bar rentals across NYC, New Jersey and Connecticut</h2><p>The same lounge sets, bars and high-top tables go to tented parties in New York City, New Jersey and Connecticut. See <a href="/party-rentals-nyc.html">party rentals NYC</a>, <a href="/event-rentals-new-jersey.html">event rentals in New Jersey</a>, <a href="/party-rentals-stamford-ct.html">party rentals in Stamford, CT</a> and <a href="/party-rentals-greenwich-ct.html">party rentals in Greenwich, CT</a>, or the <a href="/tri-state-event-rentals.html">tri-state overview</a>.</p>`,
+},
 ];
 
 for (const P of PAGES) {
@@ -246,6 +272,7 @@ for (const P of PAGES) {
     (P.extra || '') + `<!-- TODO(prices): prices pending Lukasz's price list. Do not render placeholder prices. -->` +
     `<!-- TODO(delivery-timing): any order cut-off or delivery-timing line awaits Lukasz's confirmation. Not shown until confirmed. -->` +
     P.sections.map(([h, lead, slugs]) => `<section class="related"><div class="w"><h2>${h}</h2><p class="lead">${lead}</p>${cards(slugs)}</div></section>`).join('') +
+    (P.extraAfter || '') +
     `<section class="feature"><div class="w">${P.guide}<p>${callBtns}</p></div></section>` +
     (P.areas ? `<section class="feature"><div class="w">${P.areas}</div></section>` : '') +
     (P.noReviews ? '' : teaser(P.reviews)) +

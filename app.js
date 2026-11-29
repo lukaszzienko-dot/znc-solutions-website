@@ -229,6 +229,74 @@
   qBuildUI(); qRender();
   window.addEventListener("storage", function (e) { if (e.key === QKEY) qRender(); });
 
+  /* Gallery wall panel calculator (#panel-calculator): ceil(length_ft / 4), 20 ft = 5 panels. */
+  (function initPanelCalc() {
+    var root = $("panel-calculator");
+    if (!root) return;
+    var ft = $("pcalcFt"), inch = $("pcalcIn"), out = $("pcalcResult"), sketch = $("pcalcSketch"), addBtn = $("pcalcAdd");
+    if (!ft || !out) return;
+    var ITEM = { id: "wall-panel-system", name: "Wall Panel System", cat: "Gallery Walls", url: "/rentals/gallery-walls/wall-panel-system.html" };
+    function toNum(v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
+    function panelsOf(feet, inches) {
+      var total = toNum(feet) + toNum(inches) / 12;
+      if (total <= 0) return 0;
+      return Math.ceil(total / 4);
+    }
+    function labelLength(feet, inches) {
+      var f = Math.max(0, parseInt(feet, 10) || 0), i = Math.max(0, parseInt(inches, 10) || 0);
+      if (i) return f + " ft " + i + " in";
+      return f + " ft";
+    }
+    function draw(n) {
+      if (!sketch) return;
+      if (n <= 0) { sketch.innerHTML = ""; return; }
+      var show = Math.min(n, 12), w = 40, h = 70, g = 4, pad = 8;
+      var vw = pad * 2 + show * w + Math.max(0, show - 1) * g;
+      var vh = pad * 2 + h + (n > 12 ? 18 : 0);
+      var parts = ['<svg viewBox="0 0 ' + vw + " " + vh + '" width="100%" role="img" aria-label="' + n + ' wall panels, 4 feet by 7 feet each">'];
+      var k, x;
+      for (k = 0; k < show; k++) {
+        x = pad + k * (w + g);
+        parts.push('<rect x="' + x + '" y="' + pad + '" width="' + w + '" height="' + h + '" rx="2" fill="#fafbf9" stroke="#0d4a34" stroke-width="1.5"/>');
+        parts.push('<text x="' + (x + w / 2) + '" y="' + (pad + h / 2 + 3) + '" text-anchor="middle" font-size="8" fill="#0d4a34" font-family="Arial,sans-serif">4×7</text>');
+      }
+      if (n > 12) parts.push('<text x="' + (vw / 2) + '" y="' + (vh - 4) + '" text-anchor="middle" font-size="8" fill="#68716c" font-family="Arial,sans-serif">Showing 12 of ' + n + "</text>");
+      parts.push("</svg>");
+      sketch.innerHTML = parts.join("");
+    }
+    function render() {
+      var n = panelsOf(ft.value, inch ? inch.value : 0);
+      var len = labelLength(ft.value, inch ? inch.value : 0);
+      if (n <= 0) {
+        out.textContent = "Enter a wall length to see how many 4′ × 7′ panels you need.";
+        if (addBtn) { addBtn.disabled = true; addBtn.textContent = "Add panels to quote list"; }
+        draw(0);
+        return;
+      }
+      out.innerHTML = "A " + len + " wall needs <strong>" + n + "</strong> panel" + (n === 1 ? "" : "s") + " (4′ × 7′ each).";
+      if (addBtn) { addBtn.disabled = false; addBtn.textContent = "Add " + n + " panel" + (n === 1 ? "" : "s") + " to quote list"; }
+      draw(n);
+    }
+    ft.addEventListener("input", render);
+    ft.addEventListener("change", render);
+    if (inch) { inch.addEventListener("input", render); inch.addEventListener("change", render); }
+    var form = $("panelCalcForm") || root.querySelector("form");
+    if (form) form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+    if (addBtn) addBtn.addEventListener("click", function () {
+      var n = panelsOf(ft.value, inch ? inch.value : 0);
+      if (n <= 0 || !window.ZNCQuote) return;
+      window.ZNCQuote.add(ITEM, n);
+      var label = addBtn.textContent;
+      addBtn.textContent = "Added ✓";
+      addBtn.disabled = true;
+      setTimeout(function () { addBtn.textContent = label; addBtn.disabled = false; }, 1400);
+      var pillEl = document.querySelector(".ql-pill");
+      if (pillEl) { pillEl.classList.remove("bump"); void pillEl.offsetWidth; pillEl.classList.add("bump"); }
+    });
+    render();
+  })();
+
+
   /* ---------- Footer year + hero rotation ---------- */
   var y = $("year"); if (y) y.textContent = new Date().getFullYear();
   var hero = document.querySelector(".hero img");

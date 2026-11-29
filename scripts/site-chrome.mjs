@@ -9,7 +9,7 @@ const GROUPS = [
     ['/rentals/', 'All rentals'], ['/table-chair-rentals.html', 'Table & chair rentals'], ['/furniture-lounge-rentals.html', 'Event furniture & lounge'],
     ['/linen-rentals.html', 'Linen rentals'], ['/rentals/bars/', 'Bar rentals'], ['/tabletop-glassware-rentals.html', 'Tabletop & glassware'],
     ['/kitchen-equipment-rentals.html', 'Kitchen equipment'], ['/glassware-rental-nyc.html', 'Glassware rental'], ['/catering-equipment-rental.html', 'Catering equipment'],
-    ['/bar-rental.html', 'Bar setups & barware'], ['/chair-rental.html', 'Chair rental'], ['/wall-panels.html', 'Gallery wall panels'], ['/holiday-party-rentals.html', 'Holiday party & NYE rentals']]],
+    ['/bar-rental.html', 'Bar setups & barware'], ['/chair-rental.html', 'Chair rental'], ['/wall-panels.html', 'Gallery wall panels'], ['/tent-party-lounge-bar-rentals.html', 'Lounge and bar add-ons for tented parties'], ['/holiday-party-rentals.html', 'Holiday party & NYE rentals']]],
   ['New Jersey', [
     ['/event-rentals-new-jersey.html', 'New Jersey event rentals'], ['/party-rentals-bergen-county-nj.html', 'Bergen County'], ['/party-rentals-essex-county-newark-nj.html', 'Newark & Essex County'],
     ['/event-rentals-wayne-nj.html', 'Wayne'], ['/party-rentals-north-jersey.html', 'North Jersey'], ['/party-rentals-paterson.html', 'Paterson'],
@@ -36,7 +36,7 @@ export const FOOTER_HTML = `<footer><div class="w fnav"><div class="fcol"><stron
 
 /* Homepage footer: same New Jersey and New York & Connecticut location columns as the inner pages (footer only; no location
    section in the homepage body). The blog is linked from inner pages only, not from the homepage. */
-const HOME_GROUPS = GROUPS.filter(([h]) => ['Rentals', 'New Jersey', 'New York & Connecticut', 'Company'].includes(h)).map(([h, l]) => [h, l.filter(([u]) => u !== '/blog/')]);
+const HOME_GROUPS = GROUPS.filter(([h]) => ['Rentals', 'New Jersey', 'New York & Connecticut', 'Company'].includes(h)).map(([h, l]) => [h, l.filter(([u]) => u !== '/blog/' && u !== '/tent-party-lounge-bar-rentals.html')]);
 export const HOME_FOOTER_HTML = `<footer><div class="w fnav"><div class="fcol"><strong>ZNC SOLUTIONS</strong><br>Party rentals, gallery walls and event equipment<br><a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a><br><a href="tel:${TEL}">${PHONE}</a><br>${PINTEREST_LINK}</div>` +
   HOME_GROUPS.map(([h, l]) => `<div class="fcol"><p class="fh">${esc(h)}</p><ul>${l.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>`).join('') +
   `</div><div class="w fcopy">© <span id="year"></span> ZNC Solutions</div></footer>`;
@@ -127,13 +127,23 @@ export function navify(html) {
   const QB = /id="?contact"?[\s>]/.test(html) ? QUOTEBAR.replace('href="/contact.html"', 'href="#contact"') : QUOTEBAR;
   html = html.replace(/<a class="quotebar"[^>]*>[^<]*<\/a>/, '');
   html = html.replace(CALLBAR, CALLBAR + QB);
-  return seasonify(ogify(formify(html)));
+  return analytify(seasonify(ogify(formify(html))));
 }
+
+/* Vercel Web Analytics (Hobby plan, no extra cost). Idempotent. Project-level enable is separate. */
+export const ANALYTICS_SNIPPET = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);}</script><script defer src="/_vercel/insights/script.js"></script>`;
+export function analytify(html) {
+  if (html.includes('/_vercel/insights/script.js')) return html;
+  return html.replace(/<\/body>/, ANALYTICS_SNIPPET + '</body>');
+}
+
+/* Shared gallery wall panel calculator (no prices; feet and inches only). */
+export const PANEL_CALC_HTML = `<section class="feature" id="panel-calculator"><div class="w"><h2>Gallery wall panel calculator</h2><p>Each panel is 4′ wide × 7′ tall. Enter the wall length you want to cover and see how many panels to add to your quote list. A 20 ft wall uses 5 panels.</p><form id="panelCalcForm" class="pcalc-form" action="#" method="get"><label class="pcalc-field">Feet <input id="pcalcFt" name="feet" type="number" min="0" max="400" step="1" value="20" inputmode="numeric" aria-describedby="pcalcResult"></label><label class="pcalc-field">Inches <input id="pcalcIn" name="inches" type="number" min="0" max="11" step="1" value="0" inputmode="numeric"></label></form><p id="pcalcResult" class="pcalc-result" aria-live="polite"></p><div id="pcalcSketch" class="pcalc-sketch"></div><p class="item-cta"><button type="button" class="btn" id="pcalcAdd">Add 5 panels to quote list</button> <a href="/rentals/gallery-walls/wall-panel-system.html">Wall Panel System details</a></p><p class="small">Add the panels to your quote list and send your date and venue, or call 917-536-1245.</p></div></section>`;
 
 /* Honest delivery line below the hero (never inside it) on the homepage and key rental pages. No setup claim, no prices. */
 export const DELIVERY_PAGES = ['index.html', 'table-chair-rentals.html', 'furniture-lounge-rentals.html', 'linen-rentals.html', 'tabletop-glassware-rentals.html',
   'kitchen-equipment-rentals.html', 'wall-panels.html', 'party-rentals-nyc.html', 'event-rentals-nyc.html', 'glassware-rental-nyc.html', 'catering-equipment-rental.html', 'bar-rental.html',
-  'chair-rental.html', 'trade-accounts.html', 'tri-state-event-rentals.html',
+  'chair-rental.html', 'trade-accounts.html', 'tri-state-event-rentals.html', 'tent-party-lounge-bar-rentals.html',
   'party-rentals-manhattan.html', 'party-rentals-brooklyn.html', 'party-rentals-queens.html', 'party-rentals-bronx.html', 'party-rentals-staten-island.html'];
 const STRIP = `<div class="dstrip"><div class="w">Delivery and pickup across NY, NJ and CT · <a href="tel:${TEL}" data-track="call_click">Call ${PHONE}</a> · <a href="#contact">Request a quote</a></div></div>`;
 export function deliverify(html, file) {
