@@ -13,7 +13,7 @@ export const ITEM_SIZES = '(max-width:850px) 92vw, 560px';
 export const CARD_SIZES = '(max-width:560px) 92vw, (max-width:850px) 45vw, 22vw';
 export const HERO_WIDTHS = [640, 800, 1080, 1400];
 export const ITEM_WIDTHS = [400, 800, 1080];
-export const CARD_WIDTHS = [400, 800];
+export const CARD_WIDTHS = [400, 500];
 
 export function mediaHash(img) {
   if (!img || typeof img !== 'string' || img.startsWith('/')) return null;

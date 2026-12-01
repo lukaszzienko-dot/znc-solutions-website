@@ -87,7 +87,7 @@ function addBtn(it, cls) {
 }
 function card(it, withAdd, opts = {}) {
   const sp = filledSpecs(it).filter(([l]) => l !== 'Notes').map(([, v]) => esc(v)).join('<br>');
-  const photo = imgTag({ img: it.img, name: it.slug, alt: esc(it.alt || `${fullName(it)}, ${it.cat.label} rental from ZNC Solutions`), sizes: CARD_SIZES, widths: [400, 800], width: 500, height: 500, lazy: !opts.lcp, lcp: !!opts.lcp });
+  const photo = imgTag({ img: it.img, name: it.slug, alt: esc(it.alt || `${fullName(it)}, ${it.cat.label} rental from ZNC Solutions`), sizes: CARD_SIZES, widths: [400, 500], width: 500, height: 500, lazy: !opts.lcp, lcp: !!opts.lcp });
   return `<div class="p"><a class="p-link" href="${it.url}">${photo}<b>${esc(pretty(it.name))}</b></a>${sp ? `<span>${sp}</span>` : ''}${withAdd ? addBtn(it) : ''}<a class="p-more" href="${it.url}">View details</a></div>`;
 }
 const seeAll = list => `<details class="see-all"><summary>See all ${list.length} item${list.length === 1 ? '' : 's'}</summary><ul class="item-links">${list.map(it => `<li><a href="${it.url}">${esc(fullName(it))}</a></li>`).join('')}</ul></details>`;
@@ -143,9 +143,9 @@ for (const c of cats) {
   const desc = c.key === 'walls' ? `Gallery wall rental NYC: rigid 4′ × 7′ event walls and temporary exhibition walls for events across NYC, NJ and CT. Call ${PHONE}.` : `${catTitle(c)} for events across NYC, NJ & CT: ${list.length} items to add to your quote list. Call ${PHONE}.`;
   const itemList = { '@type': 'ItemList', name: `${c.label} rentals`, numberOfItems: list.length, itemListElement: list.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + it.url, name: fullName(it) })) };
   const landing = CAT_LANDING[c.key];
-  const html = head({ title, desc, canonical: SITE + u, ogImage: imgSized(list[0].img, 1000, list[0].slug), ld: { '@context': 'https://schema.org', '@graph': [bc.ld, itemList] }, preload: preloadLink({ img: list[0].img, name: list[0].slug, sizes: CARD_SIZES, widths: [400, 800], hrefWidth: 400 }) }) + HEADER +
+  const html = head({ title, desc, canonical: SITE + u, ogImage: imgSized(list[0].img, 1000, list[0].slug), ld: { '@context': 'https://schema.org', '@graph': [bc.ld, itemList] }, preload: preloadLink({ img: list[0].img, name: list[0].slug, sizes: CARD_SIZES, widths: [400, 500], hrefWidth: 400 }) }) + HEADER +
     `<main>${bc.html}<section class="cat-head"><div class="w"><div class="ey">ZNC Rentals</div><h1>${esc(catTitle(c))}</h1><p class="lead">${esc(c.blurb)}</p><p class="price-note">Add items to your quote list, then send it.</p>${c.key === 'walls' ? `<p class="item-cta"><a class="btn" href="/wall-panels.html#book">Book wall panels</a> <a class="btn btn-o" href="/wall-panels.html">Wall panel rental details</a></p>` : ''}${landing || CAT_KEYWORD[c.key] ? `<p class="small">See also ${[landing, CAT_KEYWORD[c.key]].filter(Boolean).map(l => `<a href="${l[0]}">${esc(l[1])}</a>`).join(' and ')}.</p>` : ''}</div></section>` +
-    `<section class="related"><div class="w"><div class="grid">${list.map((it, i) => card(it, true, { lcp: i < 4 })).join('')}</div>${seeAll(list)}</div></section>` + (c.key === 'walls' ? WALL_STYLING : '') + catGuideHtml(c) +
+    `<section class="related"><div class="w"><div class="grid">${list.map((it, i) => card(it, true, { lcp: i < 2 })).join('')}</div>${seeAll(list)}</div></section>` + (c.key === 'walls' ? WALL_STYLING : '') + catGuideHtml(c) +
     `<section class="related"><div class="w"><h2>Other rental categories</h2><p class="cat-links">${cats.filter(o => o !== c && itemsOf(o).length).map(o => `<a href="/rentals/${o.slug}/">${esc(o.label)}</a>`).join('')}</p></div></section></main>` + FOOTER + `</body></html>\n`;
   write(u.slice(1) + 'index.html', html); urls.push(u);
 }
