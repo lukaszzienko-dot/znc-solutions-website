@@ -127,7 +127,17 @@ export function navify(html) {
   const QB = /id="?contact"?[\s>]/.test(html) ? QUOTEBAR.replace('href="/contact.html"', 'href="#contact"') : QUOTEBAR;
   html = html.replace(/<a class="quotebar"[^>]*>[^<]*<\/a>/, '');
   html = html.replace(CALLBAR, CALLBAR + QB);
-  return seasonify(ogify(formify(html)));
+  return speedify(seasonify(ogify(formify(html))));
+}
+
+/* Sitewide performance hints: defer catalog/app scripts, preconnect Wix when a page still loads Wix images. Idempotent. */
+export function speedify(html) {
+  html = html.replace(/<script src="(\/(?:catalog|app)\.js)"(?![^>]*defer)><\/script>/g, '<script src="$1" defer><\/script>');
+  html = html.replace(/<script src=(\/(?:catalog|app)\.js)>/g, '<script src="$1" defer>');
+  if (/static\.wixstatic\.com/.test(html) && !/rel="?preconnect"? href="?https:\/\/static\.wixstatic\.com/.test(html)) {
+    html = html.replace(/<link rel="?stylesheet"? href="?\/site\.css"?>/, '<link rel="preconnect" href="https://static.wixstatic.com"><link rel="stylesheet" href="/site.css">');
+  }
+  return html;
 }
 
 /* Honest delivery line below the hero (never inside it) on the homepage and key rental pages. No setup claim, no prices. */

@@ -10,6 +10,7 @@
 import fs from 'fs';
 import path from 'path';
 import { FOOTER_HTML, navify, deliverify, quoteFormHtml } from './site-chrome.mjs';
+import { imgTag } from './img.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -54,7 +55,7 @@ const PH = {
   wallsEvent: ['e06c28_8a2059f55dec4eea82cc6e43ab48fc60~mv2.png', 'ZNC gallery wall panels at an event', 'znc-event-walls']
 };
 const photos = (h2, keys, town) => PHOTO_CSS + `<section class="feature"><div class="w"><h2>${h2}</h2><div class="njph">` +
-  keys.map(k => { const [f, alt, slug] = PH[k]; return `<figure><img src="https://static.wixstatic.com/media/${f}/v1/fit/w_800,h_800,q_80/${slug}.webp" alt="${esc(alt + (town ? ', available for ' + town + ' events' : ''))}" width="800" height="800" loading="lazy" decoding="async"></figure>`; }).join('') +
+  keys.map(k => { const [f, alt, slug] = PH[k]; return `<figure>${imgTag({ img: f, name: slug, alt: esc(alt + (town ? ', available for ' + town + ' events' : '')), sizes: '(max-width:700px) 100vw, 50vw', widths: [400, 800, 1080], width: 800, height: 800, lazy: true })}</figure>`; }).join('') +
   `</div></div></section>`;
 
 /* "More in New Jersey" link row, same on every NJ page (minus the page itself). */

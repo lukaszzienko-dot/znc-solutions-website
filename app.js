@@ -8,8 +8,108 @@
   Object.keys(CAT).forEach(function (k) { if (ORDER.indexOf(k) < 0) { ORDER.push(k); LABELS[k] = LABELS[k] || k; } });
   var SPEC_KEYS = [["dimensions", ""], ["seats", ""], ["colors", "Colors: "], ["material", ""], ["stackable", ""], ["minOrder", "Min. order: "], ["notes", ""]];
   function $(id) { return document.getElementById(id); }
-  /* Wix media ids are served through Wix's resize/WebP transform at the size actually shown (originals can be 10 MB+). */
-  function img(id, w) { if (id.charAt(0) === "/") return id.replace(/\.webp$/, "-800.webp"); w = w || 600; return "https://static.wixstatic.com/media/e06c28_" + id + "/v1/fit/w_" + w + ",h_" + w + ",q_80/rental.webp"; }
+  /* Prefer locally compressed WebP (assets/img/opt); otherwise Wix resize/WebP. */
+  var OPT = {
+    "0106c021e2c14f15b461266350e248d0":[200,400,800,1080],
+    "02f59d73fbf9457dba055a8068c3f364":[200,400,800,1080],
+    "032199a8ab624bc0a09498ea02a51f30":[200,400,800,1080],
+    "0c692e3bbfce4d26998b0e5d0e218bc6":[200,400,800,1080],
+    "137e8ec1160445ebb52143fe0283b110":[200,400,800,1080],
+    "13ed649552224522b478579085823879":[200,400,800,1080],
+    "1542d6f40c9c400796826f03aed6bde0":[200,400,800,1080],
+    "1a2399030cca488d97ac4915501c23fa":[200,400,800,1080],
+    "258faaeeec0149f88be6afd5eed743bb":[200,400,800,1080],
+    "27f272bf89b8467687ac8431e2edbe90":[200,400,800,1080],
+    "2a97ffe9fc3440dea236fce849584509":[200,400,800,1080],
+    "2ca17ed1597e4f738015cab1f334d81d":[200,400,800,1080],
+    "2f4eaacdbf534c63872c1907c55e1ef4":[200,400,800,1080],
+    "3061850a6e0246fbb8a4dcbb0b65d986":[200,400,800,1080],
+    "370db1b55e7741fc959fc269b84b2ab9":[200,400,800,1080],
+    "376e1eecd33f44c1852e29a1b64a3611":[200,400,800,1080],
+    "3f5616c5118549de9ad9d51c6adec989":[200,400,800,1080],
+    "41d34d6ffea94df09db5d3c72218cd87":[200,400,800,1080],
+    "43074cfa6677487b8115be11d9908bfa":[200,400,800,1080,1400],
+    "45f0d01e3f454df3a3a419bd8b550f92":[200,400,800,1080],
+    "49ef4321f732495d85b2cb42bf3f835e":[200,400,800,1080],
+    "5224e107a28b45219c183f5fe198a248":[200,400,800,1080],
+    "52424a7e1d974db59db3b3800f44a473":[200,400,800,1080],
+    "52b68a2c54a74e50b46cb94f39c13390":[200,400,800,1080],
+    "54d32ea103f44579a30c6b393ed08260":[200,400,800,1080],
+    "5bee45dc74884ea980826f93ec4097cb":[200,400,800,1080],
+    "631e74836ece4602babc9c67005eac31":[200,400,800,1080],
+    "6413a13b8d3d455b83c63008900a033f":[200,400,800,1080],
+    "664511a6d58f4aa08fe35dd8f9d11071":[200,400,800,1080],
+    "679b181572d64393890a2f129534d6e8":[200,400,800,1080],
+    "73422eca6d434dd695fe516b9c77b75a":[200,400,800,1080],
+    "78b15118162647d2b5edddcfc2fe08ab":[200,400,800,1080],
+    "78dfad9aca3a416ab48b921e8814d1a5":[200,400,800,1080],
+    "7da7bb254ff049d2bbc7542a88c34694":[200,400,800,1080],
+    "7ef1745210d94eceb9da900a3315935b":[200,400,800,1080],
+    "81f97538377744ffaa976da8000f7522":[200,400,800,1080],
+    "82748e6267fa4a60a578a693c7e6b79f":[200,400,800,1080],
+    "83772d7ea87a4612ba086592849ac1df":[200,400,800,1080],
+    "85abbcf879d94bdc88eb028fc4c7044e":[200,400,800,1080],
+    "8a04fcfbb7564747aca7d1344524e226":[200,400,800,1080],
+    "8a162b9f4a2e49708cf391b7e241e84c":[200,400,800,1080],
+    "8a2059f55dec4eea82cc6e43ab48fc60":[200,400,800,1080,1400],
+    "8e6c6505e6d54fa08a6697212aed50fd":[200,400,800,1080],
+    "913ff447d01a44fdb471b1571cf850d0":[200,400,800,1080],
+    "922b62bdb9d94bb881e46c3e36e42b4e":[200,400,800,1080],
+    "9416a14f499047428d04a8b3d1182d5f":[200,400,800,1080],
+    "95d61b95afeb4a6d95d1a18fb86e7a3a":[200,400,800,1080],
+    "9621c251ced2432189b666cfb511bc7b":[200,400,800,1080],
+    "9947b859c9564aa1b937649c0263f012":[200,400,800,1080],
+    "9b7dfea7c85c415588ff98de21560623":[200,400,800,1080],
+    "a29f9f36fe5c4e45b1d4969c3a2ab235":[200,400,800,1080],
+    "a44e8eadc90d4e2f9b8e31731c37178d":[200,400,800,1080],
+    "a549faadcc4642b4b22db1636e053c9a":[200,400,800,1080],
+    "a5a6c3998ba443b1a0114f0e74f4ba17":[200,400,800,1080],
+    "aa7f5d42a1a244e4bb26c9fd4c3b1d7e":[200,400,800,1080],
+    "ad4541447a11481c87086ed68c0aa382":[200,400,800,1080],
+    "ae619608cbf44670830fcf2fb1887ee5":[200,400,800,1080],
+    "ae7e504f84ec4d7b8ab7d4dc83099daa":[200,400,800,1080],
+    "b2a934e5cb134d0abdf303d1b0ec9a58":[200,400,800,1080],
+    "b44e7e87c9474d3f8c59ec76a86eee78":[200,400,800,1080],
+    "b4b4d945cc43487fa62720df49c3ff6e":[200,400,800,1080],
+    "b4f591d670464642a2799965675b7591":[200,400,800,1080],
+    "bac685a940624f0bb83461479387399d":[200,400,800,1080],
+    "bbba71eec96f4bec842418a79189b67e":[640,800,1080],
+    "bf8c27bfa99a433e8ec7f6623e09cb36":[200,400,800,1080],
+    "c1a2e81cf48f4c3c80133c429018c599":[200,400,800,1080],
+    "c1d71f2c0c2946c99f3ffe8889aaa359":[200,400,800,1080],
+    "c230813222bd4c88b0f5f856ae12890f":[200,400,800,1080],
+    "c53800f70bf74ef6b8c49cc0651039dd":[200,400,800,1080],
+    "c5bb34a6d9fc4bcd93ff1cbd39285a56":[200,400,800,1080],
+    "c98e401f0bd64773b32d91d3b7c19add":[200,400,800,1080],
+    "c9ebeafdee9a44ba83a9af097f523699":[200,400,800,1080],
+    "cca2c51e3ce5404ebfa6a7421747221a":[200,400,800,1080],
+    "cd370ee359e1439292809de8263e44bb":[200,400,800,1080],
+    "cee67b65a06d4943b5a35a005b91c03a":[200,400,800,1080],
+    "d2bb76065b2241e6b32cb365107f0a0f":[200,400,800,1080],
+    "d30f99eca83046338173b488c8a14fe1":[200,400,800,1080],
+    "d6749b4108704a2995da600ac34cd104":[200,400,800,1080],
+    "d938b5d4c322461897eeacff0dc697b5":[200,400,800,1080],
+    "e05ec4ea36464f4ca1d2f0cc5a490893":[200,400,800,1080],
+    "f14e16cca6244128a77735d5942920df":[200,400,800,1080],
+    "f4497bf0db244a1eafa9b4e5112e1fd2":[200,400,800,1080],
+    "f505d3161b0d4d96970592a60322398c":[200,400,800,1080],
+    "f66dffcbce504871a6b7c8a3a42b19cc":[200,400,800,1080],
+    "f8d4604a48a643b388e7a27c42253e73":[200,400,800,1080],
+    "faa82c490cd14a93822aafa83bf09dd0":[200,400,800,1080],
+    "fe2f6271d2474dd88315d9e3ce490e91":[200,400,800,1080,1400],
+    "fe3a504cd4644d88b0ecd0c3ee54a27b":[200,400,800,1080,1400]
+  };
+  function optUrl(id, w) {
+    var m = String(id || "").match(/([a-f0-9]{32})/i);
+    if (!m) return null;
+    var sizes = OPT[m[1].toLowerCase()];
+    if (!sizes) return null;
+    var pick = sizes[0], i;
+    for (i = 0; i < sizes.length; i++) if (sizes[i] >= w) { pick = sizes[i]; break; }
+    if (w > sizes[sizes.length - 1]) pick = sizes[sizes.length - 1];
+    return "/assets/img/opt/" + m[1].toLowerCase() + "/" + pick + ".webp";
+  }
+  function img(id, w) { if (id.charAt(0) === "/") return id.replace(/\.webp$/, "-800.webp"); w = w || 600; var local = optUrl(id, w); if (local) return local; return "https://static.wixstatic.com/media/e06c28_" + id + "/v1/fit/w_" + w + ",h_" + w + ",q_80/rental.webp"; }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function fullName(it) { return it.name + (it.variant ? " (" + it.variant + ")" : ""); }
   function specLines(it) {
@@ -168,7 +268,7 @@
     });
     var LS = "https://rentallinenswatches.com/fabrics/texture/rattan/";
     var lt = el("div", "cat"); lt.tabIndex = 0;
-    var li = el("img"); li.loading = "lazy"; li.decoding = "async"; li.width = 44; li.height = 44; li.alt = "Rattan mint linen swatch sample for event table linens"; li.src = "https://rentallinenswatches.com/wp-content/uploads/sites/45/2019/04/Rattan-Mint-797.jpg";
+    var li = el("img"); li.loading = "lazy"; li.decoding = "async"; li.width = 44; li.height = 44; li.alt = "Rattan mint linen swatch sample for event table linens"; li.src = "/assets/img/opt/rattan-mint/88.webp"; li.srcset = "/assets/img/opt/rattan-mint/88.webp 88w, /assets/img/opt/rattan-mint/176.webp 176w"; li.sizes = "44px";
     lt.append(li, el("strong", null, "Linen Swatches"));
     lt.onclick = function () { location.href = LS; };
     lt.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); location.href = LS; } };
@@ -233,14 +333,28 @@
   var y = $("year"); if (y) y.textContent = new Date().getFullYear();
   var hero = document.querySelector(".hero img");
   if (hero && ["/", "/index.html"].indexOf(location.pathname) > -1) {
-    var M = "https://static.wixstatic.com/media/", slides = [[M + "e06c28_bbba71eec96f4bec842418a79189b67e~mv2.jpg", "Wooden bar and event rental setting by ZNC Solutions"], [M + "e06c28_fe3a504cd4644d88b0ecd0c3ee54a27b~mv2.png", "Gallery walls with lighting by ZNC Solutions"], [M + "e06c28_fe2f6271d2474dd88315d9e3ce490e91~mv2.png", "Modular gallery wall panels by ZNC Solutions"], [M + "e06c28_8a2059f55dec4eea82cc6e43ab48fc60~mv2.png", "Gallery wall panels set up by ZNC Solutions"], [M + "e06c28_43074cfa6677487b8115be11d9908bfa~mv2.jpg", "Stationary gallery walls by ZNC Solutions"]];
-    var sized = function (u) { return u.replace(/(~mv2\.\w+)$/, "$1/v1/fit/w_" + (window.innerWidth <= 850 ? 900 : 1400) + ",h_" + (window.innerWidth <= 850 ? 900 : 1400) + ",q_80/hero.webp"); };
-    slides = slides.map(function (s, i) { return i === 0 ? [hero.currentSrc || hero.src, s[1]] : [sized(s[0]), s[1]]; });
+    var HERO_SIZES = "(max-width:850px) 100vw, 50vw";
+    var slideOf = function (hash, widths, alt) {
+      return ["/assets/img/opt/" + hash + "/800.webp", alt, widths.map(function (w) { return "/assets/img/opt/" + hash + "/" + w + ".webp " + w + "w"; }).join(", ")];
+    };
+    var slides = [
+      slideOf("bbba71eec96f4bec842418a79189b67e", [640, 800, 1080], "Wooden bar and event rental setting by ZNC Solutions"),
+      slideOf("fe3a504cd4644d88b0ecd0c3ee54a27b", [200, 400, 800, 1080, 1400], "Gallery walls with lighting by ZNC Solutions"),
+      slideOf("fe2f6271d2474dd88315d9e3ce490e91", [200, 400, 800, 1080, 1400], "Modular gallery wall panels by ZNC Solutions"),
+      slideOf("8a2059f55dec4eea82cc6e43ab48fc60", [200, 400, 800, 1080, 1400], "Gallery wall panels set up by ZNC Solutions"),
+      slideOf("43074cfa6677487b8115be11d9908bfa", [200, 400, 800, 1080, 1400], "Stationary gallery walls by ZNC Solutions")
+    ];
     var si = 0, warmed = false;
-    /* Warm the next slide only after the page has loaded, one image at a time, so large slide images never compete with the first paint. */
+    var applySlide = function (i) {
+      hero.setAttribute("srcset", slides[i][2]);
+      hero.setAttribute("sizes", HERO_SIZES);
+      hero.src = slides[i][0];
+      hero.alt = slides[i][1];
+    };
+    /* Warm the next slide only after the page has loaded, one image at a time, so slide images never compete with the first paint. */
     var warm = function (i) { new Image().src = slides[i][0]; };
     window.addEventListener("load", function () { setTimeout(function () { warmed = true; warm(1); }, 2500); });
-    setInterval(function () { if (!warmed) return; si = (si + 1) % slides.length; warm((si + 1) % slides.length); hero.style.opacity = "0"; setTimeout(function () { if (hero.hasAttribute("srcset")) { slides[0][0] = hero.currentSrc || hero.src; hero.removeAttribute("srcset"); hero.removeAttribute("sizes"); } hero.src = slides[si][0]; hero.alt = slides[si][1]; hero.style.opacity = "1"; }, 400); }, 5000);
+    setInterval(function () { if (!warmed) return; si = (si + 1) % slides.length; warm((si + 1) % slides.length); hero.style.opacity = "0"; setTimeout(function () { applySlide(si); hero.style.opacity = "1"; }, 400); }, 5000);
   }
 })();
 

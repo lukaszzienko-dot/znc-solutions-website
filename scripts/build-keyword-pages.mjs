@@ -8,6 +8,7 @@
    TODO(delivery-timing): no order cut-off or delivery-timing promise. Add only after Lukasz confirms the exact policy. */
 import fs from 'fs'; import path from 'path'; import vm from 'vm';
 import { FOOTER_HTML, navify, deliverify } from './site-chrome.mjs';
+import { imgSized, imgTag, preloadLink, assetHints, HERO_SIZES, CARD_SIZES } from './img.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -18,8 +19,6 @@ vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'catalog.js'), 'utf8'), ctx);
 const CATS = ctx.window.__ZNC_CATS, Z = ctx.window.__ZNC;
 const R = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/google-reviews.json'), 'utf8'));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const ext = img => (img.match(/\.(\w+)$/) || [, 'jpg'])[1];
-const imgSized = (img, w, name, fmt) => `https://static.wixstatic.com/media/e06c28_${img}/v1/fit/w_${w},h_${w},q_80/${name}.${fmt || ext(img)}`;
 const pretty = t => String(t).replace(/(\d)\s*(?:''|")/g, '$1″').replace(/(\d)'/g, '$1′').replace(/\s+/g, ' ').trim();
 const catOf = {}; for (const c of CATS) for (const it of Z[c.key] || []) catOf[it.slug] = { c, it };
 const get = slug => { const o = catOf[slug]; if (!o || o.it.hidden) throw new Error('Not in catalog: ' + slug); return { ...o.it, cat: o.c, url: `/rentals/${o.c.slug}/${o.it.slug}.html` }; };
@@ -27,8 +26,8 @@ const fullName = it => pretty(it.name + (it.variant ? ` (${it.variant})` : ''));
 const addBtn = it => `<div class="ql-add"><input type="number" min="1" max="9999" value="1" data-ql-qty aria-label="Quantity for ${esc(fullName(it))}"><button type="button" class="ql-btn" data-ql-add data-ql-id="${esc(it.slug)}" data-ql-name="${esc(fullName(it))}" data-ql-cat="${esc(it.cat.label)}" data-ql-url="${it.url}">Add to quote</button></div>`;
 const specLine = it => it.specs ? Object.entries(it.specs).filter(([k, v]) => k !== 'notes' && v && v !== true).map(([, v]) => esc(v)).join('<br>') : '';
 /* TODO(prices): render a price line here once Lukasz supplies his price list. Nothing is rendered until then. */
-const card = it => { const sp = specLine(it); return `<div class="p"><a class="p-link" href="${it.url}"><img loading="lazy" src="${imgSized(it.img, 500, it.slug, 'webp')}" alt="${esc(fullName(it))}, ${esc(it.cat.label)} rental from ZNC Solutions" width="500" height="500"><b>${esc(fullName(it))}</b></a>${sp ? `<span>${sp}</span>` : ''}${addBtn(it)}<a class="p-more" href="${it.url}">View details</a></div>`; };
-const cards = slugs => `<div class="grid">${slugs.map(s => card(get(s))).join('')}</div>`;
+const card = (it, i) => { const sp = specLine(it); const photo = imgTag({ img: it.img, name: it.slug, alt: `${esc(fullName(it))}, ${esc(it.cat.label)} rental from ZNC Solutions`, sizes: CARD_SIZES, widths: [400, 800], width: 500, height: 500, lazy: i >= 4, lcp: i < 2 }); return `<div class="p"><a class="p-link" href="${it.url}">${photo}<b>${esc(fullName(it))}</b></a>${sp ? `<span>${sp}</span>` : ''}${addBtn(it)}<a class="p-more" href="${it.url}">View details</a></div>`; };
+const cards = slugs => `<div class="grid">${slugs.map((s, i) => card(get(s), i)).join('')}</div>`;
 const stars = n => `<span class="tm-stars" role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>`;
 const review = name => { const r = R.find(x => x.name === name); if (!r || !r.text || r.text.trim().toLowerCase() === 'no text') throw new Error('No review text: ' + name); return r; };
 const teaser = names => `<section class="feature tm-list"><div class="w"><h2>What customers say</h2><p class="small">From Google reviews, shown exactly as written.</p><div class="tm-grid">${names.map(review).map(r => `<article class="tm"><h3 class="tm-name">${esc(r.name)}</h3>${stars(r.stars)}<p class="tm-text">${esc(r.text)}</p></article>`).join('')}</div><p class="tm-more"><a href="/testimonials">Read all testimonials</a></p></div></section>`;
@@ -230,7 +229,7 @@ const PAGES = [
 ];
 
 for (const P of PAGES) {
-  const URL = '/' + P.file, hero = get(P.hero), heroSrc = imgSized(hero.img, 1000, hero.slug, 'webp');
+  const URL = '/' + P.file, hero = get(P.hero), heroSrc = imgSized(hero.img, 1000, hero.slug, 'webp'), heroPreload = preloadLink({ img: hero.img, name: hero.slug, sizes: HERO_SIZES, widths: [640, 800, 1080], hrefWidth: 800 });
   if (P.title.length > 60) throw new Error(P.file + ' title ' + P.title.length);
   if (P.desc.length < 120 || P.desc.length > 160) throw new Error(P.file + ' desc ' + P.desc.length);
   const ld = { '@context': 'https://schema.org', '@graph': [BUSINESS,
@@ -239,10 +238,10 @@ for (const P of PAGES) {
     { '@type': 'Service', name: P.h1, url: SITE + URL, provider: { '@id': SITE + '/#business' }, areaServed: BUSINESS.areaServed },
     { '@type': 'FAQPage', mainEntity: P.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
   const link = a => esc(a).replace('917-536-1245', `<a href="tel:${TEL}">917-536-1245</a>`).replace('info@zncsolutions.com', '<a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a>');
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(P.title)}</title><meta name="description" content="${esc(P.desc)}"><link rel="canonical" href="${SITE + URL}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0d4a34"><meta property="og:title" content="${esc(P.title)}"><meta property="og:description" content="${esc(P.desc)}"><meta property="og:url" content="${SITE + URL}"><meta property="og:type" content="website"><meta property="og:image" content="${heroSrc}"><link rel="stylesheet" href="/site.css"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head><body>` +
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(P.title)}</title><meta name="description" content="${esc(P.desc)}"><link rel="canonical" href="${SITE + URL}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0d4a34"><meta property="og:title" content="${esc(P.title)}"><meta property="og:description" content="${esc(P.desc)}"><meta property="og:url" content="${SITE + URL}"><meta property="og:type" content="website"><meta property="og:image" content="${heroSrc}">${assetHints(heroPreload)}<link rel="stylesheet" href="/site.css"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head><body>` +
     `<header><div class="w"><nav><a class="brand" href="/">ZNC SOLUTIONS</a><div class="nav"><a href="/rentals/">Rentals</a><a href="/wall-panels.html">Wall Panels</a><a href="/testimonials">Testimonials</a><a class="btn" href="/contact.html">Quote</a></div></nav></div></header>` +
     `<main><div class="w"><nav aria-label="Breadcrumb"><ol class="bc"><li><a href="/">Home</a></li><li aria-current="page">${esc(P.crumb)}</li></ol></nav></div>` +
-    `<section class="hero kw-hero"><div class="w hg"><div><div class="ey kw-ey">${P.ey}</div><h1>${esc(P.h1)}</h1><p>${P.intro}</p><p>${callBtns}</p><ul class="specs">${P.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div><div class="hero-pic"><img src="${heroSrc}" alt="${esc(P.heroAlt)}" width="1000" height="1000" fetchpriority="high"></div></div></section>` +
+    `<section class="hero kw-hero"><div class="w hg"><div><div class="ey kw-ey">${P.ey}</div><h1>${esc(P.h1)}</h1><p>${P.intro}</p><p>${callBtns}</p><ul class="specs">${P.specs.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div><div class="hero-pic">${imgTag({ img: hero.img, name: hero.slug, alt: esc(P.heroAlt), sizes: HERO_SIZES, widths: [640, 800, 1080], width: 1000, height: 1000, lcp: true })}</div></div></section>` +
     (P.extra || '') + `<!-- TODO(prices): prices pending Lukasz's price list. Do not render placeholder prices. -->` +
     `<!-- TODO(delivery-timing): any order cut-off or delivery-timing line awaits Lukasz's confirmation. Not shown until confirmed. -->` +
     P.sections.map(([h, lead, slugs]) => `<section class="related"><div class="w"><h2>${h}</h2><p class="lead">${lead}</p>${cards(slugs)}</div></section>`).join('') +

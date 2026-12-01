@@ -6,6 +6,7 @@
 import fs from 'fs';
 import path from 'path';
 import { FOOTER_HTML, navify } from './site-chrome.mjs';
+import { imgTag } from './img.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -14,7 +15,7 @@ const PUBLISHED = '2026-11-28';
 const PHONE = '917-536-1245', TEL = '+19175361245';
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const HEADER = `<header><div class="w"><nav><a class="brand" href="/">ZNC SOLUTIONS</a><div class="nav"><a href="/rentals/">Rentals</a><a href="/wall-panels.html">Wall Panels</a><a href="/testimonials">Testimonials</a><a class="btn" href="/contact.html">Quote</a></div></nav></div></header>`;
-const img = (file, slug, alt) => `<figure style="margin:1rem 0"><img src="https://static.wixstatic.com/media/${file}/v1/fit/w_1000,h_1000,q_80/${slug}.webp" alt="${esc(alt)}" width="1000" height="1000" loading="lazy" decoding="async" style="display:block;width:100%;max-width:560px;height:auto;border-radius:12px"></figure>`;
+const img = (file, slug, alt) => `<figure style="margin:1rem 0">${imgTag({ img: file, name: slug, alt: esc(alt), sizes: '(max-width:560px) 100vw, 560px', widths: [400, 800, 1080], width: 1000, height: 1000, lazy: true, extra: 'style="display:block;width:100%;max-width:560px;height:auto;border-radius:12px"' })}</figure>`;
 const step = (n, h, body) => `<h2>${n}. ${h}</h2><p>${body}</p>`;
 const cta = `<section id="contact" class="contact"><div class="w"><h2>Ready to plan?</h2><p>Email <a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a> with your date, venue and list, call <a href="tel:${TEL}" data-track="call_click">${PHONE}</a>, or use the <a href="/contact.html">quote form</a>. Delivery across NYC, NJ &amp; CT.</p><p><a class="btn" href="/contact.html">Request a quote</a></p></div></section>`;
 
