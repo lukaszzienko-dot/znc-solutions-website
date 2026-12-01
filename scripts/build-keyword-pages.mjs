@@ -54,6 +54,10 @@ const PAGES = [
     ['Do you deliver glassware in New York City?', 'Yes. We deliver to events across New York City, New Jersey and Connecticut. Share your venue and load-in details with the quote request.'],
     ['How do I get a glassware quote?', 'Add glasses to your quote list on this page and send it with your date, venue and quantities, or call 917-536-1245 or email info@zncsolutions.com.'],
   ],
+  /* Visible in the planning guide, not in the FAQ block. Schema only — do not add to the visible FAQ list. */
+  schemaOnlyFaqs: [
+    ['Glassware rental or full tabletop?', 'This page is about drinking glasses for bar and toast service. For plates, bowls, platters, flatware and a complete place setting, see Tabletop & Glassware Rentals. To set up the bar itself, see Bar Rental.'],
+  ],
   reviews: ['UK Mission Press Office', 'Camillya Lima'],
   related: [['/holiday-party-rentals.html', 'Holiday Party & NYE Rentals'], ['/tabletop-glassware-rentals.html', 'Tabletop & Glassware Rentals'], ['/bar-rental.html', 'Bar Rental'], ['/rentals/glassware/', 'All glassware'], ['/rentals/barware/', 'Barware'], ['/catering-equipment-rental.html', 'Catering Equipment Rental'], ['/trade-accounts.html', 'Trade Accounts']],
   form: 'Glasses you need, quantities, date, venue',
@@ -236,7 +240,7 @@ for (const P of PAGES) {
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: P.crumb, item: SITE + URL }] },
     { '@type': 'WebPage', '@id': SITE + URL + '#webpage', url: SITE + URL, name: P.title, description: P.desc, primaryImageOfPage: heroSrc, isPartOf: { '@id': SITE + '/#business' } },
     { '@type': 'Service', name: P.h1, url: SITE + URL, provider: { '@id': SITE + '/#business' }, areaServed: BUSINESS.areaServed },
-    { '@type': 'FAQPage', mainEntity: P.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
+    { '@type': 'FAQPage', mainEntity: [...P.faqs, ...(P.schemaOnlyFaqs || [])].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
   const link = a => esc(a).replace('917-536-1245', `<a href="tel:${TEL}">917-536-1245</a>`).replace('info@zncsolutions.com', '<a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a>');
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(P.title)}</title><meta name="description" content="${esc(P.desc)}"><link rel="canonical" href="${SITE + URL}"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0d4a34"><meta property="og:title" content="${esc(P.title)}"><meta property="og:description" content="${esc(P.desc)}"><meta property="og:url" content="${SITE + URL}"><meta property="og:type" content="website"><meta property="og:image" content="${heroSrc}">${assetHints(heroPreload)}<link rel="stylesheet" href="/site.css"><script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script></head><body>` +
     `<header><div class="w"><nav><a class="brand" href="/">ZNC SOLUTIONS</a><div class="nav"><a href="/rentals/">Rentals</a><a href="/wall-panels.html">Wall Panels</a><a href="/testimonials">Testimonials</a><a class="btn" href="/contact.html">Quote</a></div></nav></div></header>` +

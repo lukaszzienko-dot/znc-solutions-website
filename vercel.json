@@ -21,6 +21,26 @@
       "statusCode": 301
     },
     {
+      "source": "/party-rentals-nj",
+      "destination": "/event-rentals-new-jersey.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/party-rentals-nj.html",
+      "destination": "/event-rentals-new-jersey.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/party-rentals-new-jersey.html",
+      "destination": "/event-rentals-new-jersey.html",
+      "statusCode": 301
+    },
+    {
+      "source": "/event-rentals-nj.html",
+      "destination": "/event-rentals-new-jersey.html",
+      "statusCode": 301
+    },
+    {
       "source": "/shop",
       "destination": "/rentals/",
       "statusCode": 301
