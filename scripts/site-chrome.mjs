@@ -60,7 +60,7 @@ export function quoteFormHtml(locPh, needsPh) {
 }
 export function formify(html) {
   return html.replace(/<form id="?quoteForm"?[\s\S]*?<\/form>/, m => {
-    if (/id="?np"?[\s>]/.test(m) || /data-qf="2"/.test(m)) return m;
+    if (/id="?np"?[\s>]/.test(m) || /data-qf=/.test(m) || /qf-cart/.test(m)) return m;
     const ph = re => { const r = m.match(re); return r ? r[1].replace(/^"|"$/g, '') : ''; };
     const loc = ph(/id="?l"?[^>]*?placeholder=("[^"]*"|[^\s>]+)/) || 'Town, venue or neighborhood';
     const needs = ph(/<textarea[^>]*?placeholder=("[^"]*"|[^\s>]+)/) || 'Items, quantities and anything we should know';

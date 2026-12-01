@@ -83,7 +83,7 @@ function crumbs(list) {
   return { html, ld };
 }
 function addBtn(it, cls) {
-  return `<div class="ql-add${cls ? ' ' + cls : ''}"><input type="number" min="1" max="9999" value="1" data-ql-qty aria-label="Quantity for ${esc(fullName(it))}"><button type="button" class="ql-btn" data-ql-add data-ql-id="${esc(it.slug)}" data-ql-name="${esc(fullName(it))}" data-ql-cat="${esc(it.cat.label)}" data-ql-url="${it.url}">Add to quote</button></div>`;
+  return `<div class="ql-add${cls ? ' ' + cls : ''}"><input type="number" min="1" max="9999" value="1" data-ql-qty aria-label="Quantity for ${esc(fullName(it))}"><button type="button" class="ql-btn" data-ql-add data-ql-id="${esc(it.slug)}" data-ql-name="${esc(fullName(it))}" data-ql-cat="${esc(it.cat.label)}" data-ql-url="${it.url}" data-ql-img="${esc(it.img || "")}">Add to quote cart</button></div>`;
 }
 function card(it, withAdd, opts = {}) {
   const sp = filledSpecs(it).filter(([l]) => l !== 'Notes').map(([, v]) => esc(v)).join('<br>');
