@@ -6,7 +6,7 @@
    If this script or build-items.mjs rewrites vercel.json in an unrelated way, revert that file. */
 import fs from 'fs';
 import path from 'path';
-import { FOOTER_HTML, navify, deliverify, quoteFormHtml } from './site-chrome.mjs';
+import { FOOTER_HTML, navify, deliverify, quoteFormHtml, planningCluster } from './site-chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -24,7 +24,8 @@ const BUSINESS = {
   email: 'info@zncsolutions.com',
   address: { '@type': 'PostalAddress', addressLocality: 'Wayne', addressRegion: 'NJ', addressCountry: 'US' },
   areaServed: [
-    { '@type': 'City', name: 'New York' },
+    { '@type': 'City', name: 'New York City' },
+    { '@type': 'AdministrativeArea', name: 'North New Jersey' },
     { '@type': 'State', name: 'New York' },
     { '@type': 'State', name: 'New Jersey' },
     { '@type': 'State', name: 'Connecticut' }
@@ -48,6 +49,15 @@ function faqBlock(heading, faqs) {
 function contactBlock(h2, locPh, needsPh) {
   return `<section id="contact" class="contact"><div class="w cg"><div><h2>${esc(h2)}</h2><p><a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a><br><a href="tel:${TEL}">${PHONE}</a></p><p>Delivery across NYC, NJ &amp; CT</p><p><a class="btn" href="tel:${TEL}" data-track="call_click">Call ${PHONE}</a></p></div>${quoteFormHtml(locPh, needsPh)}</div></section>`;
 }
+
+/* Lukasz's own job photos already used on the site (Wix media). No stock photos. */
+const PH = {
+  bar: ['e06c28_bbba71eec96f4bec842418a79189b67e~mv2.jpg', 'Wooden bar and party rental setting by ZNC Solutions', 'znc-party-rentals'],
+  walls: ['e06c28_43074cfa6677487b8115be11d9908bfa~mv2.jpg', 'ZNC stationary gallery walls in an event space', 'znc-gallery-walls']
+};
+const photos = (h2, keys, place) => `<section class="feature"><div class="w"><h2>${h2}</h2><div class="phgrid">` +
+  keys.map(k => { const [f, alt, slug] = PH[k]; return `<figure><img src="https://static.wixstatic.com/media/${f}/v1/fit/w_800,h_800,q_80/${slug}.webp" alt="${esc(alt + (place ? ', available for ' + place + ' events' : ''))}" width="800" height="800" loading="lazy" decoding="async"></figure>`; }).join('') +
+  `</div></div></section>`;
 
 const PAGES = [
   {
@@ -96,7 +106,12 @@ const PAGES = [
 <li><a href="/party-rentals-bronx.html">Party rentals in the Bronx</a> — Riverdale, Fordham, halls and waterfront rooms.</li>
 <li><a href="/party-rentals-staten-island.html">Party rentals on Staten Island</a> — homes, halls and waterfront venues.</li>
 </ul>
-<p>Holiday receptions and New Year's Eve programs are also covered on <a href="/holiday-party-rentals.html">holiday party and NYE rentals</a>. For a wider view of New Jersey and Connecticut, see the <a href="/tri-state-event-rentals.html">tri-state overview</a>.</p>`)
+<p>Holiday receptions and New Year's Eve programs are also covered on <a href="/holiday-party-rentals.html">holiday party and NYE rentals</a>. For a wider view of New Jersey and Connecticut, see the <a href="/tri-state-event-rentals.html">tri-state overview</a>.</p>`) +
+      photos('From recent ZNC events', ['bar', 'walls'], 'New York City') +
+      section('Cotton linens, glassware and chafers on the same quote',
+        `<p>A seated dinner or buffet in New York City often needs more than furniture. Add <a href="/linen-rentals.html">cotton tablecloths and napkins</a> from the linen swatch library, wine and cocktail glasses from <a href="/tabletop-glassware-rentals.html">glassware and tabletop rentals</a>, and 8 qt <a href="/chafer-rental.html">chafing dishes</a> when the menu is served hot. Each of those pages links here so a producer can keep the floor plan on a single quote list.</p>
+<p>The same catalog also covers <a href="/event-rentals-new-jersey.html">party rentals in New Jersey</a> and <a href="/event-rentals-wayne-nj.html">event rentals in Wayne, NJ</a>, which is useful when one program has a city venue and a New Jersey rehearsal or kickoff.</p>`) +
+      planningCluster('/event-rentals-nyc.html')
   },
 
   {

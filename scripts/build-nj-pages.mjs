@@ -9,7 +9,7 @@
    no setup/installation claims, no tours, generic venue types only (no invented venues, clients or numbers). */
 import fs from 'fs';
 import path from 'path';
-import { FOOTER_HTML, navify, deliverify, quoteFormHtml } from './site-chrome.mjs';
+import { FOOTER_HTML, navify, deliverify, quoteFormHtml, planningCluster } from './site-chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -29,6 +29,8 @@ const BUSINESS = {
   image: 'https://static.wixstatic.com/media/e06c28_bbba71eec96f4bec842418a79189b67e~mv2.jpg',
   address: { '@type': 'PostalAddress', addressLocality: 'Wayne', addressRegion: 'NJ', addressCountry: 'US' },
   areaServed: [
+    { '@type': 'AdministrativeArea', name: 'North New Jersey' },
+    { '@type': 'City', name: 'New York City' },
     { '@type': 'State', name: 'New Jersey' },
     { '@type': 'State', name: 'New York' },
     { '@type': 'State', name: 'Connecticut' }
@@ -98,9 +100,9 @@ PAGES.push({
 <li><strong>Tables and chairs:</strong> 48″, 60″ and 72″ rounds, 24″ and 30″ cocktail tables, Chiavari and folding chairs, and barstools. See <a href="/table-chair-rentals.html">table and chair rental</a> and <a href="/chair-rental.html">chair rental</a>.</li>
 <li><strong>Lounge furniture:</strong> sofas, a chaise, chairs, coffee tables, a rug and pillows for receptions, openings and weddings. See <a href="/furniture-lounge-rentals.html">lounge furniture rental</a>.</li>
 <li><strong>Bars:</strong> an 8′ wooden bar, a fabric bar screen, ice tubs, shakers and coolers. See <a href="/bar-rental.html">event bar rental</a>.</li>
-<li><strong>Catering equipment:</strong> chafing dishes, food pans, heat lamps, buffet risers, trays and coffee urns. See <a href="/catering-equipment-rental.html">catering equipment rental</a> and <a href="/kitchen-equipment-rentals.html">kitchen equipment rentals</a>.</li>
+<li><strong>Catering equipment:</strong> chafing dishes, food pans, heat lamps, buffet risers, trays and coffee urns. See <a href="/chafer-rental.html">chafer rental</a>, <a href="/catering-equipment-rental.html">catering equipment rental</a> and <a href="/kitchen-equipment-rentals.html">kitchen equipment rentals</a>.</li>
 <li><strong>Wall panels:</strong> white, double-sided 4′ × 7′ panels, modular or freestanding, for gallery openings, pop-ups and event walls. A 20-foot run is 5 panels. See <a href="/wall-panels.html">wall panel rental</a>.</li>
-<li><strong>Linens, glassware and tabletop:</strong> <a href="/linen-rentals.html">linen rentals</a>, <a href="/glassware-rental-nyc.html">glassware</a> and <a href="/tabletop-glassware-rentals.html">tabletop and glassware rentals</a>.</li>
+<li><strong>Linens, glassware and tabletop:</strong> <a href="/linen-rentals.html">cotton linen rentals</a>, <a href="/glassware-rental-nyc.html">glassware</a> and <a href="/tabletop-glassware-rentals.html">tabletop and glassware rentals</a>.</li>
 </ul>`) +
     photos('From the ZNC catalog', ['bar', 'walls'], 'New Jersey') +
     section('Where we deliver in New Jersey',
@@ -115,7 +117,10 @@ PAGES.push({
       `<p>Tell us the date, venue, guest count and the pieces you want. Include the load-in window and any building access rules, because delivery timing is confirmed in your quote. Weddings, corporate holiday parties, gallery openings, fundraisers and community events can all share one quote list, and a small order is welcome too: many hosts rent only a bar, a lounge grouping or a few wall panels to add to what the venue already has.</p>
 <p>Banquet halls, restaurants, country clubs, houses of worship, school gyms, office lobbies, galleries, backyards and private homes each bring their own access questions. A note about stairs, a loading door or a narrow driveway helps us plan the delivery window before the day.</p>`) +
     section('New Jersey and New York City on one order',
-      `<p>Many New Jersey planners also book events across the Hudson. The same catalog serves <a href="/party-rentals-nyc.html">party rentals in NYC</a>, <a href="/event-rentals-nyc.html">event rentals in NYC</a> and Connecticut towns such as <a href="/party-rentals-stamford-ct.html">Stamford</a> and <a href="/party-rentals-greenwich-ct.html">Greenwich</a>. See the <a href="/tri-state-event-rentals.html">tri-state overview</a> for the full delivery area.</p>`)
+      `<p>Many New Jersey planners also book events across the Hudson. The same catalog serves <a href="/party-rentals-nyc.html">party rentals in NYC</a>, <a href="/event-rentals-nyc.html">event rentals in NYC</a> and Connecticut towns such as <a href="/party-rentals-stamford-ct.html">Stamford</a> and <a href="/party-rentals-greenwich-ct.html">Greenwich</a>. See the <a href="/tri-state-event-rentals.html">tri-state overview</a> for the full delivery area.</p>`) +
+    section('Party rentals in New Jersey on one list',
+      `<p>Hosts looking for party rentals in New Jersey start here: the same statewide catalog covers a backyard gathering in Wayne, a hall in Bergen County and a gala in Newark. Cotton linens, glassware and chafing dishes can share a quote with tables, chairs, bars and wall panels. Delivery across NYC, NJ &amp; CT.</p>`) +
+    planningCluster('/event-rentals-new-jersey.html')
 });
 
 /* ---------------- Bergen County ---------------- */
@@ -263,23 +268,26 @@ PAGES.push({
     ['Do you deliver party rentals in Wayne, NJ?', 'Yes. We deliver to homes, halls and venues across Wayne and the rest of Passaic County, with pickup after the event.'],
     ['Can I pick up in person?', 'There is no public street address or storefront. Quotes are handled by phone and email, and orders are delivered.'],
     ['What do Wayne backyard parties usually rent?', 'Round or cocktail tables, Chiavari or folding chairs, linens, a bar with ice tubs, and a propane heater or umbrella for the patio.'],
+    ['Can I add cotton linens, glassware or chafers in Wayne?', 'Yes. Cotton tablecloths and napkins, glassware and 8 qt chafing dishes can go on the same Wayne quote as tables and chairs.'],
     ['How do I get a Wayne quote?', 'Call 917-536-1245, email info@zncsolutions.com, or use the quote form with your date, venue and guest count.']
   ],
   body: () =>
     section('Party rentals in Wayne',
       `<p>Wayne is our home town in Passaic County, and Wayne events are quoted from the same catalog that serves the rest of New Jersey, New York City and Connecticut. There is no public street address; quotes are handled by phone and email, and every order is delivered and picked up.</p>`) +
     section('What Wayne planners rent',
-      `<p>Round tables in 48″, 60″ and 72″ sizes seat 6, 8–10 and 10–12 guests; 24″ and 30″ cocktail tables handle standing receptions. Chiavari chairs come in white, gold, black, silver, transparent, natural wood and dark wood. See <a href="/table-chair-rentals.html">table and chair rental</a>, <a href="/linen-rentals.html">linens</a>, <a href="/tabletop-glassware-rentals.html">tabletop and glassware</a> and <a href="/furniture-lounge-rentals.html">lounge furniture rental</a>.</p>`) +
+      `<p>Round tables in 48″, 60″ and 72″ sizes seat 6, 8–10 and 10–12 guests; 24″ and 30″ cocktail tables handle standing receptions. Chiavari chairs come in white, gold, black, silver, transparent, natural wood and dark wood. See <a href="/table-chair-rentals.html">table and chair rental</a>, <a href="/linen-rentals.html">cotton linen rentals</a>, <a href="/tabletop-glassware-rentals.html">glassware and tabletop</a> and <a href="/furniture-lounge-rentals.html">lounge furniture rental</a>.</p>`) +
     section('Backyards, halls and venues',
       `<p>Backyard parties, banquet rooms and community halls each have different needs, so tell us the guest count, the space and whether the event is indoors or outdoors. Outdoor events can add a propane heater or umbrella from the <a href="/rentals/lounge-furniture/">lounge furniture</a> catalog. Lakeside homes, clubhouses, houses of worship, school gyms and office parks around town all have their own access, so mention the driveway, the door and any steps.</p>`) +
     section('Bars and catering equipment',
-      `<p>For a graduation or holiday party, an 8′ wooden bar with ice tubs and glassware gives guests one place to gather. See <a href="/bar-rental.html">event bar rental</a>. If a caterer or family cook is serving buffet style, add chafing dishes, food pans, buffet risers and coffee urns from <a href="/catering-equipment-rental.html">catering equipment rental</a>.</p>`) +
+      `<p>For a graduation or holiday party, an 8′ wooden bar with ice tubs and glassware gives guests one place to gather. See <a href="/bar-rental.html">event bar rental</a>. If a caterer or family cook is serving buffet style, add 8 qt <a href="/chafer-rental.html">chafing dishes</a>, food pans, buffet risers and coffee urns from <a href="/catering-equipment-rental.html">catering equipment rental</a>.</p>`) +
     section('Gallery walls for Wayne shows and events',
       `<p>School art shows, library exhibits, photo walls and community displays use our white, double-sided 4′ × 7′ panels. Five panels make a 20-foot run, and modular or stationary panels can form a straight line or a corner. See <a href="/wall-panels.html">wall panel rental</a> and <a href="/portable-gallery-walls.html">portable gallery walls</a>.</p>`) +
     section('Planning tips',
       `<p>Send the date, the guest count, a rough item list and a note about the space. If you are not sure how many tables you need, give us the head count and whether guests will sit or stand, and we suggest a list. We confirm availability by email before anything is reserved.</p>`) +
     section('Nearby towns',
-      `<p>We also deliver to <a href="/party-rentals-paterson.html">Paterson</a>, <a href="/party-rentals-montclair.html">Montclair</a>, <a href="/party-rentals-morristown.html">Morristown</a>, <a href="/party-rentals-hoboken.html">Hoboken</a>, <a href="/party-rentals-bergen-county-nj.html">Bergen County</a> and the wider <a href="/party-rentals-north-jersey.html">North Jersey</a> area. For the whole state, see <a href="${HUB}">event rentals in New Jersey</a>.</p>`)
+      `<p>We also deliver to <a href="/party-rentals-paterson.html">Paterson</a>, <a href="/party-rentals-montclair.html">Montclair</a>, <a href="/party-rentals-morristown.html">Morristown</a>, <a href="/party-rentals-hoboken.html">Hoboken</a>, <a href="/party-rentals-bergen-county-nj.html">Bergen County</a> and the wider <a href="/party-rentals-north-jersey.html">North Jersey</a> area. For the whole state, see <a href="${HUB}">event rentals in New Jersey</a>.</p>`) +
+    photos('From the ZNC catalog', ['bar', 'walls'], 'Wayne') +
+    planningCluster('/event-rentals-wayne-nj.html')
 });
 
 /* ---------------- Paterson ---------------- */

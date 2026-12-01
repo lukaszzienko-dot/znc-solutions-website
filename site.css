@@ -114,3 +114,18 @@ body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
 @media(min-width:561px) and (max-width:900px){.seasonal .brand .s-sleigh{display:none}}
 @media(max-width:380px){.seasonal .brand .s-sleigh{width:100px;right:-10px;top:-19px}}
 @media(prefers-reduced-motion:reduce){.seasonal .s-sleigh{animation:none}}
+
+/* Photo grids on location and category landings (real ZNC photos only). */
+.phgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:1rem}
+.phgrid figure{margin:0}
+.phgrid img{display:block;width:100%;height:auto;border-radius:12px;aspect-ratio:1;object-fit:cover}
+@media(min-width:900px){.phgrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.phgrid{grid-template-columns:1fr}}
+/* Featured events skeleton (index stays empty until a post is approved). */
+.ev-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin:1.25rem 0}
+.ev-gallery figure{margin:0}
+.ev-gallery img,.ev-card img{display:block;width:100%;height:auto;border-radius:12px;object-fit:cover}
+.ev-meta{color:var(--muted,#555);font-size:.95rem}
+.ev-index{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem}
+.ev-head{margin-bottom:1rem}
+@media(max-width:700px){.ev-gallery{grid-template-columns:1fr}}

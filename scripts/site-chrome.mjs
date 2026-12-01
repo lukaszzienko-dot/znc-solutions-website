@@ -8,7 +8,7 @@ const GROUPS = [
   ['Rentals', [
     ['/rentals/', 'All rentals'], ['/table-chair-rentals.html', 'Table & chair rentals'], ['/furniture-lounge-rentals.html', 'Event furniture & lounge'],
     ['/linen-rentals.html', 'Linen rentals'], ['/rentals/bars/', 'Bar rentals'], ['/tabletop-glassware-rentals.html', 'Tabletop & glassware'],
-    ['/kitchen-equipment-rentals.html', 'Kitchen equipment'], ['/glassware-rental-nyc.html', 'Glassware rental'], ['/catering-equipment-rental.html', 'Catering equipment'],
+    ['/kitchen-equipment-rentals.html', 'Kitchen equipment'], ['/glassware-rental-nyc.html', 'Glassware rental'], ['/catering-equipment-rental.html', 'Catering equipment'], ['/chafer-rental.html', 'Chafer rental'],
     ['/bar-rental.html', 'Bar setups & barware'], ['/chair-rental.html', 'Chair rental'], ['/wall-panels.html', 'Gallery wall panels'], ['/holiday-party-rentals.html', 'Holiday party & NYE rentals']]],
   ['New Jersey', [
     ['/event-rentals-new-jersey.html', 'New Jersey event rentals'], ['/party-rentals-bergen-county-nj.html', 'Bergen County'], ['/party-rentals-essex-county-newark-nj.html', 'Newark & Essex County'],
@@ -33,6 +33,21 @@ const PINTEREST_LINK = `<a href="${PINTEREST_URL}" rel="noopener" target="_blank
 export const FOOTER_HTML = `<footer><div class="w fnav"><div class="fcol"><strong>ZNC SOLUTIONS</strong><br>Party rentals<br>Delivery across NYC, NJ &amp; CT<br><a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a><br><a href="tel:${TEL}">${PHONE}</a><br>${PINTEREST_LINK}</div>` +
   GROUPS.map(([h, l]) => `<div class="fcol"><p class="fh">${esc(h)}</p><ul>${l.map(([u, t]) => `<li><a href="${u}">${esc(t)}</a></li>`).join('')}</ul></div>`).join('') +
   `</div><div class="w fcopy">© <span id="year"></span> ZNC Solutions · Wayne, NJ</div></footer>`;
+
+/* Cross-links among the Nov 30 planning landings (event rentals NYC, party rentals NJ,
+   Wayne, glassware/tabletop, cotton linens, chafer). Omit the current page. */
+export const PLANNING_PAGES = [
+  ['/event-rentals-nyc.html', 'Event rentals NYC'],
+  ['/event-rentals-new-jersey.html', 'Party rentals in New Jersey'],
+  ['/event-rentals-wayne-nj.html', 'Wayne, NJ event rentals'],
+  ['/tabletop-glassware-rentals.html', 'Glassware and tabletop rentals'],
+  ['/linen-rentals.html', 'Cotton linen rentals'],
+  ['/chafer-rental.html', 'Chafer rental'],
+];
+export function planningCluster(self, heading = 'Related rental pages') {
+  const links = PLANNING_PAGES.filter(([u]) => u !== self && u !== '/' + self);
+  return `<section class="feature"><div class="w"><h2>${heading}</h2><p class="cat-links">${links.map(([u, t]) => `<a href="${u}">${t}</a>`).join('')}</p></div></section>`;
+}
 
 /* Homepage footer: same New Jersey and New York & Connecticut location columns as the inner pages (footer only; no location
    section in the homepage body). The blog is linked from inner pages only, not from the homepage. */
@@ -133,7 +148,8 @@ export function navify(html) {
 /* Honest delivery line below the hero (never inside it) on the homepage and key rental pages. No setup claim, no prices. */
 export const DELIVERY_PAGES = ['index.html', 'table-chair-rentals.html', 'furniture-lounge-rentals.html', 'linen-rentals.html', 'tabletop-glassware-rentals.html',
   'kitchen-equipment-rentals.html', 'wall-panels.html', 'party-rentals-nyc.html', 'event-rentals-nyc.html', 'glassware-rental-nyc.html', 'catering-equipment-rental.html', 'bar-rental.html',
-  'chair-rental.html', 'trade-accounts.html', 'tri-state-event-rentals.html',
+  'chair-rental.html', 'trade-accounts.html', 'tri-state-event-rentals.html', 'chafer-rental.html',
+  'event-rentals-new-jersey.html', 'event-rentals-wayne-nj.html',
   'party-rentals-manhattan.html', 'party-rentals-brooklyn.html', 'party-rentals-queens.html', 'party-rentals-bronx.html', 'party-rentals-staten-island.html'];
 const STRIP = `<div class="dstrip"><div class="w">Delivery and pickup across NY, NJ and CT · <a href="tel:${TEL}" data-track="call_click">Call ${PHONE}</a> · <a href="#contact">Request a quote</a></div></div>`;
 export function deliverify(html, file) {

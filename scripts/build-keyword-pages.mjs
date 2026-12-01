@@ -7,7 +7,7 @@
    TODO(prices): no prices are shown anywhere. Pending Lukasz's price list; do not add placeholder prices.
    TODO(delivery-timing): no order cut-off or delivery-timing promise. Add only after Lukasz confirms the exact policy. */
 import fs from 'fs'; import path from 'path'; import vm from 'vm';
-import { FOOTER_HTML, navify, deliverify } from './site-chrome.mjs';
+import { FOOTER_HTML, navify, deliverify, planningCluster } from './site-chrome.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -33,7 +33,7 @@ const stars = n => `<span class="tm-stars" role="img" aria-label="${n} out of 5 
 const review = name => { const r = R.find(x => x.name === name); if (!r || !r.text || r.text.trim().toLowerCase() === 'no text') throw new Error('No review text: ' + name); return r; };
 const teaser = names => `<section class="feature tm-list"><div class="w"><h2>What customers say</h2><p class="small">From Google reviews, shown exactly as written.</p><div class="tm-grid">${names.map(review).map(r => `<article class="tm"><h3 class="tm-name">${esc(r.name)}</h3>${stars(r.stars)}<p class="tm-text">${esc(r.text)}</p></article>`).join('')}</div><p class="tm-more"><a href="/testimonials">Read all testimonials</a></p></div></section>`;
 const callBtns = `<a class="btn" href="#contact">Request a Quote</a> <a class="btn btn-o" href="tel:${TEL}">Call ${PHONE}</a>`;
-const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#business', name: 'ZNC Solutions', url: SITE + '/', telephone: '+1-917-536-1245', email: 'info@zncsolutions.com', address: { '@type': 'PostalAddress', addressLocality: 'Wayne', addressRegion: 'NJ', addressCountry: 'US' }, areaServed: [{ '@type': 'State', name: 'New York' }, { '@type': 'State', name: 'New Jersey' }, { '@type': 'State', name: 'Connecticut' }] };
+const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#business', name: 'ZNC Solutions', url: SITE + '/', telephone: '+1-917-536-1245', email: 'info@zncsolutions.com', address: { '@type': 'PostalAddress', addressLocality: 'Wayne', addressRegion: 'NJ', addressCountry: 'US' }, areaServed: [{ '@type': 'City', name: 'New York City' }, { '@type': 'AdministrativeArea', name: 'North New Jersey' }, { '@type': 'State', name: 'New York' }, { '@type': 'State', name: 'New Jersey' }, { '@type': 'State', name: 'Connecticut' }] };
 
 const PAGES = [
 {
@@ -56,7 +56,7 @@ const PAGES = [
     ['How do I get a glassware quote?', 'Add glasses to your quote list on this page and send it with your date, venue and quantities, or call 917-536-1245 or email info@zncsolutions.com.'],
   ],
   reviews: ['UK Mission Press Office', 'Camillya Lima'],
-  related: [['/holiday-party-rentals.html', 'Holiday Party & NYE Rentals'], ['/tabletop-glassware-rentals.html', 'Tabletop & Glassware Rentals'], ['/bar-rental.html', 'Bar Rental'], ['/rentals/glassware/', 'All glassware'], ['/rentals/barware/', 'Barware'], ['/catering-equipment-rental.html', 'Catering Equipment Rental'], ['/trade-accounts.html', 'Trade Accounts']],
+  related: [['/holiday-party-rentals.html', 'Holiday Party & NYE Rentals'], ['/tabletop-glassware-rentals.html', 'Tabletop & Glassware Rentals'], ['/bar-rental.html', 'Bar Rental'], ['/rentals/glassware/', 'All glassware'], ['/rentals/barware/', 'Barware'], ['/linen-rentals.html', 'Cotton Linen Rentals'], ['/chafer-rental.html', 'Chafer Rental'], ['/catering-equipment-rental.html', 'Catering Equipment Rental'], ['/trade-accounts.html', 'Trade Accounts']],
   form: 'Glasses you need, quantities, date, venue',
 },
 {
@@ -73,16 +73,42 @@ const PAGES = [
     ['Coffee service', 'For breakfast meetings, dessert courses and late-night coffee.', ['100-cup-coffee-maker', '30-cup-coffee-maker', 'stainless-steel-samovar', 'french-press-32-oz']],
     ['Back-of-house basics', 'Bus tubs and bins to keep service moving and the room clean.', ['bus-tub', '32-gallon-garbage-bin', 'cutting-boards']],
   ],
-  guide: `<h2>Catering equipment rental vs. kitchen equipment</h2><p>This page covers the equipment guests see or that sits on the service line: chafers, buffet displays, serving pieces and coffee. If you are cooking on-site and need ovens, fryers, burners, proofing cabinets or refrigeration, see <a href="/kitchen-equipment-rentals.html">Kitchen Equipment Rentals</a>. Many caterers book both on one quote.</p><h3>Planning a buffet</h3><p>Count the hot dishes on the menu to set the number of chafers, then add fuel for the length of service. Risers and trays help the cold side of a buffet read as full. Let us know if the venue restricts open flames, so we can plan electric hot holding instead.</p>`,
+  guide: `<h2>Catering equipment rental vs. kitchen equipment</h2><p>This page covers the equipment guests see or that sits on the service line: chafers, buffet displays, serving pieces and coffee. If you are cooking on-site and need ovens, fryers, burners, proofing cabinets or refrigeration, see <a href="/kitchen-equipment-rentals.html">Kitchen Equipment Rentals</a>. Many caterers book both on one quote.</p><p>For chafing dishes, food pans and fuel on their own, see <a href="/chafer-rental.html">chafer rental</a>.</p><h3>Planning a buffet</h3><p>Count the hot dishes on the menu to set the number of chafers, then add fuel for the length of service. Risers and trays help the cold side of a buffet read as full. Let us know if the venue restricts open flames, so we can plan electric hot holding instead.</p>`,
   faqs: [
     ['What catering equipment do you rent?', 'Chafing dishes, full-size food pans, chafing fuel, a heat lamp, bain-marie, electric warming cabinet, buffet risers and displays, trays, serving utensils, 30- and 100-cup coffee makers and a samovar, plus ovens and other kitchen equipment on our kitchen equipment page.'],
     ['Do you work with caterers on repeat events?', 'Yes. See our trade accounts page, or call 917-536-1245 to talk about recurring orders.'],
     ['Where do you deliver catering equipment?', 'Across New York City, New Jersey and Connecticut. Share the venue and load-in details with your quote request.'],
   ],
   reviews: ['Annie Gonzalez', 'Kathleen Reddington'],
-  related: [['/kitchen-equipment-rentals.html', 'Kitchen Equipment Rentals'], ['/rentals/serving-display/', 'Serving & display'], ['/rentals/coffee-tea-service/', 'Coffee & tea service'], ['/tabletop-glassware-rentals.html', 'Tabletop & Glassware Rentals'], ['/glassware-rental-nyc.html', 'Glassware Rental NYC'], ['/trade-accounts.html', 'Trade Accounts']],
+  related: [['/chafer-rental.html', 'Chafer Rental'], ['/kitchen-equipment-rentals.html', 'Kitchen Equipment Rentals'], ['/rentals/serving-display/', 'Serving & display'], ['/rentals/coffee-tea-service/', 'Coffee & tea service'], ['/tabletop-glassware-rentals.html', 'Tabletop & Glassware Rentals'], ['/glassware-rental-nyc.html', 'Glassware Rental NYC'], ['/trade-accounts.html', 'Trade Accounts']],
   form: 'Equipment you need, quantities, date, venue, power',
   areas: `<h2>Catering equipment rental in New Jersey</h2><p>Caterers, venues and hosts across New Jersey book the same chafing dishes, food pans, buffet risers and coffee urns for weddings, galas, school and church events and office lunches. We deliver to Bergen, Essex, Hudson, Passaic and Morris Counties. See <a href="/event-rentals-new-jersey.html">event rentals in New Jersey</a>, <a href="/party-rentals-bergen-county-nj.html">party rentals in Bergen County</a>, <a href="/party-rentals-essex-county-newark-nj.html">party rentals in Newark and Essex County</a> and <a href="/party-rentals-morristown.html">party rentals in Morristown</a>.</p><h2>Chafing dish rental in NYC</h2><p>For buffets in Manhattan offices, Brooklyn lofts and Queens halls, 8 qt chafing dishes with full-size food pans and fuel keep hot dishes on the line through service. Tell us the number of hot dishes and the length of service and we suggest a count. See <a href="/event-rentals-nyc.html">event rentals NYC</a>, <a href="/party-rentals-manhattan.html">party rentals in Manhattan</a> and <a href="/party-rentals-brooklyn.html">party rentals in Brooklyn</a>.</p>`,
+},
+{
+  file: 'chafer-rental.html', crumb: 'Chafer Rental', h1: 'Chafer Rental for Buffets and Hot Service',
+  title: 'Chafer Rental | Chafing Dishes & Food Pans | ZNC',
+  desc: 'Chafer rental for NYC, NJ and CT buffets: 8 qt chafing dishes, full-size food pans and fuel. Build a quote list or call 917-536-1245.',
+  ey: 'Chafing dishes · Pans · Fuel', hero: 'chafing-dish-8-qt',
+  heroAlt: '8 qt chafing dish, a chafer rental from ZNC Solutions for NYC, NJ and CT events',
+  intro: `8 qt chafing dishes, full-size food pans and fuel for buffets, family-style service and hot holding at events in New York City, New Jersey and Connecticut. Add each piece to your quote list, or call 917-536-1245.`,
+  specs: ['8 qt chafing dishes', 'Full-size 8 qt chafer food pans', 'Sterno fuel by the can or case', 'Quoted with the rest of the buffet line'],
+  sections: [
+    ['Chafing dishes and pans', 'The 8 qt chafer holds a full-size food pan, which is the usual size for a hot dish on a buffet line. Rent the dish, the pan, or both, depending on what the caterer already has.', ['chafing-dish-8-qt', 'full-size-chafer-food-pan-8-qt']],
+    ['Fuel for the service window', 'Sterno is available by the can or the case. Tell us how long the buffet will stay open and whether the venue allows an open flame, so the quote can include fuel or point you to electric hot holding instead.', ['sterno-can-or-case']],
+  ],
+  guide: `<h2>How to plan chafer rental for a buffet</h2><p>Start with the hot dishes on the menu, not the guest count alone. One 8 qt chafing dish usually covers one hot item on the line. A long reception, a second buffet table or a dish that runs out quickly may need a spare chafer or an extra pan ready to swap in. Share the menu, the guest count and the length of service, and we help settle the quantities on the quote.</p><p>This page is only about chafing dishes, pans and fuel. Trays, risers, heat lamps, a bain-marie, an electric warming cabinet, serving utensils and coffee urns live on <a href="/catering-equipment-rental.html">catering equipment rental</a>. Ovens, fryers, burners and refrigeration are on <a href="/kitchen-equipment-rentals.html">kitchen equipment rentals</a>. Most buffet events book the chafer set together with those pages on one list.</p><h3>Open flames and electric alternatives</h3><p>Some halls, office buildings and galleries restrict open flames. If the venue has that rule, say so in the quote request. A heat lamp, bain-marie or electric warming cabinet from the catering equipment page can hold food without Sterno.</p><h3>Plates, linens and glassware on the same order</h3><p>Chafers sit on the buffet; guests still need plates, serving pieces, <a href="/linen-rentals.html">cotton linens</a> and <a href="/tabletop-glassware-rentals.html">glassware and tabletop</a>. Add them to the same quote so delivery arrives together.</p>` +
+    planningCluster('/chafer-rental.html'),
+  faqs: [
+    ['What chafers do you rent?', 'An 8 qt chafing dish and a matching full-size 8 qt food pan, plus Sterno fuel by the can or case.'],
+    ['How many chafers do I need?', 'Plan one chafer per hot dish on the buffet, then add a spare for a long service or a second line. Send the menu, guest count and service length and we confirm the count on the quote.'],
+    ['Do you rent fuel with the chafers?', 'Yes. Sterno is available by the can or the case. Tell us if the venue restricts open flames so we can include fuel or suggest electric hot holding instead.'],
+    ['Is this the same as catering equipment rental?', 'No. This page is only chafing dishes, pans and fuel. The wider buffet line — trays, risers, heat lamps, coffee and serving pieces — is on our catering equipment rental page, and we quote them together.'],
+    ['How do I get a chafer rental quote?', 'Add items to your quote list on this page and send it with your date and venue, call 917-536-1245, email info@zncsolutions.com, or use the quote form.'],
+  ],
+  noReviews: true,
+  related: [['/catering-equipment-rental.html', 'Catering Equipment Rental'], ['/kitchen-equipment-rentals.html', 'Kitchen Equipment Rentals'], ['/tabletop-glassware-rentals.html', 'Tabletop & Glassware Rentals'], ['/linen-rentals.html', 'Cotton Linen Rentals'], ['/event-rentals-nyc.html', 'Event Rentals NYC'], ['/event-rentals-new-jersey.html', 'Event Rentals New Jersey'], ['/event-rentals-wayne-nj.html', 'Wayne, NJ Event Rentals'], ['/trade-accounts.html', 'Trade Accounts']],
+  form: 'Number of chafers, pans, fuel, date, venue, any open-flame limits',
+  areas: `<h2>Chafer rental in NYC, New Jersey and Connecticut</h2><p>The same 8 qt chafing dishes go to buffets in Manhattan offices, Brooklyn lofts, New Jersey halls and Connecticut receptions. See <a href="/event-rentals-nyc.html">event rentals NYC</a>, <a href="/event-rentals-new-jersey.html">event rentals in New Jersey</a>, <a href="/event-rentals-wayne-nj.html">party rentals in Wayne, NJ</a> and the <a href="/tri-state-event-rentals.html">tri-state overview</a>. Delivery across NYC, NJ &amp; CT.</p>`,
 },
 {
   file: 'bar-rental.html', crumb: 'Bar Rental', h1: 'Modern Bar Rentals in NYC, NJ & CT',
