@@ -8,6 +8,7 @@
    Rules: no prices, no street address, Wayne, NJ is the only public location (never "from Wayne, NJ"),
    no setup/installation claims, no tours, generic venue types only (no invented venues, clients or numbers). */
 import fs from 'fs';
+import { proof } from './local-proof.mjs';
 import path from 'path';
 import { FOOTER_HTML, navify, deliverify, quoteFormHtml } from './site-chrome.mjs';
 import { imgTag } from './img.mjs';
@@ -548,7 +549,7 @@ const counts = [];
 for (const P of PAGES) {
   assertMeta(P);
   const URL = '/' + P.file;
-  const body = P.body() + (EXTRA[P.file] || '') + njMore(P.file);
+  const body = P.body() + proof(P.file) + (EXTRA[P.file] || '') + njMore(P.file);
   const quick = `<p>${P.links.map(([u, t]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>`;
   const mainInner = `<section class="hero"><div class="w"><div class="ey">${P.ey}</div><h1>${esc(P.h1)}</h1><p>${P.intro}</p><p>${callBtns}</p>${quick}</div></section>` +
     body + faqBlock(P.faqH2, P.faqs) + contactBlock(P.formH2, P.locPh, P.needsPh);

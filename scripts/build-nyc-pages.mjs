@@ -5,6 +5,7 @@
    then  node scripts/build-items.mjs  (footer/nav/sitemap refresh).
    If this script or build-items.mjs rewrites vercel.json in an unrelated way, revert that file. */
 import fs from 'fs';
+import { proof } from './local-proof.mjs';
 import path from 'path';
 import { FOOTER_HTML, navify, deliverify, quoteFormHtml } from './site-chrome.mjs';
 
@@ -377,7 +378,7 @@ const counts = [];
 for (const P of PAGES) {
   assertMeta(P);
   const URL = '/' + P.file;
-  const body = P.body() + (NJX[P.file] || '');
+  const body = P.body() + proof(P.file) + (NJX[P.file] || '');
   const faqHtml = faqBlock(P.faqH2, P.faqs);
   const contact = contactBlock(P.formH2, P.locPh, P.needsPh);
   const mainInner = `<section class="hero"><div class="w"><div class="ey">${P.ey}</div><h1>${esc(P.h1)}</h1><p>${P.intro}</p><p>${callBtns}</p></div></section>` + body + faqHtml + contact;
