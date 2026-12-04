@@ -127,14 +127,14 @@ export function navify(html) {
   const QB = /id="?contact"?[\s>]/.test(html) ? QUOTEBAR.replace('href="/contact.html"', 'href="#contact"') : QUOTEBAR;
   html = html.replace(/<a class="quotebar"[^>]*>[^<]*<\/a>/, '');
   html = html.replace(CALLBAR, CALLBAR + QB);
-  return speedify(seasonify(ogify(formify(html))));
+  return schemify(telify(speedify(seasonify(ogify(formify(html))))));
 }
 
 /* Sitewide performance hints: defer catalog/app scripts, preconnect Wix when a page still loads Wix images. Idempotent. */
 export function speedify(html) {
   html = html.replace(/<script src="(\/(?:catalog|app)\.js)"(?![^>]*defer)><\/script>/g, '<script src="$1" defer><\/script>');
   html = html.replace(/<script src=(\/(?:catalog|app)\.js)>/g, '<script src="$1" defer>');
-  if (/static\.wixstatic\.com/.test(html) && !/rel="?preconnect"? href="?https:\/\/static\.wixstatic\.com/.test(html)) {
+  if (/<(?:img|source)\b[^>]*static\.wixstatic\.com/.test(html) && !/rel="?preconnect"? href="?https:\/\/static\.wixstatic\.com/.test(html)) {
     html = html.replace(/<link rel="?stylesheet"? href="?\/site\.css"?>/, '<link rel="preconnect" href="https://static.wixstatic.com"><link rel="stylesheet" href="/site.css">');
   }
   return html;
@@ -162,8 +162,63 @@ export function applyFooters(root) {
     const p = path.join(root, f); const s = fs.readFileSync(p, 'utf8');
     const foot = f === 'index.html' ? HOME_FOOTER_HTML : FOOTER_HTML;
     let n = /<footer[\s>]/.test(s) ? s.replace(/<footer[\s\S]*?<\/footer>/, () => foot) : s.replace(/(<a class="?callbar|<script src="?\/app\.js|<\/body>)/, m => foot + m);
-    n = deliverify(navify(n), f);
+    n = schemify(telify(deliverify(navify(n), f)), f);
     if (n !== s) { fs.writeFileSync(p, n); out.push(f); }
   }
   return out;
+}
+
+/* ---------- Technical consistency passes (no visible copy changes) ---------- */
+/* 1) Tap-to-call: wrap already-visible "917-536-1245" text (outside any link, button, form field, script or style) in a tel: link. Idempotent. */
+export function telify(html) {
+  const hi = html.indexOf('</head>'); if (hi < 0) return html;
+  const head = html.slice(0, hi), rest = html.slice(hi);
+  let out = '', depth = { a: 0, skip: 0 };
+  const SKIP = /^(script|style|textarea|option|button|label|title|noscript)$/i;
+  for (const tok of rest.split(/(<[^>]+>)/)) {
+    if (tok.startsWith('<') && tok.endsWith('>')) {
+      const m = tok.match(/^<(\/?)([a-zA-Z0-9]+)/);
+      if (m) {
+        const closing = m[1] === '/', name = m[2].toLowerCase();
+        if (name === 'a') depth.a += closing ? -1 : 1;
+        else if (SKIP.test(name)) depth.skip += closing ? -1 : 1;
+      }
+      out += tok; continue;
+    }
+    out += (depth.a > 0 || depth.skip > 0) ? tok : tok.replace(/917-536-1245/g, `<a href="tel:${TEL}" data-track="call_click">${PHONE}</a>`);
+  }
+  return head + out;
+}
+
+/* 2) One LocalBusiness identity everywhere: same @id, name, url, email, telephone, address (Wayne, NJ only, no street) and the NY/NJ/CT service area.
+   Pages that already declare a LocalBusiness are normalized; the main service/info pages that had none get the shared node. */
+const SITE = 'https://zncsolutions.com';
+const LB_BASE = () => ({ '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': `${SITE}/#business`, name: 'ZNC Solutions', url: `${SITE}/`, email: 'info@zncsolutions.com', telephone: '+1-917-536-1245',
+  address: { '@type': 'PostalAddress', addressLocality: 'Wayne', addressRegion: 'NJ', addressCountry: 'US' } });
+const STATES = ['New York', 'New Jersey', 'Connecticut'];
+const LB_PAGES = new Set(['about.html', 'table-chair-rentals.html', 'linen-rentals.html', 'tabletop-glassware-rentals.html', 'kitchen-equipment-rentals.html', 'tri-state-event-rentals.html', 'testimonials.html']);
+function normLB(n) {
+  const b = LB_BASE(); const o = { ...n };
+  o['@id'] = b['@id']; o.name = b.name; o.url = b.url; o.email = b.email; o.telephone = b.telephone; o.address = b.address;
+  const as = Array.isArray(o.areaServed) ? o.areaServed.slice() : (o.areaServed ? [o.areaServed] : []);
+  const has = s => as.some(x => (typeof x === 'string' ? x : x && x.name) === s);
+  for (const s of STATES) if (!has(s)) as.push({ '@type': 'State', name: s });
+  o.areaServed = as; return o;
+}
+export function schemify(html, file) {
+  let found = false;
+  html = html.replace(/<script type="?application\/ld\+json"?>([\s\S]*?)<\/script>/g, (m, json) => {
+    if (!/"@type":\s*"LocalBusiness"/.test(json)) return m;
+    let d; try { d = JSON.parse(json); } catch { return m; }
+    const fix = n => (n && n['@type'] === 'LocalBusiness') ? normLB(n) : n;
+    const nd = Array.isArray(d) ? d.map(fix) : d['@graph'] ? { ...d, '@graph': d['@graph'].map(fix) } : fix(d);
+    found = true;
+    if (JSON.stringify(nd) === JSON.stringify(d)) return m;
+    return m.replace(json, JSON.stringify(nd));
+  });
+  if (!found && file && LB_PAGES.has(file) && !/"@type":\s*"LocalBusiness"/.test(html)) {
+    const node = normLB(LB_BASE());
+    html = html.replace('</head>', `<script type="application/ld+json">${JSON.stringify(node)}</script></head>`);
+  }
+  return html;
 }
