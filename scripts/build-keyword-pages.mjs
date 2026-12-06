@@ -154,9 +154,64 @@ const PAGES = [
     ['How many guests does a round table seat?', 'A 48 inch round seats 6, a 60 inch round seats 8 to 10 and a 72 inch round seats 10 to 12.'],
     ['How do I get a table rental quote?', 'Add tables to your quote list on this page and send it with your date, venue and guest count, or call 917-536-1245 or email info@zncsolutions.com.'],
   ],
-  reviews: ['Lindsey Rupp', 'Zeena Arturo'],
+  reviews: ['Kathleen Reddington', 'Zeena Arturo'],
+  previewOnly: true,
   related: [['/chair-rental.html', 'Chair Rental'], ['/table-chair-rentals.html', 'Table & Chair Rentals'], ['/rentals/tables/', 'All tables'], ['/linen-rentals.html', 'Linen Rentals'], ['/bar-rental.html', 'Bar Rental'], ['/trade-accounts.html', 'Trade Accounts']],
   form: 'Tables you need, quantities, date, venue',
+},
+{
+  file: 'corporate-event-lounge-rentals-nyc.html', crumb: 'Corporate Event Lounge Rentals NYC', h1: 'Corporate Event Lounge Rentals in NYC',
+  title: 'Corporate Event Lounge Rentals NYC | Sofas & Bars | ZNC',
+  desc: 'Lounge furniture, bars and cocktail tables for corporate events in NYC, NJ and CT: sofas, chairs, coffee tables, rugs and coat check. Call 917-536-1245.',
+  ey: 'Lounge · Bars · Cocktail tables · Coat check', hero: 'mustard-velvet-tufted-couch',
+  heroAlt: 'Mustard velvet tufted couch, a lounge furniture rental from ZNC Solutions for corporate events in NYC, NJ and CT',
+  intro: `Lounge seating, bars, cocktail tables and coat check pieces for product launches, client receptions, offsites and holiday parties in New York City, New Jersey and Connecticut, delivered and picked up after the event.`,
+  specs: ['Sofas, a chaise, armless chairs and coffee tables', 'Wooden bar and fabric bar screen', '24″ and 30″ round cocktail tables', 'Coat rack, hangers and ticket numbers'],
+  sections: [
+    ['Lounge seating', 'Sofas, a chaise and chairs to turn part of a floor into a place where clients and guests settle in.', ['mustard-velvet-tufted-couch', 'curved-green-velvet-chaise-lounge', 'green-corduroy-two-seater-sofa', 'green-corduroy-armless-chair', 'velowra-couch']],
+    ['Coffee tables, side table, rug &amp; pillows', 'Low tables for drinks and a rug and pillows to pull a seating group together.', ['sculptural-glass-coffee-table', 'organic-carved-wood-coffee-table', 'fleetwood-black-coffee-table', 'glossy-green-cylindrical-side-table', '9-x12-area-rug', 'blue-velvet-accent-pillows-set-of-2']],
+    ['Bar &amp; cocktail tables', 'A wooden bar for the drinks line, a fabric screen in any tablecloth fabric (optional logo), and small round tables for standing guests.', ['8-wooden-bar', 'custom-fabric-bar-screen', 'round-cocktail-tables', 'x-back-barstool', 'white-chiavari-barstool', 'black-wooden-barstool']],
+    ['Coat check', 'For winter receptions and evening events where guests arrive in coats.', ['coat-rack', 'hangers', 'coat-check-ticket-numbers']],
+    ['Terrace &amp; outdoor lounge', 'For a rooftop or terrace reception.', ['modern-5-piece-outdoor-set', 'propane-outdoor-heater', 'outdoor-umbrella', 'umbrella-stand']],
+  ],
+  guide: `<h2>Planning a lounge for a corporate event</h2><p>Start with what the lounge is for. A client reception needs small seating groups that make conversation easy, a product launch needs room to circulate around the product, and a holiday party mostly needs places to rest between the bar and the buffet. Choose a sofa or chaise as the anchor of each group, add one or two chairs facing it and a coffee table in the middle, then lay the rug under the whole group. Keep a clear path from the entrance to the bar.</p><p>Cocktail tables and a bar usually go on the same quote as the lounge, so the whole room is planned together. Bar rental here means the bar furniture and equipment, not bartending. For glassware, see <a href="/glassware-rental-nyc.html">glassware rental</a>, and for tables, chairs and linens, see <a href="/table-chair-rentals.html">table &amp; chair rentals</a> and <a href="/linen-rentals.html">linen rentals</a>. For a full list of sofas, chairs and tables, see <a href="/furniture-lounge-rentals.html">lounge furniture rentals</a>.</p><h2>What to send for a corporate quote</h2><p>Send the event date, the venue and the borough or town, the guest count, which pieces you want and how many, and the building's load-in rules such as a freight elevator, loading dock or delivery window. Corporate venues in NYC often set strict windows, so send these early. We reply with availability and a quote.</p>`,
+  faqs: [
+    ['What lounge furniture can I rent for a corporate event?', 'Sofas, a curved chaise, a two-seater sofa and armless chairs, glass, wood and black coffee tables, a side table, a 9 by 12 foot rug, accent pillows, and an outdoor set with a patio heater and umbrellas.'],
+    ['Can lounge furniture, a bar and cocktail tables go on one quote?', 'Yes. Lounge pieces, the wooden bar, the fabric bar screen, cocktail tables, barstools and coat check items can all be quoted together.'],
+    ['Do you deliver corporate event rentals in NYC?', 'Yes. We deliver across New York City, New Jersey and Connecticut and pick up after the event. Send the venue, the freight elevator or loading dock details and your load-in window with the quote request.'],
+    ['Do you rent coat check items?', 'Yes. A coat rack, hangers and coat check ticket numbers are in the catalog.'],
+    ['How do I get a corporate lounge rental quote?', 'Add pieces to your quote list on this page and send it with your date, venue and guest count, or call 917-536-1245 or email info@zncsolutions.com.'],
+  ],
+  reviews: ['UK Mission Press Office', 'Kathleen Reddington'],
+  previewOnly: true,
+  related: [['/furniture-lounge-rentals.html', 'Lounge Furniture Rentals'], ['/bar-rental.html', 'Bar Rental'], ['/event-rentals-nyc.html', 'Event Rentals NYC'], ['/party-rentals-manhattan.html', 'Manhattan Party Rentals'], ['/glassware-rental-nyc.html', 'Glassware Rental'], ['/trade-accounts.html', 'Trade Accounts']],
+  form: 'Lounge pieces, bar items, date, venue, guest count',
+},
+{
+  file: 'trade-show-wall-panel-rentals.html', crumb: 'Trade Show Wall Panel Rentals', h1: 'Trade Show Wall Panel Rentals in NYC, NJ & CT',
+  title: 'Trade Show Wall Panel Rentals | 4×7 Panels | ZNC',
+  desc: 'Rent rigid, double-sided 4×7 wall panels for trade shows and exhibits in NYC, NJ and CT. Use our quote checklist for delivery and pickup. Call 917-536-1245.',
+  ey: 'Trade shows · Exhibits · Pop-ups', hero: 'wall-panel-system',
+  heroAlt: 'White 4 by 7 foot wall panels, rented by ZNC Solutions for trade shows and exhibits in NYC, NJ and CT',
+  intro: `Rigid, double-sided 4′ × 7′ white wall panels for trade show booths, exhibits and brand activations, delivered and picked up on your show schedule across New York, New Jersey and Connecticut.`,
+  specs: ['4′ wide × 7′ tall per panel, double-sided', 'Modular runs or freestanding walls', '20-ft run = 5 panels', 'Delivery and pickup windows on the quote'],
+  sections: [
+    ['Wall panels', 'The same rigid panels we rent to galleries, in white, as a run or as freestanding walls. A panel can also be covered in the fabric of your choice as a room divider.', ['wall-panel-system', 'room-divider']],
+    ['Tables for the booth', 'A rectangular table for a counter or product display, and small round tables for standing conversations.', ['rectangular-tables', 'round-cocktail-tables']],
+    ['A lounge corner', 'Seating and a coffee table for meetings with clients at the booth.', ['mustard-velvet-tufted-couch', 'green-corduroy-armless-chair', 'sculptural-glass-coffee-table', 'x-back-barstool']],
+  ],
+  guide: `<h2>Planning wall panels for a trade show</h2><p>Add up the wall length you want and divide by 4 feet to get a panel count: a 20-foot wall is 5 panels, and a 12-foot wall is 3. Decide whether the panels run in a straight line, turn a corner to make a booth, or stand on their own, and whether both faces will be used, since the panels are double-sided. Hang signage or graphics on the white face, or leave it clean. These are rigid freestanding panels, not pipe and drape and not printed step-and-repeats. Check the show organizer's rules for wall height and fire code before you order. To sketch a layout, use the <a href="/wall-builder.html">online wall planner</a> or the <a href="/wall-visualizer.html">photo visualizer</a>; both send your plan to us as a quote request. More detail is on the <a href="/wall-panels.html">wall panels page</a>.</p><h2>Trade show quote checklist</h2><p>Send us these details with your request, and we will confirm availability before anything is reserved.</p><ol class="checklist"><li><strong>Show and venue:</strong> the show name, the venue and hall or booth number, and the city.</li><li><strong>Delivery date and time:</strong> the day and the window when the panels can arrive at the venue.</li><li><strong>Pickup date and time:</strong> the day and the window after the show closes.</li><li><strong>Wall length or panel count:</strong> total feet, or the number of panels, and the layout.</li><li><strong>Faces used:</strong> one side or both sides of each panel.</li><li><strong>Venue access:</strong> loading dock or freight elevator, any delivery rules from the show, and how far the panels travel from the dock.</li><li><strong>Other rentals:</strong> tables, seating, a coffee table or anything else for the booth.</li><li><strong>On-site contact:</strong> a name and phone number for the delivery.</li></ol><p><a class="btn" href="#contact">Send this checklist with the quote form</a> <a class="btn btn-o" href="mailto:info@zncsolutions.com?subject=Trade%20show%20wall%20panel%20quote&amp;body=Show%20and%20venue%3A%0AHall%20or%20booth%20number%3A%0ADelivery%20date%20and%20time%20window%3A%0APickup%20date%20and%20time%20window%3A%0AWall%20length%20or%20panel%20count%3A%0ALayout%3A%0AFaces%20used%3A%0AVenue%20access%20(dock%20or%20freight%20elevator)%3A%0AOther%20rentals%3A%0AOn-site%20contact%3A">Email the checklist</a></p>`,
+  faqs: [
+    ['What size are the trade show wall panels?', 'Each panel is 4 feet wide and 7 feet tall, rigid and double-sided. A 20-foot run is 5 panels.'],
+    ['What should I send for a trade show wall panel quote?', 'The show and venue, the delivery date and time window, the pickup date and time window, the wall length or panel count and layout, how you will use each face, the dock or freight elevator details and an on-site contact.'],
+    ['Do you deliver and pick up on a trade show schedule?', 'Yes. We deliver across New York City, New Jersey and Connecticut and pick up after the event. Give us your delivery and pickup windows and we confirm what works.'],
+    ['Can I hang graphics on the panels?', 'Yes, you can hang signage or graphics on the white face, or leave it clean.'],
+    ['Do you rent booth furniture too?', 'Yes. Rectangular tables, cocktail tables, a sofa, chairs and coffee tables can go on the same quote as the panels.'],
+  ],
+  reviews: ['Annie Gonzalez', 'shauna saneinejad'],
+  previewOnly: true,
+  related: [['/wall-panels.html', 'Wall Panels'], ['/portable-gallery-walls.html', 'Portable Gallery Walls'], ['/room-divider-partition-wall-rental-nyc.html', 'Room Divider & Partition Wall'], ['/wall-builder.html', 'Wall Planner'], ['/table-chair-rentals.html', 'Table & Chair Rentals'], ['/trade-accounts.html', 'Trade Accounts']],
+  form: 'Show, venue, delivery and pickup dates and times, panel count',
 },
 {
   file: 'trade-accounts.html', crumb: 'Trade Accounts', h1: 'Trade Accounts for Caterers, Venues & Galleries',
@@ -285,6 +340,6 @@ for (const P of PAGES) {
 /* Sitemap: add missing entries (build-items.mjs preserves them and bumps lastmod when the file changes). */
 {
   const f = path.join(ROOT, 'sitemap.xml'); let s = fs.readFileSync(f, 'utf8');
-  const add = PAGES.map(p => SITE + '/' + p.file).filter(u => !s.includes(`<loc>${u}</loc>`)).map(u => `<url><loc>${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('');
+  const add = PAGES.filter(p => !p.previewOnly).map(p => SITE + '/' + p.file).filter(u => !s.includes(`<loc>${u}</loc>`)).map(u => `<url><loc>${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('');
   if (add) { s = s.replace(/(<url><loc>[^<]*\/rentals\/<\/loc>)/, add + '$1'); fs.writeFileSync(f, s); }
 }
