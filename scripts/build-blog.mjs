@@ -56,6 +56,25 @@ const POSTS = [
       step(8, 'Gather the logistics before you ask for a quote', 'Event date, venue, town or borough, guest count, the pieces you want, the load-in window, and any building rules such as a freight elevator or loading dock. Venues in NYC and many NJ buildings set strict windows, so send these early.') +
       step(9, 'Send one request', 'Email <a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a> with the list above. We confirm availability by email before anything is reserved.') +
       `<p><em>Related:</em> <a href="/holiday-party-rentals.html">Holiday party rentals</a> · <a href="/event-rentals-nyc.html">Event rentals NYC</a> · <a href="/event-rentals-new-jersey.html">Event rentals New Jersey</a></p>`
+  },
+  {
+    slug: 'nye-lounge-bar-rentals-nyc-nj',
+    published: '2026-12-05', previewOnly: true,
+    title: "NYE Lounge & Bar Rentals: A Planning Guide | ZNC",
+    desc: "Plan a New Year's Eve lounge and bar in NYC, NJ or CT: cocktail tables, sofas, a wooden bar, ice tubs, toast glassware and coat check from our catalog.",
+    h1: "How to Plan a New Year's Eve Lounge and Bar Party in NYC, NJ and CT",
+    ey: "New Year's Eve · Planning guide",
+    body: () =>
+      `<p class="lead">A New Year's Eve party needs two things: somewhere to sit and somewhere to get a drink. Here is how to plan the lounge and the bar, using pieces from the ZNC catalog, whether the party is in a Manhattan loft, a Brooklyn warehouse or a living room in New Jersey.</p>` +
+      img('e06c28_bbba71eec96f4bec842418a79189b67e~mv2.jpg', 'nye-bar-rental-znc', 'Wooden bar and party rental setting by ZNC Solutions') +
+      step(1, 'Decide who sits and who stands', 'Most NYE parties are standing receptions. Round cocktail tables come in 24″ (seats 2 to 3) and 30″ (seats 3 to 5), and barstools go with them. Add seating for guests who want a break, and keep the walking path from the door to the bar clear.') +
+      step(2, 'Build one or two lounge groups', 'Anchor each group with a sofa or chaise, add an armless chair or two and a coffee table, and lay the rug under the group. The catalog has a mustard velvet tufted couch, a curved green velvet chaise, a green corduroy two-seater sofa and armless chair, a Velowra couch, glass, carved wood and black coffee tables, a green side table, blue velvet pillows and a 9′ × 12′ rug. See <a href="/furniture-lounge-rentals.html">lounge furniture rentals</a>.') +
+      step(3, 'Plan the bar', 'Pick the bar and the pieces around it. We rent an 8′ wooden bar and a custom fabric bar screen in 6′ or 8′ lengths, in any tablecloth fabric with an optional logo. For the drinks, add a gold or hammered ice tub, a 150 qt cooler, a cocktail shaker, a jigger, a bar floor mat and a 2-gallon glass beverage dispenser. Bar rental here means furniture and equipment, not bartending. See <a href="/bar-rental.html">event bar rental</a>.') +
+      step(4, 'Choose the toast glasses', 'A 7 oz flute and two coupes, 8 oz and 10 oz, cover a champagne toast, and wine, rocks and highball glasses cover the rest of the bar. See <a href="/glassware-rental-nyc.html">glassware rental</a>.') +
+      step(5, 'Handle coats at the door', 'A coat rack, hangers and coat check ticket numbers keep winter coats in one place. They are in the event equipment category of the catalog.') +
+      step(6, 'Think about a terrace', 'If the venue has an outdoor space, the catalog has a modern 5-piece outdoor set, a propane outdoor heater, outdoor umbrellas and umbrella stands. Ask the venue about its rules for heaters before you order one.') +
+      step(7, 'Send the details early', 'Email <a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a> with the date, venue, guest count, the pieces you want and the building\'s load-in rules, such as a freight elevator or loading window. We confirm availability by email before anything is reserved.') +
+      `<p><em>Related:</em> <a href="/holiday-party-rentals.html">Holiday party and NYE rentals</a> · <a href="/bar-rental.html">Bar rental</a> · <a href="/furniture-lounge-rentals.html">Lounge furniture</a> · <a href="/event-rentals-nyc.html">Event rentals NYC</a></p>`
   }
 ];
 
@@ -78,7 +97,7 @@ for (const P of POSTS) {
   const url = `/blog/${P.slug}.html`;
   write(`blog/${P.slug}.html`, page({
     url, title: P.title, desc: P.desc, crumbs: [['Home', '/'], ['Planning guides', '/blog/'], [P.h1, url]],
-    ld: [{ '@type': 'Article', headline: P.h1, description: P.desc, url: SITE + url, mainEntityOfPage: SITE + url, datePublished: PUBLISHED, dateModified: LASTMOD, author: { '@type': 'Organization', name: 'ZNC Solutions', url: SITE + '/' }, publisher: { '@id': SITE + '/#business' } }],
+    ld: [{ '@type': 'Article', headline: P.h1, description: P.desc, url: SITE + url, mainEntityOfPage: SITE + url, datePublished: P.published || PUBLISHED, dateModified: LASTMOD, author: { '@type': 'Organization', name: 'ZNC Solutions', url: SITE + '/' }, publisher: { '@id': SITE + '/#business' } }],
     main: `<section class="hero"><div class="w"><div class="ey">${P.ey}</div><h1>${esc(P.h1)}</h1></div></section><section class="feature"><div class="w">${P.body()}</div></section>`
   }));
 }
@@ -86,7 +105,7 @@ write('blog/index.html', page({
   url: '/blog/', title: 'Event Planning Guides for NYC & NJ | ZNC Solutions',
   desc: 'Planning guides from ZNC Solutions for NYC and New Jersey events: gallery wall layouts, event rental checklists and what to send for a quote.',
   crumbs: [['Home', '/'], ['Planning guides', '/blog/']],
-  ld: [{ '@type': 'Blog', name: 'ZNC Solutions planning guides', url: SITE + '/blog/', publisher: { '@id': SITE + '/#business' }, blogPost: POSTS.map(P => ({ '@type': 'BlogPosting', headline: P.h1, url: SITE + `/blog/${P.slug}.html`, datePublished: PUBLISHED })) }],
+  ld: [{ '@type': 'Blog', name: 'ZNC Solutions planning guides', url: SITE + '/blog/', publisher: { '@id': SITE + '/#business' }, blogPost: POSTS.map(P => ({ '@type': 'BlogPosting', headline: P.h1, url: SITE + `/blog/${P.slug}.html`, datePublished: P.published || PUBLISHED })) }],
   main: `<section class="hero"><div class="w"><div class="ey">Planning guides</div><h1>Event Planning Guides for NYC and New Jersey</h1><p>Practical notes for planners, galleries and hosts booking event rentals in New York City, New Jersey and Connecticut.</p></div></section>` +
     POSTS.map(P => `<section class="feature"><div class="w"><h2><a href="/blog/${P.slug}.html">${esc(P.h1)}</a></h2><p>${esc(P.desc)}</p><p><a class="btn btn-o" href="/blog/${P.slug}.html">Read the guide</a></p></div></section>`).join('')
 }));
@@ -94,7 +113,7 @@ write('blog/index.html', page({
 /* sitemap: add or refresh the blog URLs (before the rentals block) */
 {
   const f = path.join(ROOT, 'sitemap.xml'); let s = fs.readFileSync(f, 'utf8');
-  for (const u of ['/blog/', ...POSTS.map(P => `/blog/${P.slug}.html`)]) {
+  for (const u of ['/blog/', ...POSTS.filter(P => !P.previewOnly).map(P => `/blog/${P.slug}.html`)]) {
     const loc = `<url><loc>${SITE + u}</loc><lastmod>`;
     const i = s.indexOf(loc);
     if (i >= 0) s = s.slice(0, i + loc.length) + LASTMOD + s.slice(i + loc.length + 10);
