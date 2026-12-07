@@ -32,6 +32,9 @@ const stars = n => `<span class="tm-stars" role="img" aria-label="${n} out of 5 
 const review = name => { const r = R.find(x => x.name === name); if (!r || !r.text || r.text.trim().toLowerCase() === 'no text') throw new Error('No review text: ' + name); return r; };
 const teaser = names => `<section class="feature tm-list"><div class="w"><h2>What customers say</h2><p class="small">From Google reviews, shown exactly as written.</p><div class="tm-grid">${names.map(review).map(r => `<article class="tm"><h3 class="tm-name">${esc(r.name)}</h3>${stars(r.stars)}<p class="tm-text">${esc(r.text)}</p></article>`).join('')}</div><p class="tm-more"><a href="/testimonials">Read all testimonials</a></p></div></section>`;
 const callBtns = `<a class="btn" href="#contact">Request a Quote</a> <a class="btn btn-o" href="tel:${TEL}">Call ${PHONE}</a>`;
+/* "What to send for a quote" checklist for the wall pages (PREVIEW). Event town only, never a street address. Links to the page's own quote form and a prefilled mailto. */
+const WALL_CHECKLIST_LINES = ['Event town and venue name (no street address needed):', 'Delivery date and time window:', 'Pickup date and time window:', 'Panel count or wall length in feet:', 'Layout (straight run, corner or bays; freestanding or back to back):', 'Faces used (one side or both):', 'Access notes (stairs, elevator or loading dock, door widths, building delivery rules):', 'Other rentals:', 'On-site contact name and phone:'];
+const wallChecklist = (formHref, heading = 'What to send for a wall panel quote') => `<h2>${heading}</h2><p>Send these details with your request, and we will confirm availability before anything is reserved.</p><ol class="checklist"><li><strong>Event town:</strong> the town or borough and the venue name. A street address is not needed to start.</li><li><strong>Delivery date and time:</strong> the day and the window when the panels can arrive.</li><li><strong>Pickup date and time:</strong> the day and the window after the event ends.</li><li><strong>Panel count:</strong> the number of panels, or the wall length in feet (each panel is 4′ wide, so a 20-foot wall is 5 panels).</li><li><strong>Layout:</strong> a straight run, a corner or bays, freestanding or back to back, and which faces you will use.</li><li><strong>Access notes:</strong> stairs, elevator or loading dock, door widths and any building delivery rules.</li><li><strong>Other rentals:</strong> tables, seating, lounge furniture or anything else for the room.</li><li><strong>On-site contact:</strong> a name and phone number for the delivery.</li></ol><p><a class="btn" href="${formHref}">Send this checklist with the quote form</a> <a class="btn btn-o" href="${esc('mailto:info@zncsolutions.com?subject=' + encodeURIComponent('Wall panel quote request') + '&body=' + encodeURIComponent(WALL_CHECKLIST_LINES.join('\n') + '\n'))}">Email the checklist</a></p>`;
 const BUSINESS = { '@type': 'LocalBusiness', '@id': SITE + '/#business', name: 'ZNC Solutions', url: SITE + '/', telephone: '+1-917-536-1245', email: 'info@zncsolutions.com', address: { '@type': 'PostalAddress', addressLocality: 'Wayne', addressRegion: 'NJ', addressCountry: 'US' }, areaServed: [{ '@type': 'State', name: 'New York' }, { '@type': 'State', name: 'New Jersey' }, { '@type': 'State', name: 'Connecticut' }] };
 
 const PAGES = [
@@ -214,6 +217,61 @@ const PAGES = [
   form: 'Show, venue, delivery and pickup dates and times, panel count',
 },
 {
+  file: 'wall-panels-vs-pipe-and-drape.html', crumb: 'Wall Panels vs Pipe and Drape', h1: 'Wall Panels vs Pipe and Drape for Events in NYC, NJ & CT',
+  title: 'Wall Panels vs Pipe and Drape | Room Dividers | ZNC',
+  desc: 'Comparing rigid 4×7 wall panels with pipe and drape for room dividers in NJ and modular event walls in NYC. Delivered across NYC, NJ and CT.',
+  ey: 'Room dividers · Modular event walls', hero: 'wall-panel-system',
+  heroAlt: 'Rigid white 4 by 7 foot wall panels, a ZNC Solutions rental and an alternative to pipe and drape',
+  intro: `Pipe and drape is fabric hung from poles and crossbars. ZNC Solutions rents something different: rigid, solid, double-sided 4′ × 7′ white wall panels that stand on their own, and a fabric-covered room divider. Both are delivered across New York City, New Jersey and Connecticut. ZNC does not rent pipe and drape.`,
+  specs: ['4′ wide × 7′ tall, rigid and double-sided', 'Freestanding, as a run or on their own', '20-ft wall = 5 panels', 'Delivery across NYC, NJ & CT'],
+  sections: [
+    ['Rigid wall panels', 'Solid white 4′ × 7′ panels. Run them in a line, turn a corner to close off a section, or stand them back to back.', ['wall-panel-system']],
+    ['Fabric-covered room divider', 'A panel covered in the fabric of your choice, for a softer look.', ['room-divider']],
+  ],
+  guide: `<h2>Wall panels or pipe and drape?</h2><p>Both split a room, so the choice comes down to what the wall needs to do. Pipe and drape is a fabric hung on a frame of poles. ZNC's panels are solid, rigid and freestanding, with a white face you can hang signage, artwork or graphics on, or leave clean. Each panel is double-sided, so a run has two usable faces. Because the panels are solid, they are also sized in whole units: each is 4 feet wide, so a 20-foot wall is 5 panels and a 12-foot wall is 3. They are not pressurized apartment walls.</p><h2>A room divider for New Jersey events</h2><p>To divide a ballroom, hall or loft into zones in New Jersey, such as a reception area, a dining area and a registration area, run panels in a line or in an L-shape. Tell us the room dimensions and where doors and exits are, and we will help you work out the panel count. If you prefer fabric, the Room Divider can be covered in any fabric. We deliver across New Jersey: see <a href="/event-rentals-new-jersey.html">event rentals in New Jersey</a> and <a href="/room-divider-partition-wall-rental-nyc.html">Room Divider &amp; Partition Wall Rental</a>.</p><h2>A modular event wall for NYC brand activations</h2><p>For a pop-up, launch or brand activation in New York City, the panels connect into a continuous modular run. Hang signage or graphics on the white face, or leave it clean, and use the second face for another message or for artwork. See <a href="/wall-panels.html">wall panels</a>, <a href="/portable-gallery-walls.html">portable gallery walls</a> and <a href="/trade-show-wall-panel-rentals.html">trade show wall panels</a>. To plan a layout, use the <a href="/wall-builder.html">online wall planner</a>.</p>${wallChecklist('#contact', 'What to send for a quote')}`,
+  faqs: [
+    ['What is the difference between wall panels and pipe and drape?', 'Pipe and drape is fabric hung from poles and crossbars. ZNC rents rigid, solid, double-sided 4 foot by 7 foot white wall panels that stand on their own, plus a fabric-covered room divider.'],
+    ['Does ZNC rent pipe and drape?', 'No. ZNC rents rigid wall panels and a fabric-covered room divider, not pipe and drape.'],
+    ['Can the panels work as a room divider for an event in New Jersey?', 'Yes. The panels are rigid and freestanding, so they can run in a line or stand on their own to split a room. We deliver across New Jersey, New York and Connecticut. A fabric-covered room divider is also available.'],
+    ['Can the panels be used as a modular event wall for a brand activation in NYC?', 'Yes. The panels connect in a modular run, and you can hang signage or graphics on the white face or leave it clean. Each panel is double-sided and 4 feet wide, so a 20-foot wall is 5 panels.'],
+    ['Are these pressurized apartment walls?', 'No. These are rigid, freestanding 4 foot by 7 foot panels, solid panel walls and not pressurized apartment walls.'],
+    ['What should I send for a quote?', 'The event town and venue name, the delivery date and time window, the pickup date and time window, the panel count or wall length, your layout and any access notes. A street address is not needed to start. See the checklist on this page.'],
+  ],
+  reviews: ['Annie Gonzalez', 'shauna saneinejad'],
+  previewOnly: true,
+  related: [['/wall-panels.html', 'Wall Panels'], ['/portable-gallery-walls.html', 'Portable Gallery Walls'], ['/room-divider-partition-wall-rental-nyc.html', 'Room Divider & Partition Wall Rental'], ['/trade-show-wall-panel-rentals.html', 'Trade Show Wall Panels'], ['/event-rentals-new-jersey.html', 'Event Rentals New Jersey'], ['/wall-builder.html', 'Wall Planner']],
+  form: 'Event town, delivery and pickup dates and times, panel count',
+},
+{
+  file: 'employee-appreciation-company-event-rentals.html', crumb: 'Employee Appreciation & Company Event Rentals', h1: 'Employee Appreciation and Company Event Rentals',
+  title: 'Employee Appreciation & Company Event Rentals | ZNC',
+  desc: 'Tables, chairs, linens, buffet gear, bars and lounge furniture for employee appreciation and company events in NYC, NJ and CT. Call 917-536-1245.',
+  ey: 'Company events · Team lunches · Appreciation days', hero: 'round-folding-table',
+  heroAlt: 'Round folding table, an event table rental from ZNC Solutions for company events in NYC, NJ and CT',
+  intro: `Tables, chairs, linens, buffet equipment, bars and lounge seating for team lunches, appreciation days and company parties in New York City, New Jersey and Connecticut, delivered and picked up after the event.`,
+  specs: ['Round, rectangular and cocktail tables', 'Folding and Chiavari chairs', 'Chafers, coffee makers and buffet risers', 'Wooden bar, lounge seating and wall panels'],
+  sections: [
+    ['Tables &amp; chairs', 'Seated lunches and standing mixers both start here. A 60″ round seats 8 to 10 and a 72″ round seats 10 to 12.', ['round-folding-table', 'rectangular-tables', 'round-cocktail-tables', 'white-folding-chair', 'black-folding-chair', 'white-chiavari-chair']],
+    ['Buffet &amp; coffee', 'Chafers and a coffee station for a catered lunch, with risers to give the buffet height.', ['chafing-dish-8-qt', 'full-size-chafer-food-pan-8-qt', 'sterno-can-or-case', '100-cup-coffee-maker', '30-cup-coffee-maker', 'white-display-risers-set-of-6']],
+    ['Plates &amp; flatware', 'Tabletop pieces for a plated or family-style meal.', ['white-coupe-round-plate', 'square-plate', 'eclipse-flatware', 'square-flatware']],
+    ['Bar', 'A bar for a toast or a happy-hour style celebration. Bar rental means furniture and equipment, not bartending.', ['8-wooden-bar', 'custom-fabric-bar-screen', 'glass-beverage-dispenser-2-gal', '150qt-cooler']],
+    ['Lounge seating', 'A place to sit and talk away from the tables.', ['mustard-velvet-tufted-couch', 'green-corduroy-two-seater-sofa', 'green-corduroy-armless-chair', 'sculptural-glass-coffee-table']],
+    ['Wall panels', 'A solid 4′ × 7′ white wall to hang signage, a schedule or a photo display, or to divide the room.', ['wall-panel-system']],
+  ],
+  guide: `<h2>Planning a company event</h2><p>Start with the headcount and the format. For a seated lunch, divide the number of people by the seats per table: a 60″ round seats 8 to 10 and a 72″ round seats 10 to 12. For a standing mixer, add cocktail tables (24″ seats 2 to 3, 30″ seats 3 to 5) and a few seating groups. Add a buffet line with chafers and a coffee station if a caterer is not supplying equipment, and <a href="/linen-rentals.html">linens</a> to cover the tables. For a holiday or year-end gathering, see <a href="/holiday-party-rentals.html">holiday party rentals</a>.</p><h2>What to send for a company event quote</h2><p>Send the event date, the town and venue, the headcount, the pieces you want, your delivery and pickup time windows, and any building rules such as a freight elevator or loading dock. We reply with availability and a quote.</p>`,
+  faqs: [
+    ['What can I rent for an employee appreciation event?', 'Round, rectangular and cocktail tables, folding and Chiavari chairs, linens, plates and flatware, chafing dishes and coffee makers, a wooden bar, lounge furniture and 4 foot by 7 foot wall panels.'],
+    ['Can tables, chairs, linens and buffet gear go on one quote?', 'Yes. Everything on this page can be quoted together, so the whole event is planned at once.'],
+    ['How many tables do I need for my team?', 'Divide the headcount by the seats per table: a 48 inch round seats 6, a 60 inch round seats 8 to 10 and a 72 inch round seats 10 to 12. For a standing event, a 24 inch cocktail table seats 2 to 3 and a 30 inch seats 3 to 5.'],
+    ['Do you deliver for company events in NYC, NJ and CT?', 'Yes. We deliver across New York City, New Jersey and Connecticut and pick up after the event. Send the town, the delivery and pickup windows and any building access notes with your quote request.'],
+    ['How do I get a quote for a company event?', 'Add pieces to your quote list on this page and send it with your date, town and headcount, or call 917-536-1245 or email info@zncsolutions.com.'],
+  ],
+  reviews: ['Kathleen Reddington', 'Annie Gonzalez'],
+  previewOnly: true,
+  related: [['/table-chair-rentals.html', 'Table & Chair Rentals'], ['/catering-equipment-rental.html', 'Catering Equipment Rental'], ['/linen-rentals.html', 'Linen Rentals'], ['/bar-rental.html', 'Bar Rental'], ['/furniture-lounge-rentals.html', 'Lounge Furniture Rentals'], ['/holiday-party-rentals.html', 'Holiday Party Rentals']],
+  form: 'Pieces you need, date, town, headcount',
+},
+{
   file: 'trade-accounts.html', crumb: 'Trade Accounts', h1: 'Trade Accounts for Caterers, Venues & Galleries',
   title: 'Trade Accounts for Caterers, Venues & Galleries | ZNC',
   desc: 'Trade accounts for caterers, venues and galleries in NYC, NJ and CT: one rental partner for kitchen gear, tabletop, bars, furniture and gallery walls.',
@@ -273,12 +331,14 @@ const PAGES = [
   sections: [
     ['Art display panels', 'Rigid white 4′ × 7′ panels for hanging artwork, photography and graphics. These freestanding event walls can also serve as a temporary exhibition wall or photo wall.', ['wall-panel-system']],
   ],
-  guide: `<h2>Planning portable gallery walls</h2><p>Count the works you want to hang and how much space each one needs, then add up the wall length. Each panel gives you 4′ of width, so 5 panels make a 20-ft hanging wall. Panels can run in a straight line, turn corners to make bays, or stand back to back for double-sided display. Pair the walls with <a href="/furniture-lounge-rentals.html">lounge furniture</a> for an opening night. See also the main <a href="/wall-panels.html">gallery wall panels</a> page and <a href="/room-divider-partition-wall-rental-nyc.html">Room Divider &amp; Partition Wall Rental NYC</a> for using the same rigid panels as a room divider or partition wall. Looking for a fabric-covered screen instead? See the <a href="/rentals/event-equipment/room-divider.html">fabric room divider</a>.</p>`,
+  guide: `<h2>Planning portable gallery walls</h2><p>Count the works you want to hang and how much space each one needs, then add up the wall length. Each panel gives you 4′ of width, so 5 panels make a 20-ft hanging wall. Panels can run in a straight line, turn corners to make bays, or stand back to back for double-sided display. Pair the walls with <a href="/furniture-lounge-rentals.html">lounge furniture</a> for an opening night. See also the main <a href="/wall-panels.html">gallery wall panels</a> page and <a href="/room-divider-partition-wall-rental-nyc.html">Room Divider &amp; Partition Wall Rental NYC</a> for using the same rigid panels as a room divider or partition wall. Looking for a fabric-covered screen instead? See the <a href="/rentals/event-equipment/room-divider.html">fabric room divider</a>.</p>${wallChecklist('#contact', 'What to send for a portable gallery wall quote')}`,
   faqs: [
     ['What size are the portable gallery wall panels?', "Every panel is a standard 4' wide x 7' tall."],
     ['Do you rent art display panels in NYC?', 'Yes. We deliver art display panels across New York City, New Jersey and Connecticut.'],
     ['Are these pressurized apartment walls?', 'No. These are rigid, freestanding 4′ × 7′ event walls and temporary exhibition walls — solid panel walls, not pressurized apartment walls.'],
     ['Can the panels be used on both sides?', 'Yes. The panels are double-sided, and they can also be arranged back to back so there is hanging space on both sides of a run. Share your layout with the quote request and we will confirm the panel count.'],
+    ['What should I send for a portable gallery wall quote?', 'The event town and venue name, the delivery date and time window, the pickup date and time window, the panel count or wall length, your layout, which faces you will use and any access notes such as stairs, an elevator or a loading dock. A street address is not needed to start.'],
+    ['Can you deliver and pick up in a specific time window?', 'Yes. We deliver across New York City, New Jersey and Connecticut and pick up after the event. Give us your delivery and pickup windows with the quote request and we will confirm what works.'],
     ['How do I get a quote for portable gallery walls?', 'Add panels to your quote list on this page and send it with your dates, venue and layout, or call 917-536-1245 or email info@zncsolutions.com.'],
   ],
   reviews: ['Kathleen Reddington', 'Tiyé Bazzey'],
