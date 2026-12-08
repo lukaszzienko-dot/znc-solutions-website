@@ -9,14 +9,14 @@ const GROUPS = [
     ['/rentals/', 'All rentals'], ['/table-chair-rentals.html', 'Table & chair rentals'], ['/furniture-lounge-rentals.html', 'Event furniture & lounge'],
     ['/linen-rentals.html', 'Linen rentals'], ['/rentals/bars/', 'Bar rentals'], ['/tabletop-glassware-rentals.html', 'Tabletop & glassware'],
     ['/kitchen-equipment-rentals.html', 'Kitchen equipment'], ['/glassware-rental-nyc.html', 'Glassware rental'], ['/catering-equipment-rental.html', 'Catering equipment'],
-    ['/bar-rental.html', 'Bar setups & barware'], ['/chair-rental.html', 'Chair rental'], ['/table-rental.html', 'Table rental'], ['/corporate-event-lounge-rentals-nyc.html', 'Corporate event lounge'], ['/trade-show-wall-panel-rentals.html', 'Trade show wall panels'], ['/wall-panels-vs-pipe-and-drape.html', 'Wall panels vs pipe and drape'], ['/employee-appreciation-company-event-rentals.html', 'Company event rentals'], ['/wall-panels.html', 'Gallery wall panels'], ['/holiday-party-rentals.html', 'Holiday party & NYE rentals']]],
+    ['/bar-rental.html', 'Bar setups & barware'], ['/chair-rental.html', 'Chair rental'], ['/table-rental.html', 'Table rental'], ['/corporate-event-lounge-rentals-nyc.html', 'Corporate event lounge'], ['/trade-show-wall-panel-rentals.html', 'Trade show wall panels'], ['/wall-panels-vs-pipe-and-drape.html', 'Wall panels vs pipe and drape'], ['/employee-appreciation-company-event-rentals.html', 'Company event rentals'], ['/gala-fundraiser-event-rentals.html', 'Gala & fundraiser rentals'], ['/wedding-rentals-nyc-nj.html', 'Wedding rentals NYC & NJ'], ['/wall-panels.html', 'Gallery wall panels'], ['/holiday-party-rentals.html', 'Holiday party & NYE rentals']]],
   ['New Jersey', [
     ['/event-rentals-new-jersey.html', 'New Jersey event rentals'], ['/party-rentals-bergen-county-nj.html', 'Bergen County'], ['/party-rentals-essex-county-newark-nj.html', 'Newark & Essex County'],
     ['/event-rentals-wayne-nj.html', 'Wayne'], ['/party-rentals-north-jersey.html', 'North Jersey'], ['/party-rentals-paterson.html', 'Paterson'],
     ['/party-rentals-montclair.html', 'Montclair'], ['/party-rentals-morristown.html', 'Morristown'], ['/party-rentals-hoboken.html', 'Hoboken'],
     ['/party-rentals-jersey-city.html', 'Jersey City']]],
   ['New York & Connecticut', [
-    ['/party-rentals-nyc.html', 'New York City'], ['/event-rentals-nyc.html', 'Event rentals NYC'],
+    ['/party-rentals-nyc.html', 'Party rentals NYC'], ['/event-rentals-nyc.html', 'Event rentals NYC'],
     ['/party-rentals-manhattan.html', 'Manhattan'], ['/party-rentals-brooklyn.html', 'Brooklyn'],
     ['/party-rentals-queens.html', 'Queens'], ['/party-rentals-bronx.html', 'The Bronx'],
     ['/party-rentals-staten-island.html', 'Staten Island'],

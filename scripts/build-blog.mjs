@@ -75,6 +75,48 @@ const POSTS = [
       step(6, 'Think about a terrace', 'If the venue has an outdoor space, the catalog has a modern 5-piece outdoor set, a propane outdoor heater, outdoor umbrellas and umbrella stands. Ask the venue about its rules for heaters before you order one.') +
       step(7, 'Send the details early', 'Email <a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a> with the date, venue, guest count, the pieces you want and the building\'s load-in rules, such as a freight elevator or loading window. We confirm availability by email before anything is reserved.') +
       `<p><em>Related:</em> <a href="/holiday-party-rentals.html">Holiday party and NYE rentals</a> · <a href="/bar-rental.html">Bar rental</a> · <a href="/furniture-lounge-rentals.html">Lounge furniture</a> · <a href="/event-rentals-nyc.html">Event rentals NYC</a></p>`
+  },
+  {
+    slug: 'recent-delivery-manhattan-gallery-reception',
+    section: 'Recent deliveries', published: '2026-12-08', previewOnly: true,
+    title: 'Recent Delivery: Manhattan Gallery Reception Glassware',
+    desc: 'Recent deliveries to a Manhattan gallery: wine glasses, flutes, serving trays, tablecloths and a six-foot table, with notes for planning a reception.',
+    h1: 'Recent Delivery: Glassware and a Table for Manhattan Gallery Receptions',
+    ey: 'Recent deliveries · Manhattan',
+    body: () =>
+      `<p class="lead">Gallery receptions are mostly about glassware, a place to set things down and clean linens. Here is what a recent run of deliveries to a Manhattan gallery included, and how to plan the same kind of evening.</p>` +
+      `<h2>Recent deliveries: what went to the gallery</h2><p>Since early 2025 we have made a series of deliveries to a Manhattan gallery. The orders were small and specific: wine glasses, champagne flutes, serving trays, tablecloths, and on one date a six-foot table.</p>` +
+      `<h2>Why these pieces suit a gallery</h2><p>A reception in an art space is a standing event. Guests hold a glass, walk the room and stop at the work, so the room needs few tables and plenty of glassware. Flutes cover a toast, wine glasses cover the pour, and a single long table gives the bar or the food a home that stays out of the way of the walls.</p>` +
+      `<h2>Planning a gallery reception in NYC</h2><p>Start with the guest count and the pour. See the <a href="/rentals/glassware/flute-glass-7-oz.html">7 oz flute</a> and the <a href="/glassware-rental-nyc.html">glassware rentals</a> for the sizes we carry, and add <a href="/linen-rentals.html">linens</a> for any table. If the show needs more wall space, <a href="/gallery-walls-manhattan.html">gallery wall panels in Manhattan</a> are 4′ wide and 7′ tall. Send the date, address, delivery and pickup windows and any freight elevator rules to <a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a>.</p>` +
+      `<p><em>Related:</em> <a href="/party-rentals-manhattan.html">Party rentals in Manhattan</a> · <a href="/gala-fundraiser-event-rentals.html">Gala and fundraiser rentals</a> · <a href="/event-rentals-nyc.html">Event rentals NYC</a></p>`
+  },
+  {
+    slug: 'recent-delivery-bayonne-holiday-party',
+    section: 'Recent deliveries', published: '2026-12-08', previewOnly: true,
+    title: 'Recent Delivery: Bayonne, NJ Holiday Party Rentals | ZNC',
+    desc: 'A recent holiday party in Bayonne, NJ: two round tables, 14 folding chairs and an electric warming cabinet, delivered the day before and picked up after.',
+    h1: 'Recent Delivery: Round Tables, Chairs and a Warming Cabinet for a Bayonne Holiday Party',
+    ey: 'Recent deliveries · Bayonne, NJ',
+    body: () =>
+      `<p class="lead">Not every holiday party needs a truck full of furniture. This one, in Bayonne, New Jersey, needed seating for a group of about 14 and a way to keep the food warm.</p>` +
+      `<h2>Recent deliveries: what went to Bayonne</h2><p>For a holiday party in late November we delivered a 4 ft round table, a 5 ft round table, 14 white folding chairs and an electric warming cabinet. The pieces arrived the day before the party and were picked up the day after.</p>` +
+      `<h2>How the numbers work</h2><p>A 48″ round seats 6 and a 60″ round seats 8 to 10, so two tables and 14 chairs fit a group of about 14 comfortably. The <a href="/rentals/kitchen-equipment/warming-electric-cabinet.html">warming electric cabinet</a> lets a host cook ahead and serve when everyone sits down, which is useful for a home party where the kitchen is small.</p>` +
+      `<h2>Planning a holiday party in New Jersey</h2><p>Divide your headcount by the seats per table, then match one <a href="/rentals/chairs-barstools/white-folding-chair.html">folding chair</a> to each guest. Add <a href="/linen-rentals.html">linens</a> to cover the tables and check <a href="/catering-equipment-rental.html">catering equipment</a> if you are serving a hot meal. Send the date, town, headcount and delivery and pickup windows to <a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a>.</p>` +
+      `<p><em>Related:</em> <a href="/holiday-party-rentals.html">Holiday party rentals</a> · <a href="/table-rental.html">Table rental</a> · <a href="/event-rentals-new-jersey.html">Event rentals in New Jersey</a></p>`
+  },
+  {
+    slug: 'recent-delivery-brooklyn-school-event-tables',
+    section: 'Recent deliveries', published: '2026-12-08', previewOnly: true,
+    title: 'Recent Delivery: Tables for a Brooklyn School Event | ZNC',
+    desc: 'A recent delivery of 45 rectangular tables to a school in Brooklyn, with notes on counting tables and planning access for a large order.',
+    h1: 'Recent Delivery: 45 Rectangular Tables for a Brooklyn School Event',
+    ey: 'Recent deliveries · Brooklyn',
+    body: () =>
+      `<p class="lead">Large table orders are mostly a logistics problem. Here is what a recent delivery of 45 rectangular tables to a school in Brooklyn involved, and what to settle before you place a similar order.</p>` +
+      `<h2>Recent deliveries: what went to Brooklyn</h2><p>In October 2026 we delivered 45 rectangular tables to a school in Brooklyn for an event. The order was a single delivery of one table type, which keeps counting and loading simple.</p>` +
+      `<h2>Planning a large table order</h2><p>Count the tables you need, then confirm how they reach the room. <a href="/rentals/tables/rectangular-tables.html">Rectangular tables</a> come in multiple sizes and exact dimensions are confirmed with your quote, so tell us the room layout or the table length you want. For a seated meal, add <a href="/rentals/chairs-barstools/">chairs</a> and <a href="/linen-rentals.html">linens</a> to the same quote.</p>` +
+      `<h2>Logistics for a campus or school delivery</h2><p>Ask the building where the delivery can park, whether there is a loading dock or freight elevator, which doors are wide enough for a long table, and when the room is free. Put those details in your request along with the delivery and pickup windows. For other Brooklyn events, see <a href="/party-rentals-brooklyn.html">party rentals in Brooklyn</a> and <a href="/table-chair-rentals-brooklyn.html">Brooklyn table and chair rentals</a>.</p>` +
+      `<p><em>Related:</em> <a href="/table-rental.html">Table rental</a> · <a href="/event-rentals-nyc.html">Event rentals NYC</a> · <a href="/employee-appreciation-company-event-rentals.html">Company event rentals</a></p>`
   }
 ];
 
@@ -96,7 +138,7 @@ const write = (file, html) => { banned(html, file); fs.mkdirSync(path.dirname(pa
 for (const P of POSTS) {
   const url = `/blog/${P.slug}.html`;
   write(`blog/${P.slug}.html`, page({
-    url, title: P.title, desc: P.desc, crumbs: [['Home', '/'], ['Planning guides', '/blog/'], [P.h1, url]],
+    url, title: P.title, desc: P.desc, crumbs: [['Home', '/'], [P.section || 'Planning guides', P.section ? '/blog/#recent-deliveries' : '/blog/'], [P.h1, url]],
     ld: [{ '@type': 'Article', headline: P.h1, description: P.desc, url: SITE + url, mainEntityOfPage: SITE + url, datePublished: P.published || PUBLISHED, dateModified: LASTMOD, author: { '@type': 'Organization', name: 'ZNC Solutions', url: SITE + '/' }, publisher: { '@id': SITE + '/#business' } }],
     main: `<section class="hero"><div class="w"><div class="ey">${P.ey}</div><h1>${esc(P.h1)}</h1></div></section><section class="feature"><div class="w">${P.body()}</div></section>`
   }));
@@ -107,7 +149,9 @@ write('blog/index.html', page({
   crumbs: [['Home', '/'], ['Planning guides', '/blog/']],
   ld: [{ '@type': 'Blog', name: 'ZNC Solutions planning guides', url: SITE + '/blog/', publisher: { '@id': SITE + '/#business' }, blogPost: POSTS.map(P => ({ '@type': 'BlogPosting', headline: P.h1, url: SITE + `/blog/${P.slug}.html`, datePublished: P.published || PUBLISHED })) }],
   main: `<section class="hero"><div class="w"><div class="ey">Planning guides</div><h1>Event Planning Guides for NYC and New Jersey</h1><p>Practical notes for planners, galleries and hosts booking event rentals in New York City, New Jersey and Connecticut.</p></div></section>` +
-    POSTS.map(P => `<section class="feature"><div class="w"><h2><a href="/blog/${P.slug}.html">${esc(P.h1)}</a></h2><p>${esc(P.desc)}</p><p><a class="btn btn-o" href="/blog/${P.slug}.html">Read the guide</a></p></div></section>`).join('')
+    POSTS.filter(P => !P.section).map(P => `<section class="feature"><div class="w"><h2><a href="/blog/${P.slug}.html">${esc(P.h1)}</a></h2><p>${esc(P.desc)}</p><p><a class="btn btn-o" href="/blog/${P.slug}.html">Read the guide</a></p></div></section>`).join('') +
+    `<section class="feature" id="recent-deliveries"><div class="w"><h2>Recent deliveries</h2><p>Short notes on recent jobs across NYC and New Jersey, with the pieces that went out and how to plan something similar.</p></div></section>` +
+    POSTS.filter(P => P.section).map(P => `<section class="feature"><div class="w"><h3><a href="/blog/${P.slug}.html">${esc(P.h1)}</a></h3><p>${esc(P.desc)}</p><p><a class="btn btn-o" href="/blog/${P.slug}.html">Read more</a></p></div></section>`).join('')
 }));
 
 /* sitemap: add or refresh the blog URLs (before the rentals block) */

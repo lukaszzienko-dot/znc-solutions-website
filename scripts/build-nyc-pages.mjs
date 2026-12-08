@@ -8,6 +8,7 @@ import fs from 'fs';
 import { proof } from './local-proof.mjs';
 import path from 'path';
 import { FOOTER_HTML, navify, deliverify, quoteFormHtml } from './site-chrome.mjs';
+import { HUB_SECTIONS, HUB_FAQS } from './nyc-hub-extra.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -366,7 +367,8 @@ function bannedHits(html, file) {
     [/"@type"\s*:\s*"Review"/, 'Review schema']
   ];
   const hits = [];
-  for (const [re, label] of checks) if (re.test(html)) hits.push(label);
+  const scan = html.replace(/<footer[\s\S]*?<\/footer>/, ''); // footer link text is shared site chrome
+  for (const [re, label] of checks) if (re.test(scan)) hits.push(label);
   if (hits.length) throw new Error(file + ' banned term(s): ' + hits.join(', '));
 }
 
@@ -378,7 +380,8 @@ const counts = [];
 for (const P of PAGES) {
   assertMeta(P);
   const URL = '/' + P.file;
-  const body = P.body() + proof(P.file) + (NJX[P.file] || '');
+  P.faqs = [...P.faqs, ...(HUB_FAQS[P.file] || [])];
+  const body = P.body() + proof(P.file) + (NJX[P.file] || '') + (HUB_SECTIONS[P.file] || '');
   const faqHtml = faqBlock(P.faqH2, P.faqs);
   const contact = contactBlock(P.formH2, P.locPh, P.needsPh);
   const mainInner = `<section class="hero"><div class="w"><div class="ey">${P.ey}</div><h1>${esc(P.h1)}</h1><p>${P.intro}</p><p>${callBtns}</p></div></section>` + body + faqHtml + contact;

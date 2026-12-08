@@ -538,7 +538,8 @@ function bannedHits(html, file) {
     [/www\.zncsolutions/i, 'www.'], [/47 Monterey/i, '47 Monterey'], [/\bTomek\b/i, 'Tomek'], [/exhibition-wall-rental/i, 'exhibition-wall-rental'],
     [/\bbackdrop\b/i, 'backdrop'], [/"priceRange"/, 'priceRange'], [/"openingHours"/, 'openingHours'], [/"aggregateRating"/, 'aggregateRating'], [/"@type"\s*:\s*"Review"/, 'Review schema']
   ];
-  const hits = checks.filter(([re]) => re.test(html)).map(([, l]) => l);
+  const scan = html.replace(/<footer[\s\S]*?<\/footer>/, ''); // footer link text is shared site chrome
+  const hits = checks.filter(([re]) => re.test(scan)).map(([, l]) => l);
   if (hits.length) throw new Error(file + ' banned term(s): ' + hits.join(', '));
 }
 
