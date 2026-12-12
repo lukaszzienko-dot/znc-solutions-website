@@ -59,7 +59,7 @@ const POSTS = [
   },
   {
     slug: 'nye-lounge-bar-rentals-nyc-nj',
-    published: '2026-12-05', previewOnly: true,
+    published: '2026-12-05',
     title: "NYE Lounge & Bar Rentals: A Planning Guide | ZNC",
     desc: "Plan a New Year's Eve lounge and bar in NYC, NJ or CT: cocktail tables, sofas, a wooden bar, ice tubs, toast glassware and coat check from our catalog.",
     h1: "How to Plan a New Year's Eve Lounge and Bar Party in NYC, NJ and CT",
@@ -78,7 +78,7 @@ const POSTS = [
   },
   {
     slug: 'recent-delivery-manhattan-gallery-reception',
-    section: 'Recent deliveries', published: '2026-12-08', previewOnly: true,
+    section: 'Recent deliveries', published: '2026-12-08',
     title: 'Recent Delivery: Manhattan Gallery Reception Glassware',
     desc: 'Recent deliveries to a Manhattan gallery: wine glasses, flutes, serving trays, tablecloths and a six-foot table, with notes for planning a reception.',
     h1: 'Recent Delivery: Glassware and a Table for Manhattan Gallery Receptions',
@@ -92,7 +92,7 @@ const POSTS = [
   },
   {
     slug: 'recent-delivery-bayonne-holiday-party',
-    section: 'Recent deliveries', published: '2026-12-08', previewOnly: true,
+    section: 'Recent deliveries', published: '2026-12-08',
     title: 'Recent Delivery: Bayonne, NJ Holiday Party Rentals | ZNC',
     desc: 'A recent holiday party in Bayonne, NJ: two round tables, 14 folding chairs and an electric warming cabinet, delivered the day before and picked up after.',
     h1: 'Recent Delivery: Round Tables, Chairs and a Warming Cabinet for a Bayonne Holiday Party',
@@ -106,7 +106,7 @@ const POSTS = [
   },
   {
     slug: 'recent-delivery-brooklyn-school-event-tables',
-    section: 'Recent deliveries', published: '2026-12-08', previewOnly: true,
+    section: 'Recent deliveries', published: '2026-12-08',
     title: 'Recent Delivery: Tables for a Brooklyn School Event | ZNC',
     desc: 'A recent delivery of 45 rectangular tables to a school in Brooklyn, with notes on counting tables and planning access for a large order.',
     h1: 'Recent Delivery: 45 Rectangular Tables for a Brooklyn School Event',
