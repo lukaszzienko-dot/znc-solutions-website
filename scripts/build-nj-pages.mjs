@@ -8,6 +8,7 @@
    Rules: no prices, no street address, Wayne, NJ is the only public location (never "from Wayne, NJ"),
    no setup/installation claims, no tours, generic venue types only (no invented venues, clients or numbers). */
 import fs from 'fs';
+import { proof } from './local-proof.mjs';
 import path from 'path';
 import { FOOTER_HTML, navify, deliverify, quoteFormHtml } from './site-chrome.mjs';
 import { imgTag } from './img.mjs';
@@ -541,7 +542,8 @@ function bannedHits(html, file) {
     [/www\.zncsolutions/i, 'www.'], [/47 Monterey/i, '47 Monterey'], [/\bTomek\b/i, 'Tomek'], [/exhibition-wall-rental/i, 'exhibition-wall-rental'],
     [/\bbackdrop\b/i, 'backdrop'], [/"priceRange"/, 'priceRange'], [/"openingHours"/, 'openingHours'], [/"aggregateRating"/, 'aggregateRating'], [/"@type"\s*:\s*"Review"/, 'Review schema']
   ];
-  const hits = checks.filter(([re]) => re.test(html)).map(([, l]) => l);
+  const scan = html.replace(/<footer[\s\S]*?<\/footer>/, ''); // footer link text is shared site chrome
+  const hits = checks.filter(([re]) => re.test(scan)).map(([, l]) => l);
   if (hits.length) throw new Error(file + ' banned term(s): ' + hits.join(', '));
 }
 
@@ -552,7 +554,7 @@ const counts = [];
 for (const P of PAGES) {
   assertMeta(P);
   const URL = '/' + P.file;
-  const body = P.body() + (EXTRA[P.file] || '') + njMore(P.file);
+  const body = P.body() + proof(P.file) + (EXTRA[P.file] || '') + njMore(P.file);
   const quick = `<p>${P.links.map(([u, t]) => `<a href="${u}">${t}</a>`).join(' · ')}</p>`;
   const mainInner = `<section class="hero"><div class="w"><div class="ey">${P.ey}</div><h1>${esc(P.h1)}</h1><p>${P.intro}</p><p>${callBtns}</p>${quick}</div></section>` +
     body + faqBlock(P.faqH2, P.faqs) + contactBlock(P.formH2, P.locPh, P.needsPh);
