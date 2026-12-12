@@ -335,7 +335,7 @@ PAGES.push({
   h1: 'Party Rentals Montclair, NJ',
   intro: 'Montclair events often need tables, Chiavari chairs and linens in one delivery. ZNC delivers across Essex County, North Jersey and into NYC. Call 917-536-1245.',
   links: [[HUB, 'New Jersey event rentals'], ['/party-rentals-essex-county-newark-nj.html', 'Newark &amp; Essex'], ['/party-rentals-north-jersey.html', 'North Jersey'], ['/event-rentals-wayne-nj.html', 'Wayne'], ['/party-rentals-hoboken.html', 'Hoboken']],
-  area: [city('Montclair'), county('Essex County, NJ')],
+  area: [city('Montclair'), city('Caldwell'), city('Verona'), city('Cedar Grove'), city('Livingston'), county('Essex County, NJ')],
   locPh: 'Montclair venue or neighborhood',
   needsPh: 'Items, guest count and anything we should know',
   formH2: 'Tell us about the Montclair event.',
@@ -359,7 +359,7 @@ PAGES.push({
     section('Plan the details',
       `<p>When you request a quote, share the guest count, the date, whether the event is indoors or outdoors, and any load-in notes such as stairs or parking. If the party is outside, propane heaters and umbrellas are in the <a href="/rentals/lounge-furniture/">lounge furniture</a> catalog. Caterers can add chafing dishes and coffee urns from <a href="/catering-equipment-rental.html">catering equipment rental</a>.</p>`) +
     section('More Essex County and North Jersey towns',
-      `<p>See <a href="/party-rentals-essex-county-newark-nj.html">party rentals in Newark and Essex County</a> for Bloomfield, West Orange and the rest of the county. We also deliver to <a href="/event-rentals-wayne-nj.html">Wayne</a>, <a href="/party-rentals-paterson.html">Paterson</a>, <a href="/party-rentals-morristown.html">Morristown</a>, <a href="/party-rentals-hoboken.html">Hoboken</a> and <a href="/party-rentals-jersey-city.html">Jersey City</a>. See the <a href="/party-rentals-north-jersey.html">North Jersey overview</a> or <a href="${HUB}">event rentals in New Jersey</a>.</p>`)
+      `<p>See <a href="/party-rentals-essex-county-newark-nj.html">party rentals in Newark and Essex County</a> for Bloomfield, West Orange and the rest of the county. We also deliver to <a href="/event-rentals-wayne-nj.html">Wayne</a>, <a href="/party-rentals-paterson.html">Paterson</a>, <a href="/party-rentals-morristown.html">Morristown</a>, <a href="/party-rentals-hoboken.html">Hoboken</a> and <a href="/party-rentals-jersey-city.html">Jersey City</a>. See the <a href="/party-rentals-north-jersey.html">North Jersey overview</a> or <a href="${HUB}">event rentals in New Jersey</a>. ZNC also delivers to nearby towns Caldwell, Verona, Cedar Grove and Livingston.</p>`)
 });
 
 /* ---------------- Hoboken ---------------- */
