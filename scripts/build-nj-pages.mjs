@@ -11,6 +11,7 @@ import fs from 'fs';
 import path from 'path';
 import { FOOTER_HTML, navify, deliverify, quoteFormHtml } from './site-chrome.mjs';
 import { imgTag } from './img.mjs';
+import { WAYNE_NEARBY, BERGEN_NORTH, MORRISTOWN_LOUNGE } from './dec11-extra.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -156,6 +157,7 @@ PAGES.push({
       `<p>Start with the guest count and the style of the event. A seated dinner needs a chair for every guest and enough rounds to hold them: a 48″ round seats 6, a 60″ round seats 8–10 and a 72″ round seats 10–12. A standing reception works better with 24″ cocktail tables for 2–3 guests or 30″ tables for 3–5, plus a few barstools and a lounge corner for guests who want to sit. If you are unsure, send the head count and the room size and we suggest a list.</p>`) +
     section('How to get a quote',
       `<p>Send the event date, town, guest count and the pieces you need to info@zncsolutions.com, or use the form below. We confirm availability by email before anything is reserved. Planning across the river too? The same catalog covers <a href="/party-rentals-nyc.html">party rentals in NYC</a>.</p>`) +
+    BERGEN_NORTH +
     section('Nearby counties',
       `<p>Bergen County events often share guests and vendors with neighboring counties. See <a href="/party-rentals-north-jersey.html">Passaic County and North Jersey</a>, <a href="/party-rentals-essex-county-newark-nj.html">Newark and Essex County</a>, <a href="/party-rentals-hoboken.html">Hoboken</a> and <a href="/party-rentals-jersey-city.html">Jersey City</a> in Hudson County, or go back to <a href="${HUB}">event rentals in New Jersey</a> for the full state.</p>`)
 });
@@ -279,6 +281,7 @@ PAGES.push({
       `<p>School art shows, library exhibits, photo walls and community displays use our white, double-sided 4′ × 7′ panels. Five panels make a 20-foot run, and modular or stationary panels can form a straight line or a corner. See <a href="/wall-panels.html">wall panel rental</a> and <a href="/portable-gallery-walls.html">portable gallery walls</a>.</p>`) +
     section('Planning tips',
       `<p>Send the date, the guest count, a rough item list and a note about the space. If you are not sure how many tables you need, give us the head count and whether guests will sit or stand, and we suggest a list. We confirm availability by email before anything is reserved.</p>`) +
+    WAYNE_NEARBY +
     section('Nearby towns',
       `<p>We also deliver to <a href="/party-rentals-paterson.html">Paterson</a>, <a href="/party-rentals-montclair.html">Montclair</a>, <a href="/party-rentals-morristown.html">Morristown</a>, <a href="/party-rentals-hoboken.html">Hoboken</a>, <a href="/party-rentals-bergen-county-nj.html">Bergen County</a> and the wider <a href="/party-rentals-north-jersey.html">North Jersey</a> area. For the whole state, see <a href="${HUB}">event rentals in New Jersey</a>.</p>`)
 });
@@ -469,6 +472,7 @@ PAGES.push({
       `<p>An 8′ wooden bar with ice tubs and shakers from <a href="/bar-rental.html">event bar rental</a> gives guests a place to gather before dinner. Finish the tables with cloths from <a href="/linen-rentals.html">linen rentals</a> and china, flatware and glasses from <a href="/tabletop-glassware-rentals.html">tabletop and glassware rentals</a>.</p>`) +
     section('Venues and spaces we deliver to in Morris County',
       `<p>Backyards and estates, country clubs, historic homes and halls, houses of worship, corporate campuses, restaurants and school and community rooms. For lawn events, tell us whether pieces will sit on grass, a patio or a tent floor, how far the drop-off point is from the party area, and whether there are steps or slopes along the way.</p>`) +
+    MORRISTOWN_LOUNGE +
     section('Gallery walls for Morris County shows',
       `<p>Library exhibits, school art shows and corporate displays use our double-sided 4′ × 7′ panels for temporary hanging walls. See <a href="/wall-panels.html">wall panel rental</a>.</p>`) +
     section('Nearby',
