@@ -10,6 +10,9 @@ import fs from 'fs'; import path from 'path'; import vm from 'vm';
 import { FOOTER_HTML, navify, deliverify } from './site-chrome.mjs';
 import { imgSized, imgTag, preloadLink, assetHints, HERO_SIZES, CARD_SIZES } from './img.mjs';
 
+// Dec 13, 2026: link planning guides and recent-delivery posts from related service pages.
+const GL = { layout: ['/blog/gallery-wall-layout-nyc-nj.html', 'Guide: gallery wall layout'], check: ['/blog/holiday-event-rental-checklist-nyc-nj.html', 'Guide: event rental checklist'], nye: ['/blog/nye-lounge-bar-rentals-nyc-nj.html', 'Guide: NYE lounge & bar'], bay: ['/blog/recent-delivery-bayonne-holiday-party.html', 'Recent delivery: Bayonne holiday party'], bk: ['/blog/recent-delivery-brooklyn-school-event-tables.html', 'Recent delivery: 45 tables in Brooklyn'], mh: ['/blog/recent-delivery-manhattan-gallery-reception.html', 'Recent delivery: Manhattan gallery glassware'] };
+const GUIDE_LINKS = Object.fromEntries(Object.entries({ 'holiday-party-rentals.html': ['check', 'nye', 'bay'], 'bar-rental.html': ['nye'], 'corporate-event-lounge-rentals-nyc.html': ['nye'], 'catering-equipment-rental.html': ['bay', 'check'], 'table-rental.html': ['bk', 'check'], 'chair-rental.html': ['check'], 'glassware-rental-nyc.html': ['mh'], 'portable-gallery-walls.html': ['layout'], 'room-divider-partition-wall-rental-nyc.html': ['layout'], 'trade-show-wall-panel-rentals.html': ['layout'], 'employee-appreciation-company-event-rentals.html': ['check'], 'gala-fundraiser-event-rentals.html': ['check'] }).map(([f, ks]) => [f, ks.map((k) => GL[k])]));
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
 const LASTMOD = process.env.LASTMOD || new Date().toISOString().slice(0, 10);
@@ -440,7 +443,7 @@ for (const P of PAGES) {
     (P.areas ? `<section class="feature"><div class="w">${P.areas}</div></section>` : '') +
     (P.noReviews ? '' : teaser(P.reviews)) +
     `<section class="feature faq"><div class="w"><h2>FAQ</h2>${P.faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${link(a)}</p>`).join('')}</div></section>` +
-    `<section class="related"><div class="w"><h2>Related rentals</h2><p class="cat-links">${P.related.map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('')}</p></div></section>` +
+    `<section class="related"><div class="w"><h2>Related rentals</h2><p class="cat-links">${[...P.related, ...(GUIDE_LINKS[P.file] || [])].map(([u, t]) => `<a href="${u}">${esc(t)}</a>`).join('')}</p></div></section>` +
     `<section id="contact" class="contact"><div class="w cg"><div><h2>Tell us about the event.</h2><p><a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a><br><a href="tel:${TEL}">${PHONE}</a><br>Delivery across NYC, NJ &amp; CT</p><p><a class="btn" href="tel:${TEL}">Call ${PHONE}</a></p></div><form id="quoteForm" class="form"><input id="n" placeholder="Your name" required><input id="e" type="email" placeholder="Email" required><input id="p" type="tel" placeholder="Phone" required><input id="d" type="date" aria-label="Event date"><input id="l" placeholder="Venue / neighborhood"><textarea id="x" placeholder="${esc(P.form)}"></textarea><button type="submit">Send Quote Request</button><p id="formStatus" class="form-status">We will email and call you back.</p></form></div></section></main>` +
     `${FOOTER_HTML}<a class="callbar" href="tel:${TEL}">${PHONE}</a><script src="/app.js"></script></body></html>\n`;
   fs.writeFileSync(path.join(ROOT, P.file), deliverify(navify(html), P.file));
