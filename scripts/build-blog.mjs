@@ -7,6 +7,8 @@ import fs from 'fs';
 import path from 'path';
 import { FOOTER_HTML, navify } from './site-chrome.mjs';
 import { imgTag } from './img.mjs';
+// Article rich-result image: same 1200px ZNC photo used for og:image on the posts.
+const ARTICLE_IMAGE = 'https://static.wixstatic.com/media/e06c28_bbba71eec96f4bec842418a79189b67e~mv2.jpg/v1/fit/w_1200,h_1200,q_80/zncsolutions.jpg';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = 'https://zncsolutions.com';
@@ -139,7 +141,7 @@ for (const P of POSTS) {
   const url = `/blog/${P.slug}.html`;
   write(`blog/${P.slug}.html`, page({
     url, title: P.title, desc: P.desc, crumbs: [['Home', '/'], [P.section || 'Planning guides', P.section ? '/blog/#recent-deliveries' : '/blog/'], [P.h1, url]],
-    ld: [{ '@type': 'Article', headline: P.h1, description: P.desc, url: SITE + url, mainEntityOfPage: SITE + url, datePublished: P.published || PUBLISHED, dateModified: LASTMOD, author: { '@type': 'Organization', name: 'ZNC Solutions', url: SITE + '/' }, publisher: { '@id': SITE + '/#business' } }],
+    ld: [{ '@type': 'Article', headline: P.h1, description: P.desc, url: SITE + url, mainEntityOfPage: SITE + url, datePublished: P.published || PUBLISHED, dateModified: LASTMOD, image: ARTICLE_IMAGE, author: { '@type': 'Organization', name: 'ZNC Solutions', url: SITE + '/' }, publisher: { '@id': SITE + '/#business' } }],
     main: `<section class="hero"><div class="w"><div class="ey">${P.ey}</div><h1>${esc(P.h1)}</h1></div></section><section class="feature"><div class="w">${P.body()}</div></section>`
   }));
 }
