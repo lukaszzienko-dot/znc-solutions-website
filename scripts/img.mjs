@@ -8,6 +8,8 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const MAN_PATH = path.join(ROOT, 'assets/img/opt/manifest.json');
 const MAN = fs.existsSync(MAN_PATH) ? JSON.parse(fs.readFileSync(MAN_PATH, 'utf8')) : {};
 export const WIX = 'https://static.wixstatic.com/media/';
+/* og:image and JSON-LD need absolute URLs; local images are root-relative. */
+export const absUrl = u => (u && u.startsWith('/') ? 'https://zncsolutions.com' + u : u);
 export const HERO_SIZES = '(max-width:850px) 100vw, 50vw';
 export const ITEM_SIZES = '(max-width:850px) 92vw, 560px';
 export const CARD_SIZES = '(max-width:560px) 92vw, (max-width:850px) 45vw, 22vw';

@@ -7,7 +7,7 @@
             listed in scripts/wix-product-slugs.txt that match an item slug. */
 import fs from 'fs'; import path from 'path'; import vm from 'vm';
 import { FOOTER_HTML, applyFooters, navify } from './site-chrome.mjs';
-import { imgSized, imgTag, preloadLink, assetHints, ITEM_SIZES, CARD_SIZES } from './img.mjs';
+import { absUrl, imgSized, imgTag, preloadLink, assetHints, ITEM_SIZES, CARD_SIZES } from './img.mjs';
 import { itemDetailHtml, catGuideHtml } from './item-copy.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -113,11 +113,11 @@ for (const it of ITEMS) {
   const bc = crumbs([['Home', '/'], ['Rentals', '/rentals/'], [c.label, `/rentals/${c.slug}/`], [n, it.url]]);
   const specs = filledSpecs(it);
   const photos = [it.img, ...(it.gallery || []).filter(g => g !== it.img)];
-  const product = { '@type': 'Product', '@id': SITE + it.url + '#product', name: n, url: SITE + it.url, image: photos.map(p => (p.startsWith('/') ? SITE : '') + imgSized(p, 1000, it.slug)), description: it.description ? `${it.description} Delivery across NYC, NJ & CT.` : `${n} available to rent from ZNC Solutions for events across New York, New Jersey and Connecticut.`, brand: { '@type': 'Brand', name: 'ZNC Solutions' }, category: c.label };
+  const product = { '@type': 'Product', '@id': SITE + it.url + '#product', name: n, url: SITE + it.url, image: photos.map(p => absUrl(imgSized(p, 1000, it.slug))), description: it.description ? `${it.description} Delivery across NYC, NJ & CT.` : `${n} available to rent from ZNC Solutions for events across New York, New Jersey and Connecticut.`, brand: { '@type': 'Brand', name: 'ZNC Solutions' }, category: c.label };
   if (specs.length) product.additionalProperty = specs.map(([l, v]) => ({ '@type': 'PropertyValue', name: l, value: v }));
   const landing = CAT_LANDING[c.key];
   const title = titleFor(n), desc = descFor(it);
-  const html = head({ title, desc, canonical: SITE + it.url, ogImage: (it.img.startsWith('/') ? SITE : '') + imgSized(it.img, 1000, it.slug), ogType: 'product', ld: { '@context': 'https://schema.org', '@graph': [bc.ld, product] }, preload: preloadLink({ img: it.img, name: it.slug, sizes: ITEM_SIZES, widths: [400, 800, 1080], hrefWidth: 800 }) }) + HEADER +
+  const html = head({ title, desc, canonical: SITE + it.url, ogImage: absUrl(imgSized(it.img, 1000, it.slug)), ogType: 'product', ld: { '@context': 'https://schema.org', '@graph': [bc.ld, product] }, preload: preloadLink({ img: it.img, name: it.slug, sizes: ITEM_SIZES, widths: [400, 800, 1080], hrefWidth: 800 }) }) + HEADER +
     `<main>${bc.html}<section class="item"><div class="w item-g"><div class="item-media">${imgTag({ img: it.img, name: it.slug, alt: esc(it.alt || `${n} for rent from ZNC Solutions`), sizes: it.img.startsWith('/') ? undefined : ITEM_SIZES, widths: [400, 800, 1080], width: 800, height: 800, lcp: true, id: 'itemPhoto' })}` +
     (photos.some(p => p.startsWith('/')) ? `<p id="itemPhotoCap" class="small" style="margin:.3rem 0 0;color:#888;font-size:.75rem"></p>` : '') + (photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" data-photo="${imgSized(p, 800, it.slug)}"${p.startsWith('/') ? ' data-cap="Styling concept" title="Styling concept"' : ''} aria-label="Show photo ${i + 1} of ${esc(n)}${p.startsWith('/') ? ' (styling concept)' : ''}"><img loading="lazy" decoding="async" width="160" height="160" src="${imgSized(p, 200, it.slug, 'webp')}" alt="${esc(n)} rental, photo ${i + 1} of ${photos.length}"></button>`).join('')}</div>` : '') +
     `</div><div class="item-info"><div class="ey">${esc(c.label)}</div><h1>${esc(pretty(it.name))}</h1>${it.variant ? `<p class="variant">${esc(it.variant)}</p>` : ''}<p class="lead">${esc(it.description || (c.key === 'walls' ? (c.short || c.blurb.split('. ')[0] + '.') : c.blurb))}</p>` +
@@ -143,7 +143,7 @@ for (const c of cats) {
   const desc = c.key === 'walls' ? `Gallery wall rental NYC: rigid 4′ × 7′ event walls and temporary exhibition walls for events across NYC, NJ and CT. Call ${PHONE}.` : `${catTitle(c)} for events across NYC, NJ & CT: ${list.length} items to add to your quote list. Call ${PHONE}.`;
   const itemList = { '@type': 'ItemList', name: `${c.label} rentals`, numberOfItems: list.length, itemListElement: list.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + it.url, name: fullName(it) })) };
   const landing = CAT_LANDING[c.key];
-  const html = head({ title, desc, canonical: SITE + u, ogImage: imgSized(list[0].img, 1000, list[0].slug), ld: { '@context': 'https://schema.org', '@graph': [bc.ld, itemList] }, preload: preloadLink({ img: list[0].img, name: list[0].slug, sizes: CARD_SIZES, widths: [400, 500], hrefWidth: 400 }) }) + HEADER +
+  const html = head({ title, desc, canonical: SITE + u, ogImage: absUrl(imgSized(list[0].img, 1000, list[0].slug)), ld: { '@context': 'https://schema.org', '@graph': [bc.ld, itemList] }, preload: preloadLink({ img: list[0].img, name: list[0].slug, sizes: CARD_SIZES, widths: [400, 500], hrefWidth: 400 }) }) + HEADER +
     `<main>${bc.html}<section class="cat-head"><div class="w"><div class="ey">ZNC Rentals</div><h1>${esc(catTitle(c))}</h1><p class="lead">${esc(c.blurb)}</p><p class="price-note">Add items to your quote list, then send it.</p>${c.key === 'walls' ? `<p class="item-cta"><a class="btn" href="/wall-panels.html#book">Book wall panels</a> <a class="btn btn-o" href="/wall-panels.html">Wall panel rental details</a></p>` : ''}${landing || CAT_KEYWORD[c.key] ? `<p class="small">See also ${[landing, CAT_KEYWORD[c.key]].filter(Boolean).map(l => `<a href="${l[0]}">${esc(l[1])}</a>`).join(' and ')}.</p>` : ''}</div></section>` +
     `<section class="related"><div class="w"><div class="grid">${list.map((it, i) => card(it, true, { lcp: i < 2 })).join('')}</div>${seeAll(list)}</div></section>` + (c.key === 'walls' ? WALL_STYLING : '') + catGuideHtml(c) +
     `<section class="related"><div class="w"><h2>Other rental categories</h2><p class="cat-links">${cats.filter(o => o !== c && itemsOf(o).length).map(o => `<a href="/rentals/${o.slug}/">${esc(o.label)}</a>`).join('')}</p></div></section></main>` + FOOTER + `</body></html>\n`;
