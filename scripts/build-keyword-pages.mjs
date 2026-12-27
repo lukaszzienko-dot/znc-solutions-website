@@ -428,7 +428,7 @@ for (const P of PAGES) {
   if (P.desc.length < 120 || P.desc.length > 160) throw new Error(P.file + ' desc ' + P.desc.length);
   const ld = { '@context': 'https://schema.org', '@graph': [BUSINESS,
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: P.crumb, item: SITE + URL }] },
-    { '@type': 'WebPage', '@id': SITE + URL + '#webpage', url: SITE + URL, name: P.title, description: P.desc, primaryImageOfPage: heroSrc, isPartOf: { '@id': SITE + '/#business' } },
+    { '@type': 'WebPage', '@id': SITE + URL + '#webpage', url: SITE + URL, name: P.title, description: P.desc, primaryImageOfPage: absUrl(heroSrc), isPartOf: { '@id': SITE + '/#business' } },
     { '@type': 'Service', name: P.h1, url: SITE + URL, provider: { '@id': SITE + '/#business' }, areaServed: BUSINESS.areaServed },
     { '@type': 'FAQPage', mainEntity: [...P.faqs, ...(P.schemaOnlyFaqs || [])].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }] };
   const link = a => esc(a).replace('917-536-1245', `<a href="tel:${TEL}">917-536-1245</a>`).replace('info@zncsolutions.com', '<a href="mailto:info@zncsolutions.com">info@zncsolutions.com</a>');

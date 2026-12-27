@@ -45,7 +45,7 @@ const faqs = [
 const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'LocalBusiness', '@id': SITE + '/#business', name: 'ZNC Solutions', url: SITE + '/', telephone: '+19175361245', email: 'info@zncsolutions.com', address: { '@type': 'PostalAddress', addressLocality: 'Wayne', addressRegion: 'NJ', addressCountry: 'US' }, areaServed: ['New York City', 'New Jersey', 'Connecticut', 'Wayne'] },
   { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: 'Event Furniture & Lounge Rentals', item: SITE + PAGE }] },
-  { '@type': 'WebPage', '@id': SITE + PAGE + '#webpage', url: SITE + PAGE, name: title, description: desc, primaryImageOfPage: heroSrc, isPartOf: { '@id': SITE + '/#business' } },
+  { '@type': 'WebPage', '@id': SITE + PAGE + '#webpage', url: SITE + PAGE, name: title, description: desc, primaryImageOfPage: absUrl(heroSrc), isPartOf: { '@id': SITE + '/#business' } },
   { '@type': 'Service', name: 'Event furniture and lounge rentals', url: SITE + PAGE, serviceType: ['event furniture rentals', 'lounge furniture rentals', 'sofa rentals', 'bar and table rentals'], provider: { '@id': SITE + '/#business' }, areaServed: ['New York City', 'New Jersey', 'Connecticut'] },
   { '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
 ] };
