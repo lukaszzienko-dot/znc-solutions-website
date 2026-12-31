@@ -56,6 +56,17 @@ function titleFor(n) {
   return n.slice(0, 54).trim() + ' | ZNC';
 }
 function descFor(it) {
+  // Preserve selection of the original description, then replace its phone call to action.
+  return withoutMetaPhone(baseDescFor(it));
+}
+function withoutMetaPhone(d) {
+  const suffix = ' Call ' + PHONE + '.';
+  if (!d.endsWith(suffix)) return d;
+  const base = d.slice(0, -suffix.length);
+  const next = base + ' Request a quote.';
+  return next.length < 120 ? base + ' Request a quote for your event.' : next;
+}
+function baseDescFor(it) {
   if (it.description) {
     const d = String(it.description).trim();
     const extra = ` Delivery across NYC, NJ & CT. Call ${PHONE}.`;
@@ -152,7 +163,7 @@ for (const c of cats) {
   const u = `/rentals/${c.slug}/`;
   const bc = crumbs([['Home', '/'], ['Rentals', '/rentals/'], [c.label, u]]);
   const title = c.key === 'walls' ? 'Gallery Wall Rental NYC, NJ & CT | ZNC Solutions' : (t => t.length <= 60 ? t : `${catTitle(c)} | ZNC Solutions`)(`${catTitle(c)} in NYC, NJ & CT | ZNC`);
-  const desc = c.key === 'walls' ? `Gallery wall rental NYC: rigid 4′ × 7′ event walls and temporary exhibition walls for events across NYC, NJ and CT. Call ${PHONE}.` : `${catTitle(c)} for events across NYC, NJ & CT: ${list.length} items to add to your quote list. Call ${PHONE}.`;
+  const desc = c.key === 'walls' ? `Gallery wall rental NYC: rigid 4′ × 7′ event walls and temporary exhibition walls for events across NYC, NJ and CT. Request a quote.` : `${catTitle(c)} for events across NYC, NJ & CT: ${list.length} items to add to your quote list. Choose your rentals and request a quote online.`;
   const itemList = { '@type': 'ItemList', name: `${c.label} rentals`, numberOfItems: list.length, itemListElement: list.map((it, i) => ({ '@type': 'ListItem', position: i + 1, url: SITE + it.url, name: fullName(it) })) };
   const landing = CAT_LANDING[c.key];
   const html = head({ title, desc, canonical: SITE + u, ogImage: absUrl(imgSized(list[0].img, 1000, list[0].slug)), ld: { '@context': 'https://schema.org', '@graph': [bc.ld, itemList] }, preload: preloadLink({ img: list[0].img, name: list[0].slug, sizes: CARD_SIZES, widths: [400, 500], hrefWidth: 400 }) }) + HEADER +
@@ -166,7 +177,7 @@ for (const c of cats) {
 {
   const u = '/rentals/';
   const bc = crumbs([['Home', '/'], ['Rentals', u]]);
-  const html = head({ title: 'Party Rental Catalog NYC | Tables, Chairs & Bars | ZNC', desc: `Browse ${ITEMS.length} party rental items for NYC, New Jersey and Connecticut: chairs, tables, lounge, bars, tabletop, kitchen gear and gallery walls. Call ${PHONE}.`, canonical: SITE + u, ld: { '@context': 'https://schema.org', '@graph': [bc.ld, { '@type': 'ItemList', name: 'Rental categories', itemListElement: cats.filter(c => itemsOf(c).length).map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/rentals/${c.slug}/`, name: c.label })) }] } }) + HEADER +
+  const html = head({ title: 'Party Rental Catalog NYC | Tables, Chairs & Bars | ZNC', desc: `Browse ${ITEMS.length} party rental items for NYC, New Jersey and Connecticut: chairs, tables, lounge, bars, tabletop, kitchen gear and gallery walls. Request a quote.`, canonical: SITE + u, ld: { '@context': 'https://schema.org', '@graph': [bc.ld, { '@type': 'ItemList', name: 'Rental categories', itemListElement: cats.filter(c => itemsOf(c).length).map((c, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}/rentals/${c.slug}/`, name: c.label })) }] } }) + HEADER +
     `<main>${bc.html}<section class="cat-head"><div class="w"><div class="ey">ZNC Rentals</div><h1>Party Rental Catalog for NYC</h1><p class="lead">Every item we rent, by category. Delivery across NYC, NJ &amp; CT.</p></div></section>` +
     cats.filter(c => itemsOf(c).length).map(c => `<section class="related"><div class="w"><h2><a href="/rentals/${c.slug}/">${esc(c.label)}</a></h2><div class="grid">${itemsOf(c).slice(0, 4).map((it, i) => card(it, false, { lcp: i < 2 && c === cats.filter(x => itemsOf(x).length)[0] })).join('')}</div>${seeAll(itemsOf(c))}<p><a class="btn btn-o" href="/rentals/${c.slug}/">View all ${esc(c.label)}</a></p></div></section>`).join('') +
     `</main>` + FOOTER + `</body></html>\n`;

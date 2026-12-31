@@ -6,7 +6,7 @@ let h = fs.readFileSync(f, 'utf8');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const OLD_T = 'Party Rentals Stamford CT | Tables, Chairs &amp; Glassware';
 const NEW_T = 'Lounge Furniture, Bar &amp; Party Rentals Stamford CT | ZNC'; // full "| ZNC Solutions" form is 65 chars, over the 60 limit
-const NEW_D = 'Lounge furniture, bars and party rentals delivered to Stamford, CT: sofas, a chaise, a wooden bar, tables, chairs and 4×7 gallery walls. Call 917-536-1245.';
+const NEW_D = 'Lounge furniture, bars and party rentals delivered to Stamford, CT: sofas, a chaise, a wooden bar, tables, chairs and 4×7 gallery walls. Request a quote.';
 if (NEW_T.replace(/&amp;/g, '&').length > 60) throw new Error('title too long');
 if (NEW_D.length > 160) throw new Error('desc too long ' + NEW_D.length);
 if (!h.includes('Lounge furniture and bars for Stamford and Greenwich events')) {

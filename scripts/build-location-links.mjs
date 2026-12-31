@@ -47,7 +47,7 @@ edit('table-chair-rentals.html', s => {
     'Table &amp; Chair Rentals NYC | Chiavari &amp; Rounds | ZNC',
     'Table &amp; Chair Rentals NYC &amp; NJ | Chiavari &amp; Rounds | ZNC',
     'Table and chair rentals in NYC: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari and folding chairs, barstools. Call 917-536-1245.',
-    'Table and chair rentals in NYC and New Jersey: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari and folding chairs, barstools. Call 917-536-1245.');
+    'Table and chair rentals in NYC and New Jersey: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari and folding chairs, barstools. Request a quote.');
   s = rep(s, '<h1>Table & Chair Rentals in NYC</h1>', '<h1>Table & Chair Rentals in NYC & NJ</h1>', f);
   s = rep(s, '<a href=/party-rentals-north-jersey.html>North Jersey</a> · <a href=/furniture-lounge-rentals.html>',
     '<a href=/party-rentals-north-jersey.html>North Jersey</a> · <a href=/event-rentals-new-jersey.html>New Jersey</a> · <a href=/furniture-lounge-rentals.html>', f);
@@ -67,7 +67,7 @@ edit('party-rentals-nyc.html', s => {
     'Party Rentals NYC | Tables, Chairs, Linens &amp; Walls | ZNC',
     'Party Rentals NYC | Tables, Chairs &amp; Walls in All 5 Boroughs',
     'Party rental NYC: tables, chairs, linens, glassware, bars and gallery walls for Manhattan, Brooklyn and across NYC. Call 917-536-1245.',
-    'Party rentals NYC: tables, chairs, linens, bars and 4×7 gallery walls for Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Call 917-536-1245.');
+    'Party rentals NYC: tables, chairs, linens, bars and 4×7 gallery walls for Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Request a quote.');
   s = rep(s, '<div class="ey">Manhattan · Brooklyn · NYC boroughs</div>', '<div class="ey">Manhattan · Brooklyn · Queens · The Bronx · Staten Island</div>', f);
   s = rep(s, 'Call 917-536-1245. Brooklyn is a service area—not HQ.</p>', 'Call 917-536-1245. Delivering across all five boroughs.</p>', f);
   s = rep(s, '<p><a href="/table-chair-rentals-manhattan.html">Manhattan tables &amp; chairs</a> · <a href="/table-chair-rentals-brooklyn.html">Brooklyn tables &amp; chairs</a> · <a href="/wall-panels.html">NYC gallery walls</a></p>',

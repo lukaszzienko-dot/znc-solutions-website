@@ -56,7 +56,7 @@ const PAGES = [
     file: 'event-rentals-nyc.html',
     crumb: 'Event Rentals NYC',
     title: 'Event Rentals NYC | Furniture, Bars, Linens & Walls | ZNC',
-    desc: 'Event rentals in NYC: tables, chairs, lounge furniture, bars, linens and double-sided 4×7 gallery walls. Delivery across NYC, NJ & CT. Call 917-536-1245.',
+    desc: 'Event rentals in NYC: tables, chairs, lounge furniture, bars, linens and double-sided 4×7 gallery walls. Delivery across NYC, NJ & CT. Request a quote.',
     ey: 'Corporate · Galleries · Launches · Receptions',
     h1: 'Event Rentals NYC',
     intro: 'Tables, chairs, lounge furniture, bars, linens and double-sided 4′ × 7′ gallery walls for New York City events. Call 917-536-1245.',
@@ -105,7 +105,7 @@ const PAGES = [
     file: 'party-rentals-manhattan.html',
     crumb: 'Party Rentals Manhattan',
     title: 'Party Rentals Manhattan | Tables, Chairs & Walls | ZNC',
-    desc: 'Party rentals in Manhattan: tables, chairs, bars, lounge furniture, linens and 4×7 gallery walls for lofts, offices and galleries. Call 917-536-1245.',
+    desc: 'Party rentals in Manhattan: tables, chairs, bars, lounge furniture, linens and 4×7 gallery walls for lofts, offices and galleries. Request a quote.',
     ey: 'Chelsea · Midtown · FiDi · Upper East &amp; West Sides',
     h1: 'Party Rentals in Manhattan',
     intro: 'Tables, chairs, bars, lounge furniture, linens and double-sided 4′ × 7′ gallery walls for Manhattan lofts, galleries, offices and hotel rooms. Call 917-536-1245.',
@@ -146,7 +146,7 @@ const PAGES = [
     file: 'party-rentals-brooklyn.html',
     crumb: 'Party Rentals Brooklyn',
     title: 'Party Rentals Brooklyn | Tables, Chairs & Walls | ZNC',
-    desc: 'Party rentals in Brooklyn: tables, chairs, bars, lounge, linens and 4×7 gallery walls for warehouses, studios and brownstones. Call 917-536-1245.',
+    desc: 'Party rentals in Brooklyn: tables, chairs, bars, lounge, linens and 4×7 gallery walls for warehouses, studios and brownstones. Request a quote.',
     ey: 'Williamsburg · Dumbo · Gowanus · Park Slope · Bushwick',
     h1: 'Party Rentals in Brooklyn',
     intro: 'Tables, chairs, bars, lounge furniture, linens and double-sided 4′ × 7′ gallery walls for Brooklyn studios, warehouses, brownstones and waterfront rooms. Call 917-536-1245.',
@@ -163,6 +163,7 @@ const PAGES = [
       ['How do I get a Brooklyn party rental quote?', 'Call 917-536-1245, email info@zncsolutions.com, or send a Brooklyn quote request with your date, venue and guest count.']
     ],
     body: () =>
+      section('Popular rentals', `<ul class="item-links"><li><a href="/rentals/tables/round-cocktail-tables.html">Round cocktail tables</a></li><li><a href="/table-chair-rentals-brooklyn.html">Brooklyn tables and chairs</a></li><li><a href="/linen-rentals.html">Linen rentals</a></li><li><a href="/bar-rental.html">Bar rentals</a></li><li><a href="#quoteForm">Request a quote</a></li></ul>`) +
       section('Furniture and equipment for Brooklyn venues',
         `<p>Brooklyn parties and events spread across very different buildings: a Williamsburg loft, a Dumbo or Red Hook waterfront room, a Gowanus or Bushwick warehouse, a photo or film studio, a Park Slope, Fort Greene or Brooklyn Heights brownstone, a backyard behind a row house, or a church or cultural hall. ZNC Solutions delivers party rentals into those spaces. Brooklyn is a delivery area, not a headquarters.</p>
 <p>For seating-only requests, see <a href="/table-chair-rentals-brooklyn.html">Brooklyn table and chair rentals</a>. For exhibitions, see <a href="/gallery-walls-brooklyn.html">Brooklyn gallery walls</a>.</p>`) +
@@ -187,7 +188,7 @@ const PAGES = [
     file: 'party-rentals-queens.html',
     crumb: 'Party Rentals Queens',
     title: 'Party Rentals Queens | Tables, Chairs & Walls | ZNC',
-    desc: 'Party rentals in Queens: tables, chairs, bars, lounge, linens and 4×7 gallery walls for Long Island City, Astoria, Flushing and beyond. Call 917-536-1245.',
+    desc: 'Party rentals in Queens: tables, chairs, bars, lounge, linens and 4×7 gallery walls for Long Island City, Astoria, Flushing and beyond. Request a quote.',
     ey: 'Long Island City · Astoria · Flushing · Jackson Heights · Forest Hills',
     h1: 'Party Rentals in Queens',
     intro: 'Tables, chairs, bars, lounge furniture, linens and double-sided 4′ × 7′ gallery walls for Long Island City lofts, Astoria gatherings and Flushing halls. Call 917-536-1245.',
@@ -227,7 +228,7 @@ const PAGES = [
     file: 'party-rentals-bronx.html',
     crumb: 'Party Rentals Bronx',
     title: 'Party Rentals Bronx | Tables, Chairs & Walls | ZNC',
-    desc: 'Party rentals in the Bronx: tables, chairs, bars, lounge, linens and 4×7 gallery walls for halls, homes, campuses and waterfront rooms. Call 917-536-1245.',
+    desc: 'Party rentals in the Bronx: tables, chairs, bars, lounge, linens and 4×7 gallery walls for halls, homes, campuses and waterfront rooms. Request a quote.',
     ey: 'Riverdale · Fordham · Arthur Avenue · City Island · Mott Haven',
     h1: 'Party Rentals in the Bronx',
     intro: 'Tables, chairs, bars, lounge furniture, linens and double-sided 4′ × 7′ gallery walls for Bronx halls, homes, campuses and waterfront rooms. Call 917-536-1245.',
@@ -267,7 +268,7 @@ const PAGES = [
     file: 'party-rentals-staten-island.html',
     crumb: 'Party Rentals Staten Island',
     title: 'Party Rentals Staten Island | Tables, Chairs & Walls | ZNC',
-    desc: 'Party rentals on Staten Island: tables, chairs, bars, lounge, linens and 4×7 gallery walls for homes, halls and waterfront venues. Call 917-536-1245.',
+    desc: 'Party rentals on Staten Island: tables, chairs, bars, lounge, linens and 4×7 gallery walls for homes, halls and waterfront venues. Request a quote.',
     ey: 'St. George · Snug Harbor · Todt Hill · South Shore',
     h1: 'Party Rentals on Staten Island',
     intro: 'Tables, chairs, bars, lounge furniture, linens and double-sided 4′ × 7′ gallery walls for Staten Island homes, halls and waterfront venues. Call 917-536-1245.',

@@ -44,7 +44,7 @@ const PAGES = [
 {
   file: 'glassware-rental-nyc.html', crumb: 'Glassware Rental NYC', h1: 'Glassware Rental for NYC Events',
   title: 'Glassware Rental NYC | Wine, Coupe & Cocktail Glasses | ZNC',
-  desc: 'Glassware rental for NYC, NJ and CT events: wine, flute, coupe, martini, rocks and highball glasses plus pitchers. Build a quote list or call 917-536-1245.',
+  desc: 'Glassware rental for NYC, NJ and CT events: wine, flute, coupe, martini, rocks and highball glasses plus pitchers. Build a quote list and send your request.',
   ey: 'Glassware · Bar service', hero: 'paris-coupe-glass-8-oz',
   heroAlt: 'Paris coupe glass, a glassware rental from ZNC Solutions for NYC, NJ and CT events',
   intro: `Wine, champagne, cocktail and spirits glasses for receptions, gallery openings, launches and dinners in New York City, New Jersey and Connecticut, delivered. Pick glasses by drink menu below and add each one to your quote list.`,
@@ -71,7 +71,7 @@ const PAGES = [
 {
   file: 'catering-equipment-rental.html', crumb: 'Catering Equipment Rental', h1: 'Catering Equipment Rental',
   title: 'Catering Equipment Rental | Chafers, Buffet & Coffee | ZNC',
-  desc: 'Catering equipment rental for NYC, NJ and CT: chafing dishes, food pans, heat lamps, buffet risers, trays, servers and coffee urns. Call 917-536-1245.',
+  desc: 'Catering equipment rental for NYC, NJ and CT: chafing dishes, food pans, heat lamps, buffet risers, trays, servers and coffee urns. Request a quote.',
   ey: 'Buffet · Hot holding · Coffee', hero: 'chafing-dish-8-qt',
   heroAlt: 'Chafing dish, a catering equipment rental from ZNC Solutions for NYC, NJ and CT events',
   intro: `Front-of-house catering equipment for buffets, family-style service and coffee stations: chafing dishes and food pans, hot-holding gear, display risers, trays, serving utensils and coffee makers, delivered across New York, New Jersey and Connecticut.`,
@@ -96,7 +96,7 @@ const PAGES = [
 {
   file: 'bar-rental.html', crumb: 'Bar Rental', h1: 'Modern Bar Rentals in NYC, NJ & CT',
   title: 'Modern Bar Rentals NYC, NJ & CT | ZNC Solutions',
-  desc: 'Event bar rental for NYC, NJ and CT: an 8′ wooden bar, a fabric bar screen, ice tubs, shakers, coolers, bar stools and cocktail tables. Call 917-536-1245.',
+  desc: 'Event bar rental for NYC, NJ and CT: an 8′ wooden bar, a fabric bar screen, ice tubs, shakers, coolers, bar stools and cocktail tables. Request a quote.',
   ey: 'Bars · Barware · Stools', hero: '8-wooden-bar',
   heroAlt: '8 foot wooden bar, an event bar rental from ZNC Solutions for NYC, NJ and CT events',
   intro: `Everything for a working bar for a reception, opening, launch or private party: the bar itself, the tools behind it, and the stools and cocktail tables around it, delivered across New York, New Jersey and Connecticut.`,
@@ -121,7 +121,7 @@ const PAGES = [
 {
   file: 'chair-rental.html', crumb: 'Chair Rental', h1: 'Chair Rental for Events',
   title: 'Chair Rental | Chiavari, Folding & X-Back Chairs | ZNC',
-  desc: 'Event chair rental for NYC, NJ and CT: Chiavari chairs in six finishes, white and black folding chairs, X-back chairs and bar stools. Call 917-536-1245.',
+  desc: 'Event chair rental for NYC, NJ and CT: Chiavari chairs in six finishes, white and black folding chairs, X-back chairs and bar stools. Request a quote.',
   ey: 'Chiavari · Folding · Bar stools', hero: 'gold-chiavari-chair',
   heroAlt: 'Gold Chiavari chair, an event chair rental from ZNC Solutions for NYC, NJ and CT events',
   intro: `Chairs for weddings, ceremonies, seated dinners, galas and big headcounts: Chiavari chairs in several finishes, folding chairs, a rustic X-back chair and bar stools, delivered across New York, New Jersey and Connecticut.`,
@@ -144,7 +144,7 @@ const PAGES = [
 {
   file: 'table-rental.html', crumb: 'Table Rental', h1: 'Table Rental for Events',
   title: 'Table Rental | Rounds, Rectangular & Cocktail | ZNC',
-  desc: 'Event table rental for NYC, NJ and CT: 48, 60 and 72 inch rounds, rectangular and farmhouse tables, plus 24 and 30 inch cocktail tables. Call 917-536-1245.',
+  desc: 'Event table rental for NYC, NJ and CT: 48, 60 and 72 inch rounds, rectangular and farmhouse tables, plus 24 and 30 inch cocktail tables. Request a quote.',
   ey: 'Rounds · Rectangular · Farmhouse · Cocktail', hero: 'round-folding-table',
   heroAlt: 'Round folding table, an event table rental from ZNC Solutions for NYC, NJ and CT events',
   intro: `Tables for seated dinners, buffets, gift tables and standing receptions: round folding tables in three sizes, rectangular and farmhouse tables, and small round cocktail tables, delivered across New York, New Jersey and Connecticut.`,
@@ -167,7 +167,7 @@ const PAGES = [
 {
   file: 'corporate-event-lounge-rentals-nyc.html', crumb: 'Corporate Event Lounge Rentals NYC', h1: 'Corporate Event Lounge Rentals in NYC',
   title: 'Corporate Event Lounge Rentals NYC | Sofas & Bars | ZNC',
-  desc: 'Lounge furniture, bars and cocktail tables for corporate events in NYC, NJ and CT: sofas, chairs, coffee tables, rugs and coat check. Call 917-536-1245.',
+  desc: 'Lounge furniture, bars and cocktail tables for corporate events in NYC, NJ and CT: sofas, chairs, coffee tables, rugs and coat check. Request a quote.',
   ey: 'Lounge · Bars · Cocktail tables · Coat check', hero: 'mustard-velvet-tufted-couch',
   heroAlt: 'Mustard velvet tufted couch, a lounge furniture rental from ZNC Solutions for corporate events in NYC, NJ and CT',
   intro: `Lounge seating, bars, cocktail tables and coat check pieces for product launches, client receptions, offsites and holiday parties in New York City, New Jersey and Connecticut, delivered and picked up after the event.`,
@@ -194,7 +194,7 @@ const PAGES = [
 {
   file: 'trade-show-wall-panel-rentals.html', crumb: 'Trade Show Wall Panel Rentals', h1: 'Trade Show Wall Panel Rentals in NYC, NJ & CT',
   title: 'Trade Show Wall Panel Rentals | 4×7 Panels | ZNC',
-  desc: 'Rent rigid, double-sided 4×7 wall panels for trade shows and exhibits in NYC, NJ and CT. Use our quote checklist for delivery and pickup. Call 917-536-1245.',
+  desc: 'Rent rigid, double-sided 4×7 wall panels for trade shows and exhibits in NYC, NJ and CT. Use our quote checklist for delivery and pickup. Request a quote.',
   ey: 'Trade shows · Exhibits · Pop-ups', hero: 'wall-panel-system',
   heroAlt: 'White 4 by 7 foot wall panels, rented by ZNC Solutions for trade shows and exhibits in NYC, NJ and CT',
   intro: `Rigid, double-sided 4′ × 7′ white wall panels for trade show booths, exhibits and brand activations, delivered and picked up on your show schedule across New York, New Jersey and Connecticut.`,
@@ -244,7 +244,7 @@ const PAGES = [
 {
   file: 'employee-appreciation-company-event-rentals.html', crumb: 'Employee Appreciation & Company Event Rentals', h1: 'Employee Appreciation and Company Event Rentals',
   title: 'Employee Appreciation & Company Event Rentals | ZNC',
-  desc: 'Tables, chairs, linens, buffet gear, bars and lounge furniture for employee appreciation and company events in NYC, NJ and CT. Call 917-536-1245.',
+  desc: 'Tables, chairs, linens, buffet gear, bars and lounge furniture for employee appreciation and company events in NYC, NJ and CT. Request a quote.',
   ey: 'Company events · Team lunches · Appreciation days', hero: 'round-folding-table',
   heroAlt: 'Round folding table, an event table rental from ZNC Solutions for company events in NYC, NJ and CT',
   intro: `Tables, chairs, linens, buffet equipment, bars and lounge seating for team lunches, appreciation days and company parties in New York City, New Jersey and Connecticut, delivered and picked up after the event.`,
@@ -272,7 +272,7 @@ const PAGES = [
 {
   file: 'gala-fundraiser-event-rentals.html', crumb: 'Gala & Fundraiser Event Rentals', h1: 'Gala and Fundraiser Event Rentals in NYC, NJ & CT',
   title: 'Gala & Fundraiser Event Rentals | Walls, Lounge, Bars | ZNC',
-  desc: 'Wall panels for silent-auction and art displays, lounge seating, bars, high-top tables and stools for galas in NYC, NJ and CT. Call 917-536-1245.',
+  desc: 'Wall panels for silent-auction and art displays, lounge seating, bars, high-top tables and stools for galas in NYC, NJ and CT. Request a quote.',
   ey: 'Galas · Fundraisers · Silent auctions', hero: 'wall-panel-system',
   heroAlt: 'White wall panels with framed art delivered to a gala for a silent-auction display, ZNC Solutions rentals for NYC, NJ and CT',
   intro: `Wall panels for silent-auction and art displays, lounge seating, a wooden bar, high-top cocktail tables and stools for galas and fundraisers in New York City, New Jersey and Connecticut, delivered and picked up after the event.`,
@@ -298,7 +298,7 @@ const PAGES = [
 {
   file: 'wedding-rentals-nyc-nj.html', crumb: 'Wedding Rentals NYC & NJ', h1: 'Wedding Rentals in NYC and New Jersey',
   title: 'Wedding Rentals NYC & NJ | Chiavari Chairs, Lounge, Bars',
-  desc: 'Chiavari chairs, linens, cocktail-hour lounge furniture, bars and wall panels for seating charts for weddings in NYC and NJ. Call 917-536-1245.',
+  desc: 'Chiavari chairs, linens, cocktail-hour lounge furniture, bars and wall panels for seating charts for weddings in NYC and NJ. Request a quote.',
   ey: 'Weddings · Receptions · Cocktail hour', hero: 'white-chiavari-chair',
   heroAlt: 'White Chiavari chair, a wedding chair rental from ZNC Solutions for NYC and New Jersey receptions',
   intro: `Chiavari chairs, tables, linens, cocktail-hour lounge furniture, a wooden bar and wall panels for seating charts and displays for weddings in New York City and New Jersey, delivered and picked up after the event.`,
@@ -375,7 +375,7 @@ const PAGES = [
 {
   file: 'portable-gallery-walls.html', crumb: 'Portable Gallery Walls', h1: 'Portable Gallery Walls & Art Display Panel Rental in NYC',
   title: 'Portable Gallery Walls | Art Display Panel Rental NYC | ZNC',
-  desc: 'Portable gallery walls and art display panel rental in NYC, NJ and CT: rigid freestanding 4x7 ft event walls for shows, openings and pop-ups. Call 917-536-1245.',
+  desc: 'Portable gallery walls and art display panel rental in NYC, NJ and CT: rigid freestanding 4x7 ft event walls for shows, openings and pop-ups. Request a quote.',
   ey: 'Portable gallery walls · Art display panels', hero: 'wall-panel-system',
   heroAlt: 'Portable white gallery wall panels for art display, a ZNC Solutions rental',
   intro: `Portable gallery walls turn an empty room, lobby or loft into a place to hang art for a show, opening or pop-up. ZNC Solutions rents rigid, freestanding white art display panels — event walls and temporary exhibition walls — each a standard 4′ wide × 7′ tall, delivered across New York City, New Jersey and Connecticut. These are solid panel walls, not pressurized apartment walls.`,
@@ -400,7 +400,7 @@ const PAGES = [
 {
   file: 'room-divider-partition-wall-rental-nyc.html', crumb: 'Room Divider & Partition Wall Rental NYC', h1: 'Room Divider & Partition Wall Rental NYC',
   title: 'Room Divider & Partition Wall Rental NYC | ZNC',
-  desc: 'Room divider rental NYC: rigid, double-sided 4′ × 7′ partition walls for events, photo walls, event walls and trade show walls. Call 917-536-1245.',
+  desc: 'Room divider rental NYC: rigid, double-sided 4′ × 7′ partition walls for events, photo walls, event walls and trade show walls. Request a quote.',
   ey: 'Room divider rental NYC · Partition walls', hero: 'wall-panel-system',
   heroAlt: 'Rigid double-sided 4′ × 7′ wall panels used as a room divider and partition wall, a ZNC Solutions rental',
   intro: `Looking for a room divider rental in NYC that can also work as a partition wall, temporary wall, photo wall or event wall? ZNC Solutions rents rigid, double-sided, freestanding 4′ × 7′ wall panels for events, galleries and trade show walls across New York City, New Jersey and Connecticut. These are solid panel walls, not pressurized apartment walls.`,
