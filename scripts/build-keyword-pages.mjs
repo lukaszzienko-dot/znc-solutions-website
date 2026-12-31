@@ -455,3 +455,6 @@ for (const P of PAGES) {
   const add = PAGES.filter(p => !p.previewOnly).map(p => SITE + '/' + p.file).filter(u => !s.includes(`<loc>${u}</loc>`)).map(u => `<url><loc>${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('');
   if (add) { s = s.replace(/(<url><loc>[^<]*\/rentals\/<\/loc>)/, add + '$1'); fs.writeFileSync(f, s); }
 }
+
+import { applyPack } from './apply-pack-dec25.mjs';
+applyPack();

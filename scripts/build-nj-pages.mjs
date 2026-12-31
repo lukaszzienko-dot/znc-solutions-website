@@ -598,3 +598,6 @@ for (const P of PAGES) {
   }
   fs.writeFileSync(f, s);
 }
+
+import { applyPack } from './apply-pack-dec25.mjs';
+applyPack();

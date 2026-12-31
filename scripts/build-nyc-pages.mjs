@@ -465,3 +465,6 @@ for (const P of PAGES) {
 }
 
 console.log(JSON.stringify(counts, null, 2));
+
+import { applyPack } from './apply-pack-dec25.mjs';
+applyPack();

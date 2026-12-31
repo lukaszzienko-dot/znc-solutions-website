@@ -231,3 +231,6 @@ applyFooters(ROOT);
   console.log(`wix redirects: ${seen.size}, unmatched: ${unmatched.length} (${unmatched.join(' ')})`);
 }
 console.log(`items: ${ITEMS.length}, categories: ${cats.filter(c => itemsOf(c).length).length}, urls: ${urls.length}`);
+
+import { applyPack } from './apply-pack-dec25.mjs';
+applyPack();
