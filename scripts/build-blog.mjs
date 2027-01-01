@@ -167,3 +167,7 @@ write('blog/index.html', page({
   }
   fs.writeFileSync(f, s);
 }
+
+/* Jan 1, 2027: restore the NYC party-planning guide card, new pages and sitemap entries (pack items 34–38). */
+import { applyPackJan1 } from './apply-pack-jan1.mjs';
+applyPackJan1();

@@ -1,0 +1,94 @@
+{
+ "rentals/event-equipment/portable-stage-unit-4-x4.html": [
+  {
+   "type": "replace",
+   "old": "Portable Stage Unit 4′x4′ Rental | ZNC Solutions NJ/NY",
+   "new": "Portable Stage Rental NYC | 4′x4′ Stage Unit | ZNC Solutions"
+  },
+  {
+   "type": "replace",
+   "old": "Rent the Portable Stage Unit 4′x4′ for your event from ZNC Solutions. Event Equipment rentals with delivery across NYC, NJ &amp; CT. Request a quote.",
+   "new": "Portable stage rental NYC: the 4′x4′ portable stage unit for speakers, performers, award moments and DJ setups in all five boroughs. Request a quote."
+  },
+  {
+   "type": "insert",
+   "before": "<p class=\"small\">Delivered across North Jersey, New York City and Connecticut.</p></div></div></section>",
+   "after": "<section class=\"feature faq\">",
+   "text": "<section class=\"feature\" id=\"portable-stage-rental-nyc\"><div class=\"w\"><h2>Portable stage rental for NYC events</h2><p>ZNC Solutions rents the Portable Stage Unit 4′x4′, a single 4-foot by 4-foot stage platform, for events across New York City, New Jersey and Connecticut. It gives one person a raised spot, so a speaker, a solo performer or an award presentation is easier to see from the back of the room.</p><h3>Where a 4′x4′ stage unit fits</h3><ul class=\"specs\"><li><strong>Talks and panels:</strong> a raised spot for a speaker at a company meeting, a launch or a community event.</li><li><strong>Performances:</strong> a solo musician, a reader or a presenter at a private party or reception.</li><li><strong>Award moments and toasts:</strong> a small platform that marks where the program happens.</li><li><strong>DJ or equipment spot:</strong> a defined place for a DJ setup at a party.</li></ul><h3>Plan the stage with the rest of the room</h3><p>Most stage orders go out with seating and the pieces around it. Add <a href=\"/chair-rental.html\">folding chairs</a> in rows for talks and screenings, <a href=\"/table-chair-rentals.html\">tables and chairs</a> for a seated program, and <a href=\"/wall-panels.html\">4′ × 7′ wall panels</a> behind the stage for a clean white background or signage. For company events, see <a href=\"/corporate-event-lounge-rentals-nyc.html\">corporate event lounge rentals NYC</a> and <a href=\"/event-rentals-nyc.html\">event rentals NYC</a>.</p><h3>Portable stage rental by borough</h3><p>We deliver the portable stage unit across all five boroughs: <a href=\"/party-rentals-manhattan.html\">Manhattan</a>, <a href=\"/party-rentals-brooklyn.html\">Brooklyn</a>, <a href=\"/party-rentals-queens.html\">Queens</a>, <a href=\"/party-rentals-bronx.html\">the Bronx</a> and <a href=\"/party-rentals-staten-island.html\">Staten Island</a>. Tell us the floor, the freight elevator or loading dock window, and the load-in and pickup times the building allows.</p><p>Add the stage unit to your quote list on this page, or send the date, venue and quantity through the <a href=\"/contact.html\">quote form</a>. See the other practical pieces on the <a href=\"/rentals/event-equipment/\">event equipment</a> page.</p></div></section>",
+   "marker": "id=\"portable-stage-rental-nyc\""
+  },
+  {
+   "type": "insert",
+   "before": "<p>Yes. One quote list can include furniture, tabletop, bar and kitchen items from the same inventory.</p>",
+   "after": "</div></section>",
+   "text": "<h3>Do you deliver portable stage rental in NYC?</h3><p>Yes. ZNC Solutions delivers the Portable Stage Unit 4′x4′ across Manhattan, Brooklyn, Queens, the Bronx and Staten Island, as well as New Jersey and Connecticut, with pickup after the event.</p><h3>What size is the portable stage unit?</h3><p>The Portable Stage Unit is 4 feet by 4 feet. Send the quantity you need with your event date and venue.</p><h3>What events use a 4′x4′ stage unit?</h3><p>Talks, panels, solo performances, award moments and DJ setups, where one person or a small DJ rig needs a raised, defined spot.</p><h3>Can I rent chairs and wall panels with the stage?</h3><p>Yes. Folding chairs, tables and 4′ × 7′ wall panels can go on the same quote list as the stage unit.</p>",
+   "marker": "Do you deliver portable stage rental in NYC?"
+  },
+  {
+   "type": "insert",
+   "before": "same inventory.\"}}",
+   "after": "",
+   "text": ",{\"@type\":\"Question\",\"name\":\"Do you deliver portable stage rental in NYC?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. ZNC Solutions delivers the Portable Stage Unit 4′x4′ across Manhattan, Brooklyn, Queens, the Bronx and Staten Island, as well as New Jersey and Connecticut, with pickup after the event.\"}},{\"@type\":\"Question\",\"name\":\"What size is the portable stage unit?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"The Portable Stage Unit is 4 feet by 4 feet. Send the quantity you need with your event date and venue.\"}},{\"@type\":\"Question\",\"name\":\"What events use a 4′x4′ stage unit?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Talks, panels, solo performances, award moments and DJ setups, where one person or a small DJ rig needs a raised, defined spot.\"}},{\"@type\":\"Question\",\"name\":\"Can I rent chairs and wall panels with the stage?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Folding chairs, tables and 4′ × 7′ wall panels can go on the same quote list as the stage unit.\"}}",
+   "marker": "\"Do you deliver portable stage rental in NYC?\""
+  }
+ ],
+ "table-chair-rentals.html": [
+  {
+   "type": "insert",
+   "before": "<a href=\"/party-rentals-greenwich-ct.html\">Greenwich party rentals</a>.</p></div></section>",
+   "after": "<section class=\"feature faq\">",
+   "text": "<section class=\"feature\" id=\"tc-nyc-events\"><div class=\"w\"><h2>Table and chair rentals NYC by type of event</h2><p>Here is how the ZNC catalog fits the events New York hosts plan most:</p><ul class=\"specs\"><li><strong>Weddings:</strong> Chiavari chairs for the ceremony and dinner, rounds for the meal and cocktail tables for the reception. See <a href=\"/wedding-rentals-nyc-nj.html\">wedding rentals in NYC and NJ</a>.</li><li><strong>Corporate events and conferences:</strong> rounds for lunches, rectangular tables for registration and buffets, and folding chairs in rows for talks. See <a href=\"/corporate-event-lounge-rentals-nyc.html\">corporate event lounge rentals NYC</a> and <a href=\"/employee-appreciation-company-event-rentals.html\">company event rentals</a>.</li><li><strong>Birthday and private parties:</strong> cocktail tables and barstools for a standing party, or rounds for a seated dinner. See <a href=\"/birthday-party-rentals-nyc.html\">birthday party rentals NYC</a>.</li><li><strong>Holiday parties:</strong> cocktail tables for mingling, a few rounds for dinner and barstools at the bar. See <a href=\"/holiday-party-rentals.html\">holiday party rentals</a>.</li><li><strong>Galas and fundraisers:</strong> rounds for dinner with Chiavari chairs, and cocktail tables for the reception. See <a href=\"/gala-fundraiser-event-rentals.html\">gala and fundraiser rentals</a>.</li></ul><h3>How many round tables for 50, 100 or 150 guests?</h3><table style=\"width:100%;max-width:560px;border-collapse:collapse;margin:12px 0 16px;font-size:15px;line-height:1.6\"><caption style=\"text-align:left;padding:0 0 6px;color:#68716c;font-size:13px\">Round folding tables: 60″ seats 8–10 · 72″ seats 10–12</caption><thead><tr><th scope=\"col\" style=\"text-align:left;padding:8px 10px;border-bottom:2px solid #0d4a34\">Guests</th><th scope=\"col\" style=\"text-align:left;padding:8px 10px;border-bottom:2px solid #0d4a34\">60″ rounds</th><th scope=\"col\" style=\"text-align:left;padding:8px 10px;border-bottom:2px solid #0d4a34\">72″ rounds</th></tr></thead><tbody><tr><th scope=\"row\" style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #e3e6e4\">50</th><td style=\"padding:8px 10px;border-bottom:1px solid #e3e6e4\">5–7</td><td style=\"padding:8px 10px;border-bottom:1px solid #e3e6e4\">5</td></tr><tr><th scope=\"row\" style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #e3e6e4\">100</th><td style=\"padding:8px 10px;border-bottom:1px solid #e3e6e4\">10–13</td><td style=\"padding:8px 10px;border-bottom:1px solid #e3e6e4\">9–10</td></tr><tr><th scope=\"row\" style=\"text-align:left;padding:8px 10px;border-bottom:1px solid #e3e6e4\">150</th><td style=\"padding:8px 10px;border-bottom:1px solid #e3e6e4\">15–19</td><td style=\"padding:8px 10px;border-bottom:1px solid #e3e6e4\">13–15</td></tr></tbody></table><p>More on counting tables is on the <a href=\"/table-rental.html\">table rental</a> page.</p><h3>NYC neighborhoods for table and chair delivery</h3><p>Tables and chairs go to venues across the five boroughs, including the Financial District, Tribeca, SoHo, Chelsea and Midtown in <a href=\"/table-chair-rentals-manhattan.html\">Manhattan</a>, Williamsburg, Dumbo and Park Slope in <a href=\"/table-chair-rentals-brooklyn.html\">Brooklyn</a>, and Long Island City, Astoria and Flushing in <a href=\"/party-rentals-queens.html\">Queens</a>, plus <a href=\"/party-rentals-bronx.html\">the Bronx</a> and <a href=\"/party-rentals-staten-island.html\">Staten Island</a>. Planning the whole party? See <a href=\"/party-rentals-nyc.html\">party rentals NYC</a> or our guide on <a href=\"/blog/how-to-plan-party-rentals-for-an-nyc-party.html\">how to plan party rentals for an NYC party</a>.</p></div></section>",
+   "marker": "id=\"tc-nyc-events\""
+  },
+  {
+   "type": "insert",
+   "before": "",
+   "after": "<h3>How do I get a quote?</h3>",
+   "text": "<h3>Which tables and chairs suit a corporate event or conference in NYC?</h3><p>Rounds with Chiavari chairs for seated lunches and dinners, rectangular tables for registration and buffets, and folding chairs set in rows for talks and panels.</p><h3>How many round tables do I need for 100 guests in NYC?</h3><p>For 100 guests, plan 10–13 of the 60″ rounds or 9–10 of the 72″ rounds, with one chair per guest.</p><h3>Which NYC neighborhoods do you deliver tables and chairs to?</h3><p>ZNC Solutions delivers tables and chairs across all five boroughs, including Manhattan neighborhoods such as SoHo, Chelsea and Midtown, Brooklyn neighborhoods such as Williamsburg and Dumbo, and Queens neighborhoods such as Long Island City and Astoria.</p>",
+   "marker": "Which tables and chairs suit a corporate event or conference in NYC?"
+  },
+  {
+   "type": "insert",
+   "before": "",
+   "after": "{\"@type\":\"Question\",\"name\":\"How do I get a quote?\"",
+   "text": "{\"@type\":\"Question\",\"name\":\"Which tables and chairs suit a corporate event or conference in NYC?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Rounds with Chiavari chairs for seated lunches and dinners, rectangular tables for registration and buffets, and folding chairs set in rows for talks and panels.\"}},{\"@type\":\"Question\",\"name\":\"How many round tables do I need for 100 guests in NYC?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"For 100 guests, plan 10–13 of the 60″ rounds or 9–10 of the 72″ rounds, with one chair per guest.\"}},{\"@type\":\"Question\",\"name\":\"Which NYC neighborhoods do you deliver tables and chairs to?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ZNC Solutions delivers tables and chairs across all five boroughs, including Manhattan neighborhoods such as SoHo, Chelsea and Midtown, Brooklyn neighborhoods such as Williamsburg and Dumbo, and Queens neighborhoods such as Long Island City and Astoria.\"}},",
+   "marker": "\"Which tables and chairs suit a corporate event or conference in NYC?\""
+  }
+ ],
+ "blog/index.html": [
+  {
+   "type": "insert",
+   "before": "",
+   "after": "<section class=\"feature\" id=\"recent-deliveries\">",
+   "text": "<section class=\"feature\"><div class=\"w\"><h2><a href=\"/blog/how-to-plan-party-rentals-for-an-nyc-party.html\">How to Plan Party Rentals for an NYC Party</a></h2><p>Plan party rentals for an NYC party step by step: pick a layout, count tables and chairs, plan the bar, glassware and lounge, and check building access.</p><p><a class=\"btn btn-o\" href=\"/blog/how-to-plan-party-rentals-for-an-nyc-party.html\">Read the guide</a></p></div></section>",
+   "marker": "how-to-plan-party-rentals-for-an-nyc-party.html"
+  }
+ ],
+ "party-rentals-nyc.html": [
+  {
+   "type": "insert",
+   "before": "New Year's Eve lounge and bar planning guide</a>.",
+   "after": "</p>",
+   "text": " For a birthday, see <a href=\"/birthday-party-rentals-nyc.html\">birthday party rentals NYC</a>. Planning from scratch? Read <a href=\"/blog/how-to-plan-party-rentals-for-an-nyc-party.html\">how to plan party rentals for an NYC party</a>.",
+   "marker": "birthday-party-rentals-nyc.html"
+  }
+ ],
+ "event-rentals-nyc.html": [
+  {
+   "type": "insert",
+   "before": "covers private celebrations in all five boroughs.",
+   "after": "</p>",
+   "text": " For a speaker, performer or DJ, see <a href=\"/rentals/event-equipment/portable-stage-unit-4-x4.html\">portable stage rental NYC</a>.",
+   "marker": "portable stage rental NYC"
+  }
+ ],
+ "llms.txt": [
+  {
+   "type": "insert",
+   "before": "- [Guide: New Year's Eve lounge and bar party](https://zncsolutions.com/blog/nye-lounge-bar-rentals-nyc-nj.html)",
+   "after": "\n",
+   "text": "\n- [Guide: how to plan party rentals for an NYC party](https://zncsolutions.com/blog/how-to-plan-party-rentals-for-an-nyc-party.html)\n- [Birthday party rentals NYC](https://zncsolutions.com/birthday-party-rentals-nyc.html)",
+   "marker": "how-to-plan-party-rentals-for-an-nyc-party.html"
+  }
+ ]
+}
