@@ -6,6 +6,7 @@
    Every edit is a guarded string replace or a marker-checked insert, so rerunning changes nothing. */
 import fs from 'fs';
 import path from 'path';
+import { applyPackDec31 } from './apply-pack-dec31.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -40,15 +41,46 @@ edit('index.html', s => headMeta(s, 'index.html',
   'Party rentals in NYC, plus New Jersey and Connecticut. Tables, chairs, linens, kitchen gear and 4′ × 7′ gallery walls. Call 917-536-1245.',
   'Event and party rentals across NYC, New Jersey and Connecticut: tables, chairs, lounge, bars, catering gear and 4′ × 7′ wall panels. Call 917-536-1245.'));
 
+/* Dec 31: migrate metadata from the previous version of these pages. */
+const DEC31_PREVIOUS = {
+  "table-chair-rentals.html": [
+    [
+      "<title>Table &amp; Chair Rentals NYC &amp; NJ | Chiavari &amp; Rounds | ZNC</title>",
+      "<title>Table and Chair Rentals NYC | Rounds, Chiavari &amp; Cocktail Tables</title>"
+    ],
+    [
+      "<meta property=\"og:title\" content=\"Table &amp; Chair Rentals NYC &amp; NJ | Chiavari &amp; Rounds | ZNC\"",
+      "<meta property=\"og:title\" content=\"Table and Chair Rentals NYC | Rounds, Chiavari &amp; Cocktail Tables\""
+    ],
+    [
+      "content=\"Table and chair rentals in NYC and New Jersey: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari and folding chairs, barstools. Request a quote.\"",
+      "content=\"Table and chair rentals NYC: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari, folding and X-back chairs and barstools. NYC, NJ &amp; CT. Request a quote.\""
+    ],
+    [
+      "<h1>Table & Chair Rentals in NYC & NJ</h1>",
+      "<h1>Table and Chair Rentals NYC, NJ &amp; CT</h1>"
+    ]
+  ],
+  "party-rentals-nyc.html": [
+    [
+      "content=\"Party rentals NYC: tables, chairs, linens, bars and 4×7 gallery walls for Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Request a quote.\"",
+      "content=\"Party rentals NYC: tables, chairs, linens, bars, lounge furniture and 4×7 gallery walls for all five NYC boroughs. Request a quote.\""
+    ]
+  ],
+};
+for (const [file, pairs] of Object.entries(DEC31_PREVIOUS)) {
+  edit(file, s => pairs.reduce((acc, [a, b]) => acc.split(a).join(b), s));
+}
+
 /* 2. Table & chair rentals: NYC & NJ title/H1/meta (from the unpublished nj-rank-fix-nov20 branch) + NJ/NYC link section. */
 edit('table-chair-rentals.html', s => {
   const f = 'table-chair-rentals.html';
   s = headMeta(s, f,
     'Table &amp; Chair Rentals NYC | Chiavari &amp; Rounds | ZNC',
-    'Table &amp; Chair Rentals NYC &amp; NJ | Chiavari &amp; Rounds | ZNC',
+    'Table and Chair Rentals NYC | Rounds, Chiavari &amp; Cocktail Tables',
     'Table and chair rentals in NYC: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari and folding chairs, barstools. Call 917-536-1245.',
-    'Table and chair rentals in NYC and New Jersey: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari and folding chairs, barstools. Request a quote.');
-  s = rep(s, '<h1>Table & Chair Rentals in NYC</h1>', '<h1>Table & Chair Rentals in NYC & NJ</h1>', f);
+    'Table and chair rentals NYC: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari, folding and X-back chairs and barstools. NYC, NJ &amp; CT. Request a quote.');
+  s = rep(s, '<h1>Table & Chair Rentals in NYC</h1>', '<h1>Table and Chair Rentals NYC, NJ &amp; CT</h1>', f);
   s = rep(s, '<a href=/party-rentals-north-jersey.html>North Jersey</a> · <a href=/furniture-lounge-rentals.html>',
     '<a href=/party-rentals-north-jersey.html>North Jersey</a> · <a href=/event-rentals-new-jersey.html>New Jersey</a> · <a href=/furniture-lounge-rentals.html>', f);
   s = insertBefore(s, '<section class="feature faq">', 'id="tc-areas"',
@@ -57,17 +89,19 @@ edit('table-chair-rentals.html', s => {
 });
 
 /* 3. Wall panels: short New Jersey section (title, H1 and URL unchanged). */
+applyPackDec31(['table-chair-rentals.html']);
 edit('wall-panels.html', s => insertBefore(s, '<section class="feature faq">', 'id="wp-nj"',
   `<section class="feature" id="wp-nj"><div class=w><h2>Wall panel rental in New Jersey</h2><p>The same rigid, double-sided 4′ × 7′ panels go to New Jersey galleries, schools, offices and pop-ups as an event wall or temporary exhibition wall. We deliver to Hoboken and Jersey City, Newark and Essex County, Bergen County and the rest of North Jersey. See <a href="/gallery-walls-hoboken-jersey-city.html">gallery walls in Hoboken and Jersey City</a>, <a href="/party-rentals-essex-county-newark-nj.html">Newark and Essex County</a>, <a href="/party-rentals-bergen-county-nj.html">Bergen County</a> and <a href="/event-rentals-new-jersey.html">event rentals in New Jersey</a>.</p></div></section>`, 'wall-panels.html'));
 
 /* 4. Party rentals NYC: title/meta, hero, borough links up top, category links, NJ links, venue types, schema. */
+applyPackDec31(['wall-panels.html']);
 edit('party-rentals-nyc.html', s => {
   const f = 'party-rentals-nyc.html';
   s = headMeta(s, f,
     'Party Rentals NYC | Tables, Chairs, Linens &amp; Walls | ZNC',
     'Party Rentals NYC | Tables, Chairs &amp; Walls in All 5 Boroughs',
     'Party rental NYC: tables, chairs, linens, glassware, bars and gallery walls for Manhattan, Brooklyn and across NYC. Call 917-536-1245.',
-    'Party rentals NYC: tables, chairs, linens, bars and 4×7 gallery walls for Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Request a quote.');
+    'Party rentals NYC: tables, chairs, linens, bars, lounge furniture and 4×7 gallery walls for all five NYC boroughs. Request a quote.');
   s = rep(s, '<div class="ey">Manhattan · Brooklyn · NYC boroughs</div>', '<div class="ey">Manhattan · Brooklyn · Queens · The Bronx · Staten Island</div>', f);
   s = rep(s, 'Call 917-536-1245. Brooklyn is a service area—not HQ.</p>', 'Call 917-536-1245. Delivering across all five boroughs.</p>', f);
   s = rep(s, '<p><a href="/table-chair-rentals-manhattan.html">Manhattan tables &amp; chairs</a> · <a href="/table-chair-rentals-brooklyn.html">Brooklyn tables &amp; chairs</a> · <a href="/wall-panels.html">NYC gallery walls</a></p>',
@@ -90,6 +124,7 @@ edit('party-rentals-nyc.html', s => {
 });
 
 /* 5. Tri-state overview: drop "One Wayne, NJ inventory", link the NJ hub and county pages. */
+applyPackDec31(['party-rentals-nyc.html']);
 edit('tri-state-event-rentals.html', s => {
   const f = 'tri-state-event-rentals.html';
   s = rep(s, '<h2>One Wayne, NJ inventory for three states</h2>', '<h2>One catalog for three states</h2>', f);

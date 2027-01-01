@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyPackDec31 } from './apply-pack-dec31.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OPS = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/pack-dec25-ops.json'), 'utf8'));
@@ -30,7 +31,7 @@ function insertAt(s, before, after, text, file) {
   return s.slice(0, at) + text + s.slice(at);
 }
 
-export function applyPack(files) {
+function applyPackDec25(files) {
   const names = files || Object.keys(OPS);
   for (const file of names) {
     const list = OPS[file];
@@ -63,6 +64,11 @@ export function applyPack(files) {
     fs.writeFileSync(morristown, m);
     console.log('pack-dec25: restored party-rentals-morristown.html title');
   }
+}
+
+export function applyPack(files) {
+  applyPackDec25(files);
+  applyPackDec31(files);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) applyPack();

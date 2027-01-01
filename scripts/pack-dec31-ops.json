@@ -1,0 +1,143 @@
+{
+  "table-chair-rentals.html": [
+    {
+      "type": "replace",
+      "old": "Table &amp; Chair Rentals NYC &amp; NJ | Chiavari &amp; Rounds | ZNC",
+      "new": "Table and Chair Rentals NYC | Rounds, Chiavari &amp; Cocktail Tables"
+    },
+    {
+      "type": "replace",
+      "old": "Table and chair rentals in NYC and New Jersey: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari and folding chairs, barstools. Request a quote.",
+      "new": "Table and chair rentals NYC: 48″, 60″ and 72″ rounds, cocktail tables, Chiavari, folding and X-back chairs and barstools. NYC, NJ &amp; CT. Request a quote."
+    },
+    {
+      "type": "replace",
+      "old": "<h1>Table & Chair Rentals in NYC & NJ</h1>",
+      "new": "<h1>Table and Chair Rentals NYC, NJ &amp; CT</h1>"
+    },
+    {
+      "type": "insert",
+      "before": "</div></section>",
+      "after": "<section class=\"feature\"><div class=\"w\"><h2>Choosing chairs by event, and matching linens</h2>",
+      "text": "<section class=\"feature\" id=\"tc-nyc-planning\"><div class=\"w\"><h2>Planning table and chair rentals for an NYC event</h2><p>Start with how guests will use the room, then match tables and chairs to it. These are the sizes and seat counts listed on our table pages:</p><ul class=\"specs\"><li><strong>Seated dinners:</strong> 48″ rounds seat 6, 60″ rounds seat 8–10 and 72″ rounds seat 10–12. Pair them with Chiavari chairs.</li><li><strong>Standing receptions and cocktail hours:</strong> 24″ cocktail tables seat 2–3 and 30″ cocktail tables seat 3–5. Pair them with barstools.</li><li><strong>Buffets, registration, gift tables and head tables:</strong> <a href=\"/rentals/tables/rectangular-tables.html\">rectangular tables</a>, with chairs and linens.</li><li><strong>Family-style dinners:</strong> the <a href=\"/rentals/tables/farmhouse-table.html\">farmhouse table</a> with X-back rustic chairs.</li><li><strong>Ceremonies, talks and rows:</strong> white or black folding chairs, one chair per guest.</li></ul><p>Share your guest count and venue, and we will help work out how many tables and chairs you need. Add <a href=\"/linen-rentals.html\">linens</a> to the same quote. For borough-level planning, see <a href=\"/table-chair-rentals-manhattan.html\">table and chair rental in Manhattan</a> and <a href=\"/table-chair-rentals-brooklyn.html\">table and chair rental in Brooklyn</a>, or the citywide <a href=\"/event-rentals-nyc.html\">event rentals NYC</a> page. See every chair on the <a href=\"/chair-rental.html\">chair rental</a> page.</p></div></section>",
+      "marker": "<section class=\"feature\" id=\"tc-nyc-planning\"><div class=\"w\"><h2>Planning table and chair rentals for an NYC event</h2><p>Start with how guests will use the room, then match tables and chairs to it. These are the sizes and seat counts listed on our table pages:</p><ul class=\"specs\"><li><strong>Seated dinners:</strong> 48″ rounds seat 6, 60″ rounds seat 8–10 and 72″ rounds seat 10–12. Pair them with Chiavari chairs.</li><li><strong>Standing receptions and cocktail hours:</strong> 24″ cocktail tables seat 2–3 and 30″ cocktail tables seat 3–5. Pair them with barstools.</li><li><strong>Buffets, registration, gift tables and head tables:</strong> <a href=\"/rentals/tables/rectangular-tables.html\">rectangular tables</a>, with chairs and linens.</li><li><strong>Family-style dinners:</strong> the <a href=\"/rentals/tables/farmhouse-table.html\">farmhouse table</a> with X-back rustic chairs.</li><li><strong>Ceremonies, talks and rows:</strong> white or black folding chairs, one chair per guest.</li></ul><p>Share your guest count and venue, and we will help work out how many tables and chairs you need. Add <a href=\"/linen-rentals.html\">linens</a> to the same quote. For borough-level planning, see <a href=\"/table-chair-rentals-manhattan.html\">table and chair rental in Manhattan</a> and <a href=\"/table-chair-rentals-brooklyn.html\">table and chair rental in Brooklyn</a>, or the citywide <a href=\"/event-rentals-nyc.html\">event rentals NYC</a> page. See every chair on the <a href=\"/chair-rental.html\">chair rental</a> page.</p></div></section>"
+    },
+    {
+      "type": "insert",
+      "before": "",
+      "after": "<h3>How do I get a quote?</h3>",
+      "text": "<h3>Do you deliver table and chair rentals to all five NYC boroughs?</h3><p>Yes. ZNC Solutions delivers tables and chairs across Manhattan, Brooklyn, Queens, the Bronx and Staten Island, as well as New Jersey and Connecticut, with pickup after the event.</p><h3>Which tables and chairs work for a standing reception in NYC?</h3><p>Cocktail tables in 24″ and 30″ sizes, paired with barstools. Rectangular tables work for registration, buffets and gift tables.</p>",
+      "marker": "<h3>Do you deliver table and chair rentals to all five NYC boroughs?</h3><p>Yes. ZNC Solutions delivers tables and chairs across Manhattan, Brooklyn, Queens, the Bronx and Staten Island, as well as New Jersey and Connecticut, with pickup after the event.</p><h3>Which tables and chairs work for a standing reception in NYC?</h3><p>Cocktail tables in 24″ and 30″ sizes, paired with barstools. Rectangular tables work for registration, buffets and gift tables.</p>"
+    },
+    {
+      "type": "insert",
+      "before": "",
+      "after": "{\"@type\":\"Question\",\"name\":\"How do I get a quote?\"",
+      "text": "{\"@type\":\"Question\",\"name\":\"Do you deliver table and chair rentals to all five NYC boroughs?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. ZNC Solutions delivers tables and chairs across Manhattan, Brooklyn, Queens, the Bronx and Staten Island, as well as New Jersey and Connecticut, with pickup after the event.\"}},{\"@type\":\"Question\",\"name\":\"Which tables and chairs work for a standing reception in NYC?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cocktail tables in 24″ and 30″ sizes, paired with barstools. Rectangular tables work for registration, buffets and gift tables.\"}},",
+      "marker": "{\"@type\":\"Question\",\"name\":\"Do you deliver table and chair rentals to all five NYC boroughs?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. ZNC Solutions delivers tables and chairs across Manhattan, Brooklyn, Queens, the Bronx and Staten Island, as well as New Jersey and Connecticut, with pickup after the event.\"}},{\"@type\":\"Question\",\"name\":\"Which tables and chairs work for a standing reception in NYC?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Cocktail tables in 24″ and 30″ sizes, paired with barstools. Rectangular tables work for registration, buffets and gift tables.\"}},"
+    }
+  ],
+  "party-rentals-nyc.html": [
+    {
+      "type": "replace",
+      "old": "Party rentals NYC: tables, chairs, linens, bars and 4×7 gallery walls for Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Request a quote.",
+      "new": "Party rentals NYC: tables, chairs, linens, bars, lounge furniture and 4×7 gallery walls for all five NYC boroughs. Request a quote."
+    },
+    {
+      "type": "insert",
+      "before": "</div></section>",
+      "after": "<section class=\"feature\"><div class=\"w\"><h2>Rentals NYC planners ask for most</h2>",
+      "text": "<section class=\"feature\" id=\"nyc-neighborhoods\"><div class=\"w\"><h2>NYC neighborhoods we deliver party rentals to</h2><p>ZNC Solutions delivers party rentals across all five boroughs. These are some of the neighborhoods named on our borough pages:</p><ul class=\"specs\"><li><strong><a href=\"/party-rentals-manhattan.html\">Manhattan</a>:</strong> the Financial District, Tribeca, SoHo, Chelsea, Midtown, the Upper East Side, the Upper West Side and Harlem.</li><li><strong><a href=\"/party-rentals-brooklyn.html\">Brooklyn</a>:</strong> Williamsburg, Dumbo, Gowanus, Park Slope and Bushwick.</li><li><strong><a href=\"/party-rentals-queens.html\">Queens</a>:</strong> Long Island City, Astoria, Flushing, Jackson Heights and Forest Hills.</li><li><strong><a href=\"/party-rentals-bronx.html\">The Bronx</a>:</strong> Riverdale, Fordham, Arthur Avenue, Mott Haven and City Island.</li><li><strong><a href=\"/party-rentals-staten-island.html\">Staten Island</a>:</strong> St. George, Snug Harbor, Todt Hill and the South Shore.</li></ul><p>Not on the list? Send your neighborhood with your quote request. Delivery across NYC, NJ &amp; CT.</p></div></section>",
+      "marker": "<section class=\"feature\" id=\"nyc-neighborhoods\"><div class=\"w\"><h2>NYC neighborhoods we deliver party rentals to</h2><p>ZNC Solutions delivers party rentals across all five boroughs. These are some of the neighborhoods named on our borough pages:</p><ul class=\"specs\"><li><strong><a href=\"/party-rentals-manhattan.html\">Manhattan</a>:</strong> the Financial District, Tribeca, SoHo, Chelsea, Midtown, the Upper East Side, the Upper West Side and Harlem.</li><li><strong><a href=\"/party-rentals-brooklyn.html\">Brooklyn</a>:</strong> Williamsburg, Dumbo, Gowanus, Park Slope and Bushwick.</li><li><strong><a href=\"/party-rentals-queens.html\">Queens</a>:</strong> Long Island City, Astoria, Flushing, Jackson Heights and Forest Hills.</li><li><strong><a href=\"/party-rentals-bronx.html\">The Bronx</a>:</strong> Riverdale, Fordham, Arthur Avenue, Mott Haven and City Island.</li><li><strong><a href=\"/party-rentals-staten-island.html\">Staten Island</a>:</strong> St. George, Snug Harbor, Todt Hill and the South Shore.</li></ul><p>Not on the list? Send your neighborhood with your quote request. Delivery across NYC, NJ &amp; CT.</p></div></section>"
+    },
+    {
+      "type": "insert",
+      "before": "",
+      "after": "<section class=\"feature faq\"><div class=\"w\"><h2>Party rental NYC: frequently asked questions</h2>",
+      "text": "<section class=\"feature\" id=\"nyc-reviews\"><div class=\"w\"><p>Customers rate ZNC Solutions 5.0 from 13 Google reviews. Read what they wrote on our <a href=\"/testimonials\">testimonials</a> page.</p></div></section>",
+      "marker": "<section class=\"feature\" id=\"nyc-reviews\"><div class=\"w\"><p>Customers rate ZNC Solutions 5.0 from 13 Google reviews. Read what they wrote on our <a href=\"/testimonials\">testimonials</a> page.</p></div></section>"
+    },
+    {
+      "type": "insert",
+      "before": "then send one quote.</p>",
+      "after": "</div></section>",
+      "text": "<h3>Which NYC neighborhoods do you deliver party rentals to?</h3><p>ZNC Solutions delivers across all five boroughs, including Manhattan neighborhoods such as Chelsea, Midtown, SoHo and Tribeca, Brooklyn neighborhoods such as Williamsburg and Park Slope, and Queens neighborhoods such as Long Island City and Astoria. Send your neighborhood with your quote request.</p><h3>What do customers say about renting from ZNC Solutions?</h3><p>Customers rate ZNC Solutions 5.0 from 13 Google reviews. You can read their feedback on our testimonials page.</p>",
+      "marker": "<h3>Which NYC neighborhoods do you deliver party rentals to?</h3><p>ZNC Solutions delivers across all five boroughs, including Manhattan neighborhoods such as Chelsea, Midtown, SoHo and Tribeca, Brooklyn neighborhoods such as Williamsburg and Park Slope, and Queens neighborhoods such as Long Island City and Astoria. Send your neighborhood with your quote request.</p><h3>What do customers say about renting from ZNC Solutions?</h3><p>Customers rate ZNC Solutions 5.0 from 13 Google reviews. You can read their feedback on our testimonials page.</p>"
+    },
+    {
+      "type": "insert",
+      "before": "then send one quote.\"}}",
+      "after": "]}",
+      "text": ",{\"@type\":\"Question\",\"name\":\"Which NYC neighborhoods do you deliver party rentals to?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ZNC Solutions delivers across all five boroughs, including Manhattan neighborhoods such as Chelsea, Midtown, SoHo and Tribeca, Brooklyn neighborhoods such as Williamsburg and Park Slope, and Queens neighborhoods such as Long Island City and Astoria. Send your neighborhood with your quote request.\"}},{\"@type\":\"Question\",\"name\":\"What do customers say about renting from ZNC Solutions?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Customers rate ZNC Solutions 5.0 from 13 Google reviews. You can read their feedback on our testimonials page.\"}}",
+      "marker": ",{\"@type\":\"Question\",\"name\":\"Which NYC neighborhoods do you deliver party rentals to?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ZNC Solutions delivers across all five boroughs, including Manhattan neighborhoods such as Chelsea, Midtown, SoHo and Tribeca, Brooklyn neighborhoods such as Williamsburg and Park Slope, and Queens neighborhoods such as Long Island City and Astoria. Send your neighborhood with your quote request.\"}},{\"@type\":\"Question\",\"name\":\"What do customers say about renting from ZNC Solutions?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Customers rate ZNC Solutions 5.0 from 13 Google reviews. You can read their feedback on our testimonials page.\"}}"
+    }
+  ],
+  "event-rentals-nyc.html": [
+    {
+      "type": "replace",
+      "old": "Event Rentals NYC | Furniture, Bars, Linens &amp; Walls | ZNC",
+      "new": "Event Rentals NYC | Tables, Chairs, Lounge, Bars &amp; Linens | ZNC"
+    },
+    {
+      "type": "replace",
+      "old": "Event Rentals NYC | Furniture, Bars, Linens & Walls | ZNC",
+      "new": "Event Rentals NYC | Tables, Chairs, Lounge, Bars & Linens | ZNC"
+    },
+    {
+      "type": "replace",
+      "old": "Event rentals in NYC: tables, chairs, lounge furniture, bars, linens and double-sided 4×7 gallery walls. Delivery across NYC, NJ &amp; CT. Request a quote.",
+      "new": "Event rentals NYC for receptions, launches, openings and client dinners: tables, chairs, lounge furniture, bars, linens and wall panels. Request a quote."
+    },
+    {
+      "type": "replace",
+      "old": "Event rentals in NYC: tables, chairs, lounge furniture, bars, linens and double-sided 4×7 gallery walls. Delivery across NYC, NJ & CT. Request a quote.",
+      "new": "Event rentals NYC for receptions, launches, openings and client dinners: tables, chairs, lounge furniture, bars, linens and wall panels. Request a quote."
+    },
+    {
+      "type": "insert",
+      "before": "</ul>\n",
+      "after": "<p>Holiday receptions and New Year's Eve programs",
+      "text": "<p>Neighborhoods named on our borough pages include the Financial District, Tribeca, SoHo, Chelsea and Midtown in <a href=\"/party-rentals-manhattan.html\">Manhattan</a>, Williamsburg, Dumbo and Park Slope in <a href=\"/party-rentals-brooklyn.html\">Brooklyn</a>, and Long Island City, Astoria and Flushing in <a href=\"/party-rentals-queens.html\">Queens</a>. Send your neighborhood with your quote request.</p>\n",
+      "marker": "<p>Neighborhoods named on our borough pages include the Financial District, Tribeca, SoHo, Chelsea and Midtown in <a href=\"/party-rentals-manhattan.html\">Manhattan</a>, Williamsburg, Dumbo and Park Slope in <a href=\"/party-rentals-brooklyn.html\">Brooklyn</a>, and Long Island City, Astoria and Flushing in <a href=\"/party-rentals-queens.html\">Queens</a>. Send your neighborhood with your quote request.</p>\n"
+    },
+    {
+      "type": "insert",
+      "before": "",
+      "after": "<section class=\"feature faq\"><div class=\"w\"><h2>Event rentals NYC: frequently asked questions</h2>",
+      "text": "<section class=\"feature\" id=\"nyc-event-reviews\"><div class=\"w\"><p>Customers rate ZNC Solutions 5.0 from 13 Google reviews. Read what they wrote on our <a href=\"/testimonials\">testimonials</a> page.</p></div></section>",
+      "marker": "<section class=\"feature\" id=\"nyc-event-reviews\"><div class=\"w\"><p>Customers rate ZNC Solutions 5.0 from 13 Google reviews. Read what they wrote on our <a href=\"/testimonials\">testimonials</a> page.</p></div></section>"
+    },
+    {
+      "type": "insert",
+      "before": "Morning meetings add 100-cup coffee makers, a stainless samovar and a silver coffee set.</p>",
+      "after": "</div></section>",
+      "text": "<h3>Which NYC neighborhoods do you deliver event rentals to?</h3><p>ZNC Solutions delivers event rentals across all five boroughs, including Manhattan neighborhoods such as Chelsea, Midtown, SoHo and the Financial District, Brooklyn neighborhoods such as Williamsburg and Dumbo, and Queens neighborhoods such as Long Island City. Send your neighborhood with your quote request.</p><h3>What do customers say about renting from ZNC Solutions?</h3><p>Customers rate ZNC Solutions 5.0 from 13 Google reviews. You can read their feedback on our testimonials page.</p>",
+      "marker": "<h3>Which NYC neighborhoods do you deliver event rentals to?</h3><p>ZNC Solutions delivers event rentals across all five boroughs, including Manhattan neighborhoods such as Chelsea, Midtown, SoHo and the Financial District, Brooklyn neighborhoods such as Williamsburg and Dumbo, and Queens neighborhoods such as Long Island City. Send your neighborhood with your quote request.</p><h3>What do customers say about renting from ZNC Solutions?</h3><p>Customers rate ZNC Solutions 5.0 from 13 Google reviews. You can read their feedback on our testimonials page.</p>"
+    },
+    {
+      "type": "insert",
+      "before": "Morning meetings add 100-cup coffee makers, a stainless samovar and a silver coffee set.\"}}",
+      "after": "]}",
+      "text": ",{\"@type\":\"Question\",\"name\":\"Which NYC neighborhoods do you deliver event rentals to?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ZNC Solutions delivers event rentals across all five boroughs, including Manhattan neighborhoods such as Chelsea, Midtown, SoHo and the Financial District, Brooklyn neighborhoods such as Williamsburg and Dumbo, and Queens neighborhoods such as Long Island City. Send your neighborhood with your quote request.\"}},{\"@type\":\"Question\",\"name\":\"What do customers say about renting from ZNC Solutions?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Customers rate ZNC Solutions 5.0 from 13 Google reviews. You can read their feedback on our testimonials page.\"}}",
+      "marker": ",{\"@type\":\"Question\",\"name\":\"Which NYC neighborhoods do you deliver event rentals to?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"ZNC Solutions delivers event rentals across all five boroughs, including Manhattan neighborhoods such as Chelsea, Midtown, SoHo and the Financial District, Brooklyn neighborhoods such as Williamsburg and Dumbo, and Queens neighborhoods such as Long Island City. Send your neighborhood with your quote request.\"}},{\"@type\":\"Question\",\"name\":\"What do customers say about renting from ZNC Solutions?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Customers rate ZNC Solutions 5.0 from 13 Google reviews. You can read their feedback on our testimonials page.\"}}"
+    }
+  ],
+  "wall-panels.html": [
+    {
+      "type": "insert",
+      "before": "wall panels vs pipe and drape</a>.",
+      "after": "</p>",
+      "text": " For parties and events across the city, see <a href=\"/party-rentals-nyc.html\">party rentals NYC</a>, <a href=\"/event-rentals-nyc.html\">event rentals NYC</a> and <a href=\"/table-chair-rentals.html\">table and chair rentals NYC</a>.",
+      "marker": " For parties and events across the city, see <a href=\"/party-rentals-nyc.html\">party rentals NYC</a>, <a href=\"/event-rentals-nyc.html\">event rentals NYC</a> and <a href=\"/table-chair-rentals.html\">table and chair rentals NYC</a>."
+    }
+  ],
+  "furniture-lounge-rentals.html": [
+    {
+      "type": "insert",
+      "before": "holiday party rentals</a>.",
+      "after": "</p>",
+      "text": " Planning a party or a larger event in the city? See <a href=\"/party-rentals-nyc.html\">party rentals NYC</a>, <a href=\"/event-rentals-nyc.html\">event rentals NYC</a> and <a href=\"/table-chair-rentals.html\">table and chair rentals NYC</a>.",
+      "marker": " Planning a party or a larger event in the city? See <a href=\"/party-rentals-nyc.html\">party rentals NYC</a>, <a href=\"/event-rentals-nyc.html\">event rentals NYC</a> and <a href=\"/table-chair-rentals.html\">table and chair rentals NYC</a>."
+    }
+  ]
+}

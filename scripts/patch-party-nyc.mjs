@@ -26,3 +26,6 @@ if (!h.includes('Party rentals NYC by category')) {
 }
 console.log('patched', f, 'FAQ q count in JSON-LD:', (h.match(/"@type":"Question"/g) || []).length, 'visible h3 in faq:', (h.split(marker_faq())[1] || '').split('<h3>').length - 1);
 function marker_faq() { return '<section class="feature faq">'; }
+
+import { applyPackDec31 } from './apply-pack-dec31.mjs';
+applyPackDec31(["party-rentals-nyc.html"]);
