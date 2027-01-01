@@ -127,7 +127,20 @@ export function navify(html) {
   const QB = /id="?contact"?[\s>]/.test(html) ? QUOTEBAR.replace('href="/contact.html"', 'href="#contact"') : QUOTEBAR;
   html = html.replace(/<a class="quotebar"[^>]*>[^<]*<\/a>/, '');
   html = html.replace(CALLBAR, CALLBAR + QB);
-  return schemify(telify(speedify(seasonify(ogify(formify(html))))));
+  return mobilebarify(schemify(telify(speedify(seasonify(ogify(formify(html)))))));
+}
+
+/* Slim bottom contact bar for non-home pages, shown at <=560px by site.css. Idempotent. */
+function mobilebarify(html) {
+  html = html.replace(/<div id="znc-mobile-bar" class="znc-mobile-bar">[\s\S]*?<\/div>/g, '');
+  if (/<link rel="?canonical"? href="?https:\/\/zncsolutions\.com\/"?>/.test(html)) return html;
+  const href = /id="?quoteForm"?[\s>]/.test(html) ? '#quoteForm' : '/contact.html#quoteForm';
+  const bar = '<div id="znc-mobile-bar" class="znc-mobile-bar">' +
+    '<a class="znc-mb-call" href="tel:' + TEL + '" data-track="call">Call</a>' +
+    '<a class="znc-mb-quote" href="' + href + '" data-track="quote">Get a Quote</a></div>';
+  const i = html.lastIndexOf('</footer>');
+  if (i >= 0) return html.slice(0, i + 9) + bar + html.slice(i + 9);
+  return html.replace('</body>', () => bar + '</body>');
 }
 
 /* Sitewide performance hints: defer catalog/app scripts, preconnect Wix when a page still loads Wix images. Idempotent. */

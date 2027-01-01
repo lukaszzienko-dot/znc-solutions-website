@@ -376,3 +376,21 @@
   var f = document.getElementById("quoteForm");
   if (f) f.addEventListener("submit", function () { track("quote_submit", { page: location.pathname }); });
 })();
+
+/* Mobile contact bar: hide while the quote form is in view. Independent of form submission. */
+(function () {
+  var bar = document.getElementById("znc-mobile-bar");
+  if (!bar) return;
+  if (location.pathname === "/" || location.pathname === "/index.html") { bar.remove(); return; }
+  var form = document.getElementById("quoteForm");
+  if (form && "IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { bar.classList.toggle("is-hidden", entry.isIntersecting); });
+    }, { threshold: 0 });
+    observer.observe(form);
+  }
+  bar.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[data-track="quote"]');
+    if (a && window.zncTrack) window.zncTrack("quote_click", { page: location.pathname, place: "mobile_bar" });
+  });
+})();
