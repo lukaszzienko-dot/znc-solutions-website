@@ -90,5 +90,33 @@
    "text": "\n- [Guide: how to plan party rentals for an NYC party](https://zncsolutions.com/blog/how-to-plan-party-rentals-for-an-nyc-party.html)\n- [Birthday party rentals NYC](https://zncsolutions.com/birthday-party-rentals-nyc.html)",
    "marker": "how-to-plan-party-rentals-for-an-nyc-party.html"
   }
+ ],
+ "table-chair-rentals-brooklyn.html": [
+  {
+   "type": "replace",
+   "old": "Table &amp; Chair Rentals Brooklyn | Farmhouse &amp; Chiavari",
+   "new": "Table &amp; Chair Rentals Brooklyn | Cocktail, Farmhouse &amp; Chiavari"
+  },
+  {
+   "type": "insert",
+   "before": "</div></div></div></section>",
+   "after": "<section class=\"feature faq\"><div class=\"w\"><h2>FAQ — Table and chair rentals Brooklyn</h2>",
+   "text": "<section class=\"feature\" id=\"tcb-planning\"><div class=\"w\"><h2>Planning tables and chairs for a Brooklyn event</h2><p>Start with the guest count and how guests will use the room. Round folding tables come in three sizes: a 48″ round seats 6, a 60″ round seats 8–10 and a 72″ round seats 10–12. For a seated dinner, plan about:</p><ul class=\"specs\"><li><strong>50 guests:</strong> 5–7 60″ rounds or 5 72″ rounds.</li><li><strong>100 guests:</strong> 10–13 60″ rounds or 9–10 72″ rounds.</li><li><strong>150 guests:</strong> 15–19 60″ rounds or 13–15 72″ rounds.</li></ul><p>For a standing party in a Williamsburg loft or on a DUMBO rooftop, plan <a href=\"/rentals/tables/round-cocktail-tables.html\">round cocktail tables</a> instead: a 24″ cocktail table seats 2–3 and a 30″ seats 3–5, so guests always have somewhere to set down a glass. X-back, black wooden, white wooden and silver Chiavari barstools fit cocktail tables and bars.</p><p>Chairs follow the layout, one per guest at seated tables. X-back rustic chairs and natural or dark wood Chiavari chairs suit warehouse and backyard weddings in Bushwick and Park Slope, while black and white folding chairs cover ceremonies and quick changeovers. See every size on the <a href=\"/table-rental.html\">table rental</a> and <a href=\"/chair-rental.html\">chair rental</a> pages, finish the tables with <a href=\"/linen-rentals.html\">linens</a> and <a href=\"/tabletop-glassware-rentals.html\">tabletop and glassware</a>, or plan the whole night with <a href=\"/party-rentals-brooklyn.html\">party rentals in Brooklyn</a>.</p></div></section>",
+   "marker": "id=\"tcb-planning\""
+  },
+  {
+   "type": "insert",
+   "before": "",
+   "after": "<h3>How do I get a Brooklyn table and chair quote?</h3>",
+   "text": "<h3>How many tables do I need for 100 guests in Brooklyn?</h3><p>For a seated dinner, plan 10–13 60″ round tables or 9–10 72″ round tables, with one chair per guest.</p><h3>Do you rent cocktail tables in Brooklyn?</h3><p>Yes. Round cocktail tables come in 24″ (seats 2–3) and 30″ (seats 3–5) for standing parties and bars, with X-back, wooden and Chiavari barstools to match.</p><h3>Which chairs suit a Brooklyn warehouse wedding?</h3><p>X-back rustic chairs and natural or dark wood Chiavari chairs pair with farmhouse tables in industrial venues. Black or white folding chairs work for the ceremony.</p>",
+   "marker": "<h3>How many tables do I need for 100 guests in Brooklyn?</h3>"
+  },
+  {
+   "type": "insert",
+   "before": "",
+   "after": "{\"@type\":\"Question\",\"name\":\"How do I get a Brooklyn table and chair quote?\"",
+   "text": "{\"@type\":\"Question\",\"name\":\"How many tables do I need for 100 guests in Brooklyn?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"For a seated dinner, plan 10–13 60″ round tables or 9–10 72″ round tables, with one chair per guest.\"}},{\"@type\":\"Question\",\"name\":\"Do you rent cocktail tables in Brooklyn?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Round cocktail tables come in 24″ (seats 2–3) and 30″ (seats 3–5) for standing parties and bars, with X-back, wooden and Chiavari barstools to match.\"}},{\"@type\":\"Question\",\"name\":\"Which chairs suit a Brooklyn warehouse wedding?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"X-back rustic chairs and natural or dark wood Chiavari chairs pair with farmhouse tables in industrial venues. Black or white folding chairs work for the ceremony.\"}},",
+   "marker": "\"name\":\"How many tables do I need for 100 guests in Brooklyn?\""
+  }
  ]
 }
