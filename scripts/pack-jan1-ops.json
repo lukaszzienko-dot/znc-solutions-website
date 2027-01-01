@@ -118,5 +118,33 @@
    "text": "{\"@type\":\"Question\",\"name\":\"How many tables do I need for 100 guests in Brooklyn?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"For a seated dinner, plan 10–13 60″ round tables or 9–10 72″ round tables, with one chair per guest.\"}},{\"@type\":\"Question\",\"name\":\"Do you rent cocktail tables in Brooklyn?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"Yes. Round cocktail tables come in 24″ (seats 2–3) and 30″ (seats 3–5) for standing parties and bars, with X-back, wooden and Chiavari barstools to match.\"}},{\"@type\":\"Question\",\"name\":\"Which chairs suit a Brooklyn warehouse wedding?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":\"X-back rustic chairs and natural or dark wood Chiavari chairs pair with farmhouse tables in industrial venues. Black or white folding chairs work for the ceremony.\"}},",
    "marker": "\"name\":\"How many tables do I need for 100 guests in Brooklyn?\""
   }
+ ],
+ "rentals/chairs-barstools/transparent-chiavari-chair.html": [
+  {
+   "type": "replace",
+   "old": "Transparent Chiavari Chair Rental | ZNC Solutions NJ/NY",
+   "new": "Clear Ghost Chiavari Chair Rental NYC, NJ &amp; CT | ZNC"
+  },
+  {
+   "type": "insert",
+   "before": "<p class=\"lead\">Chiavari chairs dress up weddings and seated dinners, folding chairs cover ceremonies and big headcounts, and barstools pair with high-top and cocktail tables. Mix finishes to match your linens and décor.</p>",
+   "after": "",
+   "text": "<p>This clear chair is also known as a ghost chair, and its see-through frame works well for weddings and events.</p>",
+   "marker": "also known as a ghost chair"
+  },
+  {
+   "type": "replace",
+   "old": "alt=\"Transparent Chiavari Chair for rent from ZNC Solutions\"",
+   "new": "alt=\"Clear transparent ghost Chiavari chair for rent from ZNC Solutions\""
+  }
+ ],
+ "contact.html": [
+  {
+   "type": "insert",
+   "before": "</form></div></section>",
+   "after": "<section id=\"how-to-get-a-quote\" class=\"feature\">",
+   "text": "<section class=\"feature\" id=\"contact-occasions\" style=\"padding-top:24px;padding-bottom:24px\"><div class=\"w\"><p>Planning a specific event? See our rentals for <a href=\"/wedding-rentals-nyc-nj.html\">weddings</a>, <a href=\"/corporate-event-lounge-rentals-nyc.html\">corporate events</a>, <a href=\"/birthday-party-rentals-nyc.html\">birthday parties</a>, <a href=\"/holiday-party-rentals.html\">holiday parties</a> and <a href=\"/portable-gallery-walls.html\">gallery events</a>.</p></div></section>",
+   "marker": "id=\"contact-occasions\""
+  }
  ]
 }

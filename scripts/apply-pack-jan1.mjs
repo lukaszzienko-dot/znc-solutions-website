@@ -50,7 +50,7 @@ export function applyPackJan1() {
     for (const u of ['/blog/how-to-plan-party-rentals-for-an-nyc-party.html', '/birthday-party-rentals-nyc.html']) {
       if (!s.includes('<loc>' + SITE + u + '</loc>')) s = s.replace('</urlset>', '<url><loc>' + SITE + u + '</loc><lastmod>' + LASTMOD + '</lastmod></url></urlset>');
     }
-    for (const u of ['/rentals/event-equipment/portable-stage-unit-4-x4.html', '/table-chair-rentals.html', '/party-rentals-nyc.html', '/event-rentals-nyc.html', '/blog/', '/table-chair-rentals-brooklyn.html']) {
+    for (const u of ['/rentals/event-equipment/portable-stage-unit-4-x4.html', '/table-chair-rentals.html', '/party-rentals-nyc.html', '/event-rentals-nyc.html', '/blog/', '/table-chair-rentals-brooklyn.html', '/contact.html', '/rentals/chairs-barstools/transparent-chiavari-chair.html']) {
       const loc = '<url><loc>' + SITE + u + '</loc><lastmod>';
       const i = s.indexOf(loc);
       if (i < 0) throw new Error('sitemap missing ' + u);
