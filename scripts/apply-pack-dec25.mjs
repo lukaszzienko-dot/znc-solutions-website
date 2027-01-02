@@ -41,7 +41,7 @@ function applyPackDec25(files) {
     let s = fs.readFileSync(p, 'utf8');
     let changed = false;
     for (const op of list) {
-      if (s.includes(op.text)) continue;
+      if (s.includes(op.text) || (op.present && s.includes(op.present))) continue;
       let next = insertAt(s, op.before, op.after, op.text, file);
       if (next == null) {
         const fb = (FALLBACK[file] || []).find(f => op.text.includes(f.textIncludes));

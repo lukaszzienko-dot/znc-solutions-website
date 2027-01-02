@@ -16,7 +16,7 @@ export function applyPackDec31(files) {
     for (const op of list) {
       if (op.type === 'replace') {
         if (s.includes(op.old)) s = s.split(op.old).join(op.new);
-        else if (!s.includes(op.new)) throw new Error(file + ': Dec 31 text missing: ' + op.old);
+        else if (!s.includes(op.new) && !(op.done && s.includes(op.done))) throw new Error(file + ': Dec 31 text missing: ' + op.old);
         continue;
       }
       if (s.includes(op.marker)) continue;

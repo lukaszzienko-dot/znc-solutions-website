@@ -41,7 +41,8 @@
     {
       "type": "replace",
       "old": "Party rentals NYC: tables, chairs, linens, bars and 4×7 gallery walls for Manhattan, Brooklyn, Queens, the Bronx and Staten Island. Request a quote.",
-      "new": "Party rentals NYC: tables, chairs, linens, bars, lounge furniture and 4×7 gallery walls for all five NYC boroughs. Request a quote."
+      "new": "Party rentals NYC: tables, chairs, linens, bars, lounge furniture and 4×7 gallery walls for all five NYC boroughs. Request a quote.",
+      "done": "Table and chair rentals NYC, plus linens, bars, lounge furniture and wall panels for your party. Delivered to all five NYC boroughs. Get a quote."
     },
     {
       "type": "insert",

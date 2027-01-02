@@ -1,4 +1,4 @@
-/* Applies Marketer pack items 34–38 (Jan 1, 2027): new NYC party-planning guide, birthday page,
+/* Applies Marketer pack items 34–38 and 40–47 (Jan 1, 2027): new NYC party-planning guide, birthday page,
    stage page upgrade, table & chair depth, internal links, blog card, llms.txt and sitemap.
    Idempotent: safe to run directly or after a generator rewrites a page. Never touches index.html. */
 import fs from 'node:fs';
@@ -30,7 +30,7 @@ export function applyPackJan1() {
     for (const op of list) {
       if (op.type === 'replace') {
         if (s.includes(op.old)) s = s.split(op.old).join(op.new);
-        else if (!s.includes(op.new)) throw new Error(file + ': Jan 1 text missing: ' + op.old);
+        else if (!s.includes(op.new) && !(op.done && s.includes(op.done))) throw new Error(file + ': Jan 1 text missing: ' + op.old);
         continue;
       }
       if (s.includes(op.marker)) continue;
@@ -50,7 +50,7 @@ export function applyPackJan1() {
     for (const u of ['/blog/how-to-plan-party-rentals-for-an-nyc-party.html', '/birthday-party-rentals-nyc.html']) {
       if (!s.includes('<loc>' + SITE + u + '</loc>')) s = s.replace('</urlset>', '<url><loc>' + SITE + u + '</loc><lastmod>' + LASTMOD + '</lastmod></url></urlset>');
     }
-    for (const u of ['/rentals/event-equipment/portable-stage-unit-4-x4.html', '/table-chair-rentals.html', '/party-rentals-nyc.html', '/event-rentals-nyc.html', '/blog/', '/table-chair-rentals-brooklyn.html', '/contact.html', '/rentals/chairs-barstools/transparent-chiavari-chair.html']) {
+    for (const u of ['/rentals/event-equipment/portable-stage-unit-4-x4.html', '/table-chair-rentals.html', '/party-rentals-nyc.html', '/event-rentals-nyc.html', '/blog/', '/table-chair-rentals-brooklyn.html', '/contact.html', '/rentals/chairs-barstools/transparent-chiavari-chair.html', '/chair-rental.html', '/furniture-lounge-rentals.html', '/linen-rentals.html', '/party-rentals-brooklyn.html', '/party-rentals-queens.html', '/portable-gallery-walls.html', '/rentals/event-equipment/room-divider.html', '/rentals/gallery-walls/', '/rentals/gallery-walls/wall-panel-system.html', '/room-divider-partition-wall-rental-nyc.html', '/table-chair-rentals-manhattan.html', '/table-rental.html', '/trade-show-wall-panel-rentals.html', '/wall-panels.html', '/wedding-rentals-nyc-nj.html']) {
       const loc = '<url><loc>' + SITE + u + '</loc><lastmod>';
       const i = s.indexOf(loc);
       if (i < 0) throw new Error('sitemap missing ' + u);
